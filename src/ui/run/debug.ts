@@ -26,7 +26,7 @@ export class Debug {
         this.el.textContent = `FPS ${s.fps}  (min ${s.minFps}, worst ${s.worstMs} ms)\n` +
           `Sim ${this.host.stepMs.toFixed(2)} ms\n` +
           `Gegner ${w.eCount}  Geschosse ${w.pCount}  Gegnerschüsse ${w.qCount}\n` +
-          `Kristalle ${w.gCount}  Partikel ${v.parts.count + v.partsAdd.count}  Zahlen ${v.nums.count}`;
+          `Chips ${w.gCount}  Partikel ${v.parts.count + v.partsAdd.count}  Zahlen ${v.nums.count}`;
       }
       this.acc = 0; this.frames = 0; this.worst = 0;
     }

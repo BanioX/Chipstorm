@@ -1,5 +1,5 @@
 // Offline-Cache: beim ersten Laden alles Nötige ablegen, danach zuerst aus dem Cache liefern und im Hintergrund auffrischen.
-const CACHE = 'siliziumnacht-v2';
+const CACHE = 'chipstorm-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.png', './assets/atlas.png', './assets/atlas.json', './assets/logo.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

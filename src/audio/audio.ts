@@ -1,5 +1,5 @@
 /**
- * Audio-Schicht von Siliziumnacht: reine WebAudio-API, alles prozedural (keine Samples).
+ * Audio-Schicht von Chipstorm: reine WebAudio-API, alles prozedural (keine Samples).
  *
  * Mischpult: Musik-Track-Busse → music → duck ─┐
  *                                 SFX → sfx ───┴→ master → Kompressor → Ausgang

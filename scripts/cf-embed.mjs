@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 
 const out = process.argv[2] ?? '.cf';
 const src0 = process.argv[3] ?? 'dist';
-const name = process.argv[4] ?? 'siliziumnacht';
+const name = process.argv[4] ?? 'chipstorm';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

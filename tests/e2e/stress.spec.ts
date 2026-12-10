@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { boot } from './helpers';
 
 /**
- * Stresstest: 600 Gegner, 1000 Geschosse, 300 Kristalle gleichzeitig. Prüft, dass die Zahlen erreicht werden,
+ * Stresstest: 600 Gegner, 1000 Geschosse, 300 Chips gleichzeitig. Prüft, dass die Zahlen erreicht werden,
  * nichts abstürzt und der Speicher nicht wächst. Die Bildrate im Test (Software-WebGL ohne GPU) ist nur ein Richtwert
  * und wird protokolliert; echte Werte liefert die Debug-Anzeige (F3) auf dem Gerät.
  */
@@ -17,7 +17,7 @@ test('Stresstest 600/1000/300', async ({ page }) => {
   const sim = await page.evaluate(() => (window as any).sn.scene.stepMs);
   const time = await page.evaluate(() => (window as any).sn.scene.w.time);
   const heap1 = await page.evaluate(() => (performance as any).memory?.usedJSHeapSize ?? 0);
-  console.log(`Stresstest: FPS ${d.fps} (min ${d.minFps}), Gegner ${d.enemies}, Geschosse ${d.proj}, Kristalle ${d.gems}, Sim ${sim.toFixed(2)} ms/Bild, Spielzeit ${time.toFixed(1)} s, Heap ${(heap0 / 1e6).toFixed(1)} → ${(heap1 / 1e6).toFixed(1)} MB`);
+  console.log(`Stresstest: FPS ${d.fps} (min ${d.minFps}), Gegner ${d.enemies}, Geschosse ${d.proj}, Chips ${d.gems}, Sim ${sim.toFixed(2)} ms/Bild, Spielzeit ${time.toFixed(1)} s, Heap ${(heap0 / 1e6).toFixed(1)} → ${(heap1 / 1e6).toFixed(1)} MB`);
   expect(d.enemies).toBeGreaterThanOrEqual(590);
   expect(d.proj).toBeGreaterThanOrEqual(950);
   expect(d.gems).toBeGreaterThanOrEqual(280);

@@ -36,7 +36,7 @@ for (const { def, pix } of sprites) {
   frames[def.key] = { frame: { x: p.x, y: p.y, w: pix.w, h: pix.h }, rotated: false, trimmed: false, spriteSourceSize: { x: 0, y: 0, w: pix.w, h: pix.h }, sourceSize: { w: pix.w, h: pix.h } };
 }
 out('public/assets/atlas.png', encodePng(AW, AH, atlas));
-out('public/assets/atlas.json', JSON.stringify({ frames, meta: { app: 'siliziumnacht/build-art', image: 'atlas.png', size: { w: AW, h: AH }, scale: 1 } }));
+out('public/assets/atlas.json', JSON.stringify({ frames, meta: { app: 'chipstorm/build-art', image: 'atlas.png', size: { w: AW, h: AH }, scale: 1 } }));
 
 // ---- Icons: das App-Zeichen (app_icon, 32×32) hochskaliert auf Hintergrund ----
 const icon = sprites.find((s) => s.def.key === 'app_icon');

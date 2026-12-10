@@ -20,8 +20,11 @@ const GLYPH: Record<string, string[]> = {
   C: ['.######', '##.....', '##.....', '##.....', '##.....', '.######'],
   H: ['##...##', '##...##', '#######', '##...##', '##...##', '##...##'],
   T: ['######', '..##..', '..##..', '..##..', '..##..', '..##..'],
+  P: ['######.', '##...##', '##...##', '######.', '##.....', '##.....'],
+  O: ['.#####.', '##...##', '##...##', '##...##', '##...##', '.#####.'],
+  R: ['######.', '##...##', '##...##', '######.', '##..##.', '##...##'],
 };
-const WORD = 'SILIZIUMNACHT', CELL = 2, GAP = 3;
+const WORD = 'CHIPSTORM', CELL = 2, GAP = 3;
 const wordW = [...WORD].reduce((s, ch) => s + GLYPH[ch][0].length * CELL, 0) + GAP * (WORD.length - 1);
 /** Verlauf von oben nach unten (je Pixelzeile der Buchstaben) */
 const GRAD = [C.white, C.ice, C.ice, C.neon, C.neon, C.neon, C.sky, C.sky, C.violet, C.violet, C.purple, C.purple];
@@ -56,8 +59,8 @@ function logo(g: Pix): void {
   word(ox + 1, oy + 2, (x, y) => g.px(x, y, C.plum));
   word(ox, oy + 1, (x, y) => g.px(x, y, C.plum));
   const starts = word(ox, oy, (x, y, row) => g.px(x, y, GRAD[row]));
-  // Kristall-Glanz: schräge Lichtkante oben links an einigen Buchstaben
-  for (const k of [0, 4, 7, 11]) {
+  // Glanz: schräge Lichtkante oben links an einigen Buchstaben
+  for (const k of [0, 3, 6, 8]) {
     const x = starts[k];
     g.px(x + 2, oy + 4, C.white).px(x + 3, oy + 3, C.white).px(x + 4, oy + 2, C.ice);
   }
@@ -65,8 +68,8 @@ function logo(g: Pix): void {
   // Funkeln über dem Wort
   const sp = (x: number, y: number, c: number) => { g.px(x, y, C.white).px(x - 1, y, c).px(x + 1, y, c).px(x, y - 1, c).px(x, y + 1, c); };
   sp(starts[1] + 1, oy - 3, C.ice);
-  sp(starts[9] + 9, oy - 3, C.pink);
-  g.px(starts[5] + 1, oy - 3, C.neon).px(starts[12] + 10, oy + 2, C.violet);
+  sp(starts[7] + 9, oy - 3, C.pink);
+  g.px(starts[5] + 1, oy - 3, C.neon).px(starts[8] + 15, oy + 2, C.violet);
 }
 
 // ---------------------------------------------------------------- App-Zeichen
@@ -82,16 +85,11 @@ function appIcon(g: Pix): void {
   g.rect(5, 5, 22, 1, C.violet).rect(5, 5, 1, 22, C.violet).rect(5, 26, 22, 1, C.plum).rect(26, 5, 1, 22, C.plum);
   g.rect(7, 7, 18, 18, C.night);
   g.box(7, 7, 18, 18, C.navy);
-  // Mond
-  g.circle(14.5, 16, 6.5, C.ice);
-  g.circle(13.5, 15, 5.5, C.white);
-  g.circle(18, 13.5, 6, C.night);
-  // Kristall
-  g.poly([19, 9, 23, 14, 21, 23, 17, 23, 16, 14], C.neon);
-  g.poly([19, 9, 16, 14, 18, 23, 17, 23], C.ice);
-  g.line(19, 10, 17, 15, C.white).line(21, 15, 20, 22, C.sky);
-  g.poly([22, 17, 25, 20, 23, 24, 21, 23], C.violet);
-  g.px(22, 18, C.pink).px(9, 9, C.neon).px(23, 9, C.pink);
+  // Blitz: der Sturm im Chip (Zickzack, Licht oben links, Schatten unten rechts)
+  g.poly([18, 7, 22, 7, 18, 14, 23, 14, 12, 26, 15, 18, 10, 18], C.yellow);
+  g.line(18, 8, 11, 17, C.cream).line(15, 18, 13, 23, C.cream);
+  g.line(22, 14, 13, 25, C.orange).line(21, 8, 18, 13, C.orange);
+  g.px(9, 9, C.neon).px(23, 9, C.pink).px(23, 22, C.neon).px(9, 22, C.violet);
   g.outline(C.ink, true);
 }
 

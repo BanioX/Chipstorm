@@ -20,7 +20,7 @@ Keys can be rebound in the settings. The game detects which device you use.
 ## How a run works
 
 1. Pick a [program](Characters.md) and a [sector](Sectors.md). Each character starts with their own weapon.
-2. Defeated enemies drop crystals. Crystals give experience, and at every level-up you pick one of three cards: a new weapon, a passive or another level for something you own.
+2. Defeated enemies drop chips. Crystals give experience, and at every level-up you pick one of three cards: a new weapon, a passive or another level for something you own.
 3. You carry at most **6 weapons** and **6 passives**. Weapons go up to level 8, passives up to level 5.
 4. At minutes 10, 20, 30 a [boss](Bosses.md) arrives. It drops a **boss chest**. The third boss ends the run with a victory.
 5. At the end you earn gold for the shop and unlock new content through achievements.

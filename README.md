@@ -1,6 +1,6 @@
-# Siliziumnacht
+# Chipstorm
 
-Ein Survivors-Spiel (Bullet Heaven) über einen Supercomputer, dessen KI **OMNIKERN** erwacht ist. Du steuerst ein kleines Schutzprogramm, und deine Waffen feuern von selbst. Ziel: eine Rechennacht von 30 Minuten überstehen, bis der Neustart kommt. Unterwegs sammelst du Kristalle, steigst auf, baust deine Ausrüstung aus, entwickelst Waffen weiter, verschmilzt sie und besiegst drei Bosse.
+Ein Survivors-Spiel (Bullet Heaven) über einen Supercomputer, dessen KI **OMNIKERN** erwacht ist. Du steuerst ein kleines Schutzprogramm, und deine Waffen feuern von selbst. Ziel: eine Rechennacht von 30 Minuten überstehen, bis der Neustart kommt. Unterwegs sammelst du Chips, steigst auf, baust deine Ausrüstung aus, entwickelst Waffen weiter, verschmilzt sie und besiegst drei Bosse.
 
 Alles darin ist selbst gemacht: Pixelgrafik aus Code, Musik und Geräusche per Synthese im Browser, alle Inhalte als Datentabellen. Nichts davon ist aus anderen Spielen übernommen.
 
@@ -10,7 +10,7 @@ Alles darin ist selbst gemacht: Pixelgrafik aus Code, Musik und Geräusche per S
 
 ## Spielen
 
-- **Im Browser (PWA):** https://siliziumnacht.hyseni-alban.workers.dev, offline spielbar und über „Zum Startbildschirm hinzufügen“ wie eine App installierbar.
+- **Im Browser (PWA):** https://chipstorm.hyseni-alban.workers.dev, offline spielbar und über „Zum Startbildschirm hinzufügen“ wie eine App installierbar.
 - **Als Claude-Artifact:** https://claude.ai/artifact/4cLisBbUvoRh2VdkWie34h (zunächst nur für den Besitzer sichtbar). Dort gibt es keinen Offline-Modus und keinen Datei-Download. Der Spielstand-Export kopiert deshalb zusätzlich in die Zwischenablage.
 - **Desktop:** `release/` nach `npm run dist:linux` bzw. `npm run dist:win`.
 
@@ -49,7 +49,7 @@ Voraussetzung: Node.js 20 oder neuer.
 
 Zum Testen gibt es zwei Adress-Zusätze:
 
-- `?stress` hält 600 Gegner, 1000 Geschosse und 300 Kristalle auf dem Feld, der Spieler ist dabei unverwundbar.
+- `?stress` hält 600 Gegner, 1000 Geschosse und 300 Chips auf dem Feld, der Spieler ist dabei unverwundbar.
 - `?bot` lässt einen Bot spielen.
 
 F3 (Gamepad: Select) blendet die Debug-Anzeige mit Bildrate, Rechenzeit und Objektzahlen ein.
@@ -57,7 +57,7 @@ F3 (Gamepad: Select) blendet die Debug-Anzeige mit Bildrate, Rechenzeit und Obje
 ## Aufbau
 
 ```
-siliziumnacht/
+chipstorm/
 ├─ src/
 │  ├─ core/        Spiellogik ohne Darstellung: Welt (Struktur-von-Arrays, Pools), Waffen, Gegner, Bosse,
 │  │               Direktor (Wellen), Status-Effekte und Kombos, Upgrades, Werte, Spielstand, Bot, Zufall
@@ -84,9 +84,9 @@ siliziumnacht/
 **Performance:**
 
 - feste Schrittweite von 1/60 s
-- Gegner, Geschosse und Kristalle als Typed Arrays in Pools, ohne Speicheranforderungen in der Schleife
+- Gegner, Geschosse und Chips als Typed Arrays in Pools, ohne Speicheranforderungen in der Schleife
 - räumliches Gitter für Kollisionen
-- Kristalle verschmelzen ab einer Obergrenze
+- Chips verschmelzen ab einer Obergrenze
 - ein Texturatlas, Sprite-Pools je Ebene
 
 ## Inhalte hinzufügen
@@ -124,7 +124,7 @@ Danach `npm run wiki` und `npm run docs` (aktualisieren Wiki und DESIGN.md, beid
 
 ## Spielstand
 
-Der Spielstand ist versioniert (`version` in `src/core/save.ts`). `migrate()` hebt alte Stände Schritt für Schritt an und füllt fehlende Felder mit Standardwerten; die Unit-Tests prüfen das. In den Einstellungen kann man ihn als JSON exportieren und wieder importieren. Im Browser und in Electron liegt er im `localStorage`, auf Android und iOS in Capacitor Preferences.
+Der Spielstand ist versioniert (`version` in `src/core/save.ts`). `migrate()` hebt alte Stände Schritt für Schritt an und füllt fehlende Felder mit Standardwerten; die Unit-Tests prüfen das. In den Einstellungen kann man ihn als JSON exportieren und wieder importieren. Bis zur Umbenennung hieß das Spiel „Siliziumnacht“: Ein Spielstand unter dem alten Schlüssel `siliziumnacht-save` wird beim ersten Start übernommen. Die alte Adresse `siliziumnacht.hyseni-alban.workers.dev` leitet auf die neue um. Im Browser und in Electron liegt er im `localStorage`, auf Android und iOS in Capacitor Preferences.
 
 ## Tests
 
@@ -138,7 +138,7 @@ npm run wiki                     # Wiki → wiki/ und wiki/en/ (--check nur prü
 
 Der Stresstest (`tests/e2e/stress.spec.ts`) prüft:
 
-- dass 600 Gegner, 1000 Geschosse und 300 Kristalle wirklich gleichzeitig auf dem Feld sind
+- dass 600 Gegner, 1000 Geschosse und 300 Chips wirklich gleichzeitig auf dem Feld sind
 - dass die Simulation läuft
 - dass nichts abstürzt
 - dass der Speicher nicht wächst
@@ -160,7 +160,7 @@ Ergebnisse und Waffen-Statistik stehen in [docs/BALANCE.md](docs/BALANCE.md). Di
 
 `npm run build` erzeugt `dist/`, eine statische Seite mit relativen Pfaden. Sie läuft auf jedem Webspace mit https. Dort installiert der Service Worker das Spiel offline, und man kann es wie eine App auf den Startbildschirm legen. Bei einer neuen Version die Cache-Version in `public/sw.js` hochzählen.
 
-**Cloudflare (eingerichtet):** Das Spiel läuft als Worker `siliziumnacht` unter **https://siliziumnacht.hyseni-alban.workers.dev**. `npm run deploy` baut, packt alle Dateien aus `dist/` mit `scripts/cf-embed.mjs` direkt in den Worker (Ordner `.cf/`, nicht im Repo) und lädt hoch. Dafür braucht es `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` in der Umgebung. Der Worker hat keinen eigenen Code außer der Auslieferung und läuft im kostenlosen Plan.
+**Cloudflare (eingerichtet):** Das Spiel läuft als Worker `chipstorm` unter **https://chipstorm.hyseni-alban.workers.dev**. `npm run deploy` baut, packt alle Dateien aus `dist/` mit `scripts/cf-embed.mjs` direkt in den Worker (Ordner `.cf/`, nicht im Repo) und lädt hoch. Dafür braucht es `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` in der Umgebung. Der Worker hat keinen eigenen Code außer der Auslieferung und läuft im kostenlosen Plan.
 
 Andere Wege:
 
@@ -185,7 +185,7 @@ npm run dist:mac       # nur auf einem Mac: dmg und zip
 1. Steamworks-Konto anlegen und die Gebühr für den App-Eintrag zahlen.
 2. App-ID besorgen und für jedes Betriebssystem ein Depot anlegen.
 3. Den Inhalt von `release/linux-unpacked`, `release/win-unpacked` bzw. dem macOS-App-Bundle mit dem SteamPipe-Werkzeug (`steamcmd` und `app_build.vdf`) hochladen.
-4. Als Startdatei `siliziumnacht` (Linux), `Siliziumnacht.exe` (Windows) bzw. `Siliziumnacht.app` eintragen.
+4. Als Startdatei `chipstorm` (Linux), `Chipstorm.exe` (Windows) bzw. `Chipstorm.app` eintragen.
 
 Für Steam-Erfolge, Cloud-Speicher und Overlay braucht es zusätzlich eine Steamworks-Anbindung, z. B. das npm-Paket `steamworks.js` im Electron-Hauptprozess. Sie ist nicht eingebaut, weil sie die App-ID und das SDK voraussetzt. Die Erfolge im Spiel haben feste IDs (`src/data/achievements.ts`) und lassen sich 1:1 auf Steam-Erfolge abbilden.
 
@@ -207,7 +207,7 @@ Weiter in Android Studio:
 2. In der Google Play Console eine App anlegen, Datenschutzerklärung, Altersfreigabe-Fragebogen und Store-Eintrag ausfüllen.
 3. Erst den internen Test, dann die Produktion hochladen.
 
-Neue Entwicklerkonten müssen vor der Veröffentlichung einen geschlossenen Test mit Testern durchlaufen. Die App-ID steht in `capacitor.config.ts` (`de.siliziumnacht.game`); vor dem ersten Hochladen auf eine eigene Domain ändern.
+Neue Entwicklerkonten müssen vor der Veröffentlichung einen geschlossenen Test mit Testern durchlaufen. Die App-ID steht in `capacitor.config.ts` (`de.chipstorm.game`); vor dem ersten Hochladen auf eine eigene Domain ändern.
 
 Querformat erzwingen: In `android/app/src/main/AndroidManifest.xml` bei der Activity `android:screenOrientation="sensorLandscape"` setzen. Das Spiel läuft aber auch im Hochformat.
 

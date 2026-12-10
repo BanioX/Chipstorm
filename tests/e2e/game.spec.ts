@@ -74,7 +74,7 @@ test('Game Over: Ergebnis, Gold gutgeschrieben, zurück zum Titel', async ({ pag
   await expect(page.locator('.results.lost')).toBeVisible({ timeout: 5000 });
   const gold = await page.evaluate(() => (window as any).sn.app.save.gold);
   expect(gold).toBeGreaterThanOrEqual(0);
-  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('siliziumnacht-save') || '{}').stats?.runs);
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('chipstorm-save') || '{}').stats?.runs);
   expect(stored).toBe(1);
   await page.locator('.results .btn.back').click();
   await expect(page.locator('.screen-title')).toBeVisible();
@@ -87,7 +87,7 @@ test('Shop: Kauf zieht Gold ab und wird gespeichert', async ({ page }) => {
   await expect(page.locator('.screen-shop')).toBeVisible();
   const card = page.locator('.sh-card[data-id="s_might"]');
   await card.click();
-  const s = await page.evaluate(() => JSON.parse(localStorage.getItem('siliziumnacht-save') || '{}'));
+  const s = await page.evaluate(() => JSON.parse(localStorage.getItem('chipstorm-save') || '{}'));
   expect(s.shop.s_might).toBe(1);
   expect(s.gold).toBeLessThan(5000);
   expect(errors).toEqual([]);

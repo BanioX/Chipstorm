@@ -6,7 +6,9 @@
 import { Capacitor } from '@capacitor/core';
 import { fresh, migrate, type SaveData } from '../core/save';
 
-export const SAVE_KEY = 'siliziumnacht-save';
+export const SAVE_KEY = 'chipstorm-save';
+/** Schlüssel aus der Zeit, als das Spiel noch Siliziumnacht hieß: wird beim ersten Laden übernommen */
+const OLD_KEY = 'siliziumnacht-save';
 const native = (): boolean => { try { return Capacitor.isNativePlatform(); } catch { return false; } };
 
 export async function loadSave(): Promise<SaveData> {
@@ -14,7 +16,7 @@ export async function loadSave(): Promise<SaveData> {
   if (native()) {
     try { const { Preferences } = await import('@capacitor/preferences'); raw = (await Preferences.get({ key: SAVE_KEY })).value; } catch { /* weiter mit localStorage */ }
   }
-  if (!raw) { try { raw = localStorage.getItem(SAVE_KEY); } catch { raw = null; } }
+  if (!raw) { try { raw = localStorage.getItem(SAVE_KEY) ?? localStorage.getItem(OLD_KEY); } catch { raw = null; } }
   if (!raw) return fresh();
   try { return migrate(JSON.parse(raw)); } catch { return fresh(); }
 }
@@ -37,7 +39,7 @@ export function exportSave(s: SaveData): Promise<boolean> {
   const blob = new Blob([json], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `siliziumnacht-spielstand-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `chipstorm-save-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   return copied;

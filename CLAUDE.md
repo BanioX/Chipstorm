@@ -1,4 +1,4 @@
-# Siliziumnacht: Regeln für die Arbeit an diesem Repo
+# Chipstorm: Regeln für die Arbeit an diesem Repo
 
 Survivors-Spiel (Bullet Heaven) über einen Supercomputer: Phaser 3, TypeScript strict, Vite, PWA, Electron, Capacitor. Überblick, Aufbau und Veröffentlichung stehen in `README.md`, alle Werte in `docs/DESIGN.md`.
 
@@ -21,5 +21,5 @@ Survivors-Spiel (Bullet Heaven) über einen Supercomputer: Phaser 3, TypeScript 
 
 ## Veröffentlichen
 
-- Web: `npm run deploy` (Cloudflare Worker `siliziumnacht`, https://siliziumnacht.hyseni-alban.workers.dev; `scripts/cf-embed.mjs` packt `dist/` in den Worker). Vorher die Cache-Version in `public/sw.js` hochzählen.
+- Web: `npm run deploy` (Cloudflare Worker `chipstorm`, https://chipstorm.hyseni-alban.workers.dev; `scripts/cf-embed.mjs` packt `dist/` in den Worker). Vorher die Cache-Version in `public/sw.js` hochzählen.
 - Desktop: `npm run dist:linux`, `npm run dist:win` (Ausgabe in `release/`, nicht im Repo).

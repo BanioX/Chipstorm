@@ -1,4 +1,4 @@
-/** Kurzes Tutorial in der ersten Minute des ersten Laufs: Bewegen, Waffen, Kristalle, Level-up, Pause */
+/** Kurzes Tutorial in der ersten Minute des ersten Laufs: Bewegen, Waffen, Chips, Level-up, Pause */
 import type { App } from '../../app';
 import type { World } from '../../core/world';
 import { h, icon } from '../dom';

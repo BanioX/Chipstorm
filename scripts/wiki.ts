@@ -79,7 +79,7 @@ const AI: Record<string, [string, string]> = {
   chase: ['läuft auf dich zu', 'runs at you'], tank: ['langsam und zäh', 'slow and tough'], ranged: ['schießt aus der Ferne', 'shoots from range'],
   explode: ['explodiert in deiner Nähe', 'explodes near you'], split: ['teilt sich beim Tod', 'splits on death'], teleport: ['springt zu dir', 'teleports to you'],
   heal: ['heilt andere', 'heals others'], shield: ['Schild nach vorn', 'shield in front'], charge: ['nimmt Anlauf und stürmt', 'winds up and charges'],
-  orbit: ['umkreist dich', 'circles you'], summon: ['ruft Verstärkung', 'calls reinforcements'], thief: ['stiehlt Kristalle und flieht', 'steals crystals and flees'],
+  orbit: ['umkreist dich', 'circles you'], summon: ['ruft Verstärkung', 'calls reinforcements'], thief: ['stiehlt Chips und flieht', 'steals chips and flees'],
   phase: ['wird zeitweise durchsichtig', 'turns intangible at times'], mirror: ['spiegelt deine Bewegung', 'mirrors your movement'],
 };
 function attack(a: BossAttack, x: Ctx['x']): string {
@@ -104,14 +104,14 @@ function unlockOf(id: string | undefined, c: Ctx): string {
 
 const PAGES: Page[] = [
   {
-    id: 'home', de: 'README', en: 'README', title: ['Siliziumnacht – Wiki', 'Silicon Night – Wiki'],
+    id: 'home', de: 'README', en: 'README', title: ['Chipstorm – Wiki', 'Chipstorm – Wiki'],
     build: (c) => {
       const { x } = c;
       return [
         img('app_icon', 'Logo', c.rel, 64),
         '',
-        x('In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-ups und Datenpakete sind außer Kontrolle. Du bist ein kleines Schutzprogramm und musst eine **Rechennacht von 30 Minuten** überstehen, bis der Neustart kommt. Deine Waffen feuern von selbst: Du bewegst dich, sammelst Kristalle und wählst bei jedem Stufenaufstieg ein Upgrade.',
-          'Inside a supercomputer the AI **OMNIKERN** has awoken. Printers, toasters, pop-ups and data packets are out of control. You are a small guardian program and must survive a **30-minute compute night** until the reboot. Your weapons fire on their own: you move, collect crystals and pick an upgrade at every level-up.'),
+        x('In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-ups und Datenpakete sind außer Kontrolle. Du bist ein kleines Schutzprogramm und musst eine **Rechennacht von 30 Minuten** überstehen, bis der Neustart kommt. Deine Waffen feuern von selbst: Du bewegst dich, sammelst Chips und wählst bei jedem Stufenaufstieg ein Upgrade.',
+          'Inside a supercomputer the AI **OMNIKERN** has awoken. Printers, toasters, pop-ups and data packets are out of control. You are a small guardian program and must survive a **30-minute compute night** until the reboot. Your weapons fire on their own: you move, collect chips and pick an upgrade at every level-up.'),
         '',
         x('## Seiten', '## Pages'),
         '',
@@ -157,7 +157,7 @@ const PAGES: Page[] = [
         x('## Ablauf eines Laufs', '## How a run works'),
         '',
         x(`1. Wähle ein ${c.link('chars', 'Programm')} und einen ${c.link('stages', 'Sektor')}. Jede Figur beginnt mit ihrer Startwaffe.`, `1. Pick a ${c.link('chars', 'program')} and a ${c.link('stages', 'sector')}. Each character starts with their own weapon.`),
-        x('2. Besiegte Gegner lassen Kristalle fallen. Kristalle geben Erfahrung, und bei jedem Stufenaufstieg wählst du eine von drei Karten: eine neue Waffe, ein Passiv oder eine Stufe mehr für etwas, das du schon hast.', '2. Defeated enemies drop crystals. Crystals give experience, and at every level-up you pick one of three cards: a new weapon, a passive or another level for something you own.'),
+        x('2. Besiegte Gegner lassen Chips fallen. Chips geben Erfahrung, und bei jedem Stufenaufstieg wählst du eine von drei Karten: eine neue Waffe, ein Passiv oder eine Stufe mehr für etwas, das du schon hast.', '2. Defeated enemies drop chips. Crystals give experience, and at every level-up you pick one of three cards: a new weapon, a passive or another level for something you own.'),
         x(`3. Du trägst höchstens **6 Waffen** und **6 Passive**. Waffen steigen bis Stufe ${MAX_WEAPON_LEVEL}, Passive bis Stufe 5.`, `3. You carry at most **6 weapons** and **6 passives**. Weapons go up to level ${MAX_WEAPON_LEVEL}, passives up to level 5.`),
         x(`4. Bei ${BOSS_TIMES.map((s) => s / 60).join(', ')} Minuten kommt ein ${c.link('bosses', 'Boss')}. Er lässt eine **Boss-Truhe** fallen. Der dritte Boss beendet den Lauf mit einem Sieg.`, `4. At minutes ${BOSS_TIMES.map((s) => s / 60).join(', ')} a ${c.link('bosses', 'boss')} arrives. It drops a **boss chest**. The third boss ends the run with a victory.`),
         x('5. Am Ende bekommst du Gold für den Shop und schaltest über Erfolge neue Inhalte frei.', '5. At the end you earn gold for the shop and unlock new content through achievements.'),

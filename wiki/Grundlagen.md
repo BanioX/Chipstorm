@@ -20,7 +20,7 @@ Die Tasten lassen sich in den Einstellungen neu belegen. Das Spiel erkennt selbs
 ## Ablauf eines Laufs
 
 1. Wähle ein [Programm](Figuren.md) und einen [Sektor](Sektoren.md). Jede Figur beginnt mit ihrer Startwaffe.
-2. Besiegte Gegner lassen Kristalle fallen. Kristalle geben Erfahrung, und bei jedem Stufenaufstieg wählst du eine von drei Karten: eine neue Waffe, ein Passiv oder eine Stufe mehr für etwas, das du schon hast.
+2. Besiegte Gegner lassen Chips fallen. Chips geben Erfahrung, und bei jedem Stufenaufstieg wählst du eine von drei Karten: eine neue Waffe, ein Passiv oder eine Stufe mehr für etwas, das du schon hast.
 3. Du trägst höchstens **6 Waffen** und **6 Passive**. Waffen steigen bis Stufe 8, Passive bis Stufe 5.
 4. Bei 10, 20, 30 Minuten kommt ein [Boss](Bosse.md). Er lässt eine **Boss-Truhe** fallen. Der dritte Boss beendet den Lauf mit einem Sieg.
 5. Am Ende bekommst du Gold für den Shop und schaltest über Erfolge neue Inhalte frei.

@@ -19,7 +19,7 @@ function createWindow() {
   const win = new BrowserWindow({
     width: st.width || 1280, height: st.height || 720, minWidth: 640, minHeight: 400,
     fullscreen: !!st.fullscreen, backgroundColor: '#0b0a12', autoHideMenuBar: true, show: false,
-    title: 'Siliziumnacht', icon: path.join(__dirname, '..', 'build', 'icon.png'),
+    title: 'Chipstorm', icon: path.join(__dirname, '..', 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false },
   });
   Menu.setApplicationMenu(null);

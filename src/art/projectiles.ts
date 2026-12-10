@@ -764,41 +764,42 @@ export function artProjectiles(reg: Reg): void {
   });
 
   // ───────────── Sammelbares ─────────────
-  reg('gem_1', 6, 8, (g) => pat(g, [
-    '..kk..',
-    '.kiwk.',
-    'kiisbk',
-    'kissbk',
-    'kssbbk',
-    'kssbnk',
-    '.kbnk.',
-    '..kk..',
+  // Chips: kleiner Logik-Chip (1), Speicher-Chip mit Kern (2), Prozessor mit goldenen Beinchen (3)
+  reg('gem_1', 8, 8, (g) => pat(g, [
+    '..E..E..',
+    '.kkkkkk.',
+    'EkwlggkE',
+    '.klggfk.',
+    '.kggffk.',
+    'EkgfffkE',
+    '.kkkkkk.',
+    '..E..E..',
   ]));
-  reg('gem_2', 8, 10, (g) => pat(g, [
-    '...kk...',
-    '..kmlk..',
-    '.kmwlgk.',
-    'kmmllggk',
-    'kmlllggk',
-    'kmllggfk',
-    'kmllggfk',
-    '.kgggfk.',
-    '..kgfk..',
-    '...kk...',
+  reg('gem_2', 10, 10, (g) => pat(g, [
+    '...E..E...',
+    '.kkkkkkkk.',
+    '.kwisssbk.',
+    'EkinnnnbkE',
+    '.ksnNNnbk.',
+    '.ksnNNnbk.',
+    'EksnnnnbkE',
+    '.ksbbbbnk.',
+    '.kkkkkkkk.',
+    '...E..E...',
   ]));
-  reg('gem_3', 10, 12, (g) => pat(g, [
-    '....kk....',
-    '...kqvk...',
-    '..kqwvvk..',
-    '.kqqvvppk.',
-    'kqqqvvpppk',
-    'kqcqvvpPpk',
-    'kqqqvvpPpk',
-    'kqqqvvpPpk',
-    '.kqqvvpPk.',
-    '..kRvvPk..',
-    '...kRPk...',
-    '....kk....',
+  reg('gem_3', 12, 12, (g) => pat(g, [
+    '...y.yy.y...',
+    '.kkkkkkkkkk.',
+    '.kwqqqqqvvk.',
+    'ykqvvvvvvpky',
+    '.kqvPPPPvpk.',
+    'ykqvPNNPvpky',
+    'ykqvPNNPvpky',
+    '.kqvPPPPvpk.',
+    'ykvvvvvvvpky',
+    '.kvppppppPk.',
+    '.kkkkkkkkkk.',
+    '...y.yy.y...',
   ]));
   reg('coin', 8, 8, (g) => pat(g, [
     '..kkkk..',

@@ -30,4 +30,4 @@ Health and damage grow over time (see [Sectors](Sectors.md)). **Elites** glow an
 | <img src="../img/enemy_dog_0.png" alt="Servo Hound" width="48" height="48"> | **Servo Hound**<br>Winds up and sprints. Watch the warning line. | winds up and charges | 36 | 50 | 12 | 4 | Cooling Loop, High Voltage Core, Neural Core |
 | <img src="../img/enemy_vacuum_0.png" alt="Robot Vacuum" width="40" height="40"> | **Robot Vacuum**<br>Circles in formation and tightens the noose. | circles you | 22 | 70 | 7 | 2 | Cooling Loop, Neural Core |
 | <img src="../img/enemy_banner_0.png" alt="Ad Banner" width="48" height="48"> | **Ad Banner**<br>Keeps summoning new pop-ups. | calls reinforcements | 46 | 30 | 6 | 6 | Cooling Loop, Neural Core |
-| <img src="../img/enemy_miner_0.png" alt="Crypto Miner" width="40" height="40"> | **Crypto Miner**<br>Steals your crystals and grows from them. | steals crystals and flees | 34 | 56 | 6 | 3 | Server Hall, High Voltage Core |
+| <img src="../img/enemy_miner_0.png" alt="Crypto Miner" width="40" height="40"> | **Crypto Miner**<br>Steals your chips and grows from them. | steals chips and flees | 34 | 56 | 6 | 3 | Server Hall, High Voltage Core |

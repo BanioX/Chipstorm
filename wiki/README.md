@@ -1,10 +1,10 @@
 <!-- Automatisch erzeugt mit npm run wiki – nicht von Hand bearbeiten -->
 
-# Siliziumnacht – Wiki
+# Chipstorm – Wiki
 
 <img src="img/app_icon.png" alt="Logo" width="64" height="64">
 
-In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-ups und Datenpakete sind außer Kontrolle. Du bist ein kleines Schutzprogramm und musst eine **Rechennacht von 30 Minuten** überstehen, bis der Neustart kommt. Deine Waffen feuern von selbst: Du bewegst dich, sammelst Kristalle und wählst bei jedem Stufenaufstieg ein Upgrade.
+In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-ups und Datenpakete sind außer Kontrolle. Du bist ein kleines Schutzprogramm und musst eine **Rechennacht von 30 Minuten** überstehen, bis der Neustart kommt. Deine Waffen feuern von selbst: Du bewegst dich, sammelst Chips und wählst bei jedem Stufenaufstieg ein Upgrade.
 
 ## Seiten
 

@@ -1,10 +1,10 @@
-# Siliziumnacht – Design-Dokument
+# Chipstorm – Design-Dokument
 
 > Automatisch erzeugt mit `npm run docs` aus `src/data/*` und `src/i18n/de.ts`. Zahlen sind die Werte im Spiel.
 
 ## Idee
 
-In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-ups und Datenpakete sind außer Kontrolle. Du bist ein kleines Schutzprogramm und musst eine **Rechennacht von 30 Minuten** überleben, bis der Neustart kommt. Deine Waffen feuern von selbst; du bewegst dich, sammelst Kristalle (Erfahrung) und wählst bei jedem Stufenaufstieg ein Upgrade. Bei 10, 20 und 30 Minuten kommen Bosse; der dritte beendet den Lauf als Sieg.
+In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-ups und Datenpakete sind außer Kontrolle. Du bist ein kleines Schutzprogramm und musst eine **Rechennacht von 30 Minuten** überleben, bis der Neustart kommt. Deine Waffen feuern von selbst; du bewegst dich, sammelst Chips (Erfahrung) und wählst bei jedem Stufenaufstieg ein Upgrade. Bei 10, 20 und 30 Minuten kommen Bosse; der dritte beendet den Lauf als Sieg.
 
 Ton: dunkel-bunt, Neon auf Nachtblau, mit leichtem Humor (Bugs, Pop-ups, Kekse, ein Toaster mit Wut).
 
@@ -398,7 +398,7 @@ Leben und Schaden wachsen mit dem Leben-Faktor der Stage-Zeitachse (siehe unten)
 | **Servohund** | charge | 36 | 50 | 12 | 4 | Holt aus und sprintet los. Achte auf die Warnlinie. |
 | **Saugroboter** | orbit | 22 | 70 | 7 | 2 | Kreist in Formation und zieht die Schlinge zu. |
 | **Werbebanner** | summon | 46 | 30 | 6 | 6 | Ruft ständig neue Pop-ups herbei. |
-| **Krypto-Miner** | thief | 34 | 56 | 6 | 3 | Stiehlt deine Kristalle und wird davon größer. |
+| **Krypto-Miner** | thief | 34 | 56 | 6 | 3 | Stiehlt deine Chips und wird davon größer. |
 
 ## Bosse
 
@@ -546,14 +546,14 @@ Jeder Lauf versteckt höchstens ein noch nicht gefundenes Relikt der Stage, 1500
 | **Not-Akku** | Hochspannungskern | Einmal pro Lauf wiederbelebt werden. | Langläufer (Überlebe 20 Minuten in einem Lauf.) |
 | **Goldene Platine** | Hochspannungskern | Gegner lassen Münzen fallen. | – |
 | **Kodex-Fragment** | Neuronaler Kern | Der Kodex zeigt Hinweise zu unentdeckten Einträgen. | – |
-| **Magnetkern** | Neuronaler Kern | Alle 60 Sekunden zieht ein Magnetimpuls alle Kristalle an. | Sammelleidenschaft (Sammle 50 Items.) |
+| **Magnetkern** | Neuronaler Kern | Alle 60 Sekunden zieht ein Magnetimpuls alle Chips an. | Sammelleidenschaft (Sammle 50 Items.) |
 
 ## Items am Boden
 
 | Item | Chance je Kill (×Glück) | Wirkung |
 |---|---|---|
 | **Energiezelle** | 0,35 % | Heilt 30 Leben. |
-| **Datenmagnet** | 0,11 % | Zieht alle Kristalle an. |
+| **Datenmagnet** | 0,11 % | Zieht alle Chips an. |
 | **Formatierung** | 0,08 % | Löscht alle Gegner auf dem Bildschirm. |
 | **Zeitstopp** | 0,06 % | Friert alle Gegner 5 Sekunden ein. |
 | **Goldbeutel** | 0,2 % | +25 Gold. |

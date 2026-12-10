@@ -17,14 +17,14 @@ In jedem Lauf liegt das erste noch nicht gefundene Relikt des Sektors versteckt,
 | <img src="img/icon_r_revive.png" alt="Not-Akku" width="32" height="32"> | **Not-Akku** | Hochspannungskern | Einmal pro Lauf wiederbelebt werden. | [Langläufer](Erfolge.md#a_time_20): Überlebe 20 Minuten in einem Lauf. |
 | <img src="img/icon_r_goldchip.png" alt="Goldene Platine" width="32" height="32"> | **Goldene Platine** | Hochspannungskern | Gegner lassen Münzen fallen. | – |
 | <img src="img/icon_r_codex.png" alt="Kodex-Fragment" width="32" height="32"> | **Kodex-Fragment** | Neuronaler Kern | Der Kodex zeigt Hinweise zu unentdeckten Einträgen. | – |
-| <img src="img/icon_r_magnet.png" alt="Magnetkern" width="32" height="32"> | **Magnetkern** | Neuronaler Kern | Alle 60 Sekunden zieht ein Magnetimpuls alle Kristalle an. | [Sammelleidenschaft](Erfolge.md#a_items_50): Sammle 50 Items. |
+| <img src="img/icon_r_magnet.png" alt="Magnetkern" width="32" height="32"> | **Magnetkern** | Neuronaler Kern | Alle 60 Sekunden zieht ein Magnetimpuls alle Chips an. | [Sammelleidenschaft](Erfolge.md#a_items_50): Sammle 50 Items. |
 
 ## Gegenstände am Boden
 
 | | Gegenstand | Chance je Gegner | Wirkung |
 |---|---|---:|---|
 | <img src="img/item_heal.png" alt="Energiezelle" width="28" height="28"> | **Energiezelle** | 0,35 % | Heilt 30 Leben. |
-| <img src="img/item_magnet.png" alt="Datenmagnet" width="28" height="28"> | **Datenmagnet** | 0,11 % | Zieht alle Kristalle an. |
+| <img src="img/item_magnet.png" alt="Datenmagnet" width="28" height="28"> | **Datenmagnet** | 0,11 % | Zieht alle Chips an. |
 | <img src="img/item_bomb.png" alt="Formatierung" width="28" height="28"> | **Formatierung** | 0,08 % | Löscht alle Gegner auf dem Bildschirm. |
 | <img src="img/item_freeze.png" alt="Zeitstopp" width="28" height="28"> | **Zeitstopp** | 0,06 % | Friert alle Gegner 5 Sekunden ein. (nach dem Relikt Zeitkapsel) |
 | <img src="img/item_gold.png" alt="Goldbeutel" width="28" height="28"> | **Goldbeutel** | 0,2 % | +25 Gold. |

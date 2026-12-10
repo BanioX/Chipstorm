@@ -1,4 +1,4 @@
-/* Siliziumnacht – Menü-Bildschirme (Titel, Figuren, Sektoren, Shop, Kodex, Erfolge, Einstellungen, Mitwirkende).
+/* Chipstorm – Menü-Bildschirme (Titel, Figuren, Sektoren, Shop, Kodex, Erfolge, Einstellungen, Mitwirkende).
    Baut auf style.css auf (.screen, .top, .body, .panel, .btn, .card …). Alles skaliert mit var(--ui). */
 
 /* Große Bildschirme: ganze Menüs in ganzzahlig-freundlichen Stufen vergrößern (1920×1080 sieht dann aus wie 1280×720) */

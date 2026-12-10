@@ -1,12 +1,12 @@
 {
-  "name": "siliziumnacht",
-  "productName": "Siliziumnacht",
+  "name": "chipstorm",
+  "productName": "Chipstorm",
   "private": true,
   "version": "1.0.0",
-  "description": "Siliziumnacht – ein Survivors-Spiel im Inneren eines erwachten Supercomputers",
+  "description": "Chipstorm – ein Survivors-Spiel im Inneren eines erwachten Supercomputers",
   "type": "module",
   "main": "electron/main.cjs",
-  "author": "Siliziumnacht-Team",
+  "author": "Chipstorm-Team",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=22.0.0"
@@ -51,9 +51,9 @@
     "phaser": "3.90.0"
   },
   "build": {
-    "appId": "de.siliziumnacht.game",
-    "productName": "Siliziumnacht",
-    "copyright": "Siliziumnacht",
+    "appId": "de.chipstorm.game",
+    "productName": "Chipstorm",
+    "copyright": "Chipstorm",
     "directories": {
       "output": "release",
       "buildResources": "build"

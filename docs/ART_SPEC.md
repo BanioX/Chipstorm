@@ -1,4 +1,4 @@
-# Grafik-Spezifikation (Siliziumnacht)
+# Grafik-Spezifikation (Chipstorm)
 
 Alle Grafiken entstehen als Code in `src/art/*.ts` mit dem Pixel-Zeichner `Pix` (`src/art/pix.ts`) und der festen
 Palette (`src/art/palette.ts`, Namen in `C`). `npm run art` baut daraus den Atlas `public/assets/atlas.png/json`.

@@ -1,6 +1,6 @@
 /** Deutsche Texte (Standardsprache). Schlüssel sind IDs; Platzhalter {n}. Neue Inhalte: hier und in en.ts ergänzen. */
 export const de: Record<string, string> = {
-  'game.title': 'Siliziumnacht',
+  'game.title': 'Chipstorm',
   'game.tagline': 'Überlebe die Rechennacht bis zum Neustart.',
   // ---------- Menüs ----------
   'menu.play': 'Spielen', 'menu.shop': 'Shop', 'menu.codex': 'Kodex', 'menu.achievements': 'Erfolge', 'menu.settings': 'Einstellungen',
@@ -25,7 +25,7 @@ export const de: Record<string, string> = {
   'combo.1': 'ZERSPRUNGEN', 'combo.2': 'DETONATION', 'combo.3': 'AUSBREITEN', 'combo.4': 'THERMOSCHOCK', 'combo.5': 'EKLIPSE', 'combo.6': 'NETZWURM', 'combo.7': 'HINRICHTUNG',
   // ---------- Tutorial ----------
   'tut.move.kb': 'Bewege dich mit WASD oder den Pfeiltasten.', 'tut.move.pad': 'Bewege dich mit dem linken Stick.', 'tut.move.touch': 'Lege den Daumen irgendwo hin und ziehe zum Laufen.',
-  'tut.attack': 'Deine Waffe feuert von selbst. Halte Abstand!', 'tut.gems': 'Sammle die Kristalle für Erfahrung.', 'tut.level': 'Bei jedem Stufenaufstieg wählst du ein Upgrade.',
+  'tut.attack': 'Deine Waffe feuert von selbst. Halte Abstand!', 'tut.gems': 'Sammle die Chips für Erfahrung.', 'tut.level': 'Bei jedem Stufenaufstieg wählst du ein Upgrade.',
   'tut.pause.kb': 'Esc oder P pausiert und zeigt deinen Build.', 'tut.pause.pad': 'Start pausiert und zeigt deinen Build.', 'tut.pause.touch': 'Oben rechts pausierst du.',
   'tut.done': 'Überlebe 30 Minuten bis zum Neustart. Viel Glück, kleines Programm!', 'tut.skip': 'Tutorial überspringen',
   // ---------- Werte ----------
@@ -120,7 +120,7 @@ export const de: Record<string, string> = {
   'e.dog.name': 'Servohund', 'e.dog.desc': 'Holt aus und sprintet los. Achte auf die Warnlinie.',
   'e.vacuum.name': 'Saugroboter', 'e.vacuum.desc': 'Kreist in Formation und zieht die Schlinge zu.',
   'e.banner.name': 'Werbebanner', 'e.banner.desc': 'Ruft ständig neue Pop-ups herbei.',
-  'e.miner.name': 'Krypto-Miner', 'e.miner.desc': 'Stiehlt deine Kristalle und wird davon größer.',
+  'e.miner.name': 'Krypto-Miner', 'e.miner.desc': 'Stiehlt deine Chips und wird davon größer.',
   'e.pillar.name': 'Datensäule', 'e.pillar.desc': 'Zerstörbar. Enthält oft Nützliches.',
   // ---------- Bosse ----------
   'b.rack.name': 'Rack-Koloss', 'b.rack.desc': 'Vierzig Höheneinheiten schlechte Laune.',
@@ -148,10 +148,10 @@ export const de: Record<string, string> = {
   'r.revive.name': 'Not-Akku', 'r.revive.desc': 'Einmal pro Lauf wiederbelebt werden.',
   'r.goldchip.name': 'Goldene Platine', 'r.goldchip.desc': 'Gegner lassen Münzen fallen.',
   'r.codex.name': 'Kodex-Fragment', 'r.codex.desc': 'Der Kodex zeigt Hinweise zu unentdeckten Einträgen.',
-  'r.magnet.name': 'Magnetkern', 'r.magnet.desc': 'Alle 60 Sekunden zieht ein Magnetimpuls alle Kristalle an.',
+  'r.magnet.name': 'Magnetkern', 'r.magnet.desc': 'Alle 60 Sekunden zieht ein Magnetimpuls alle Chips an.',
   'r.hint': 'Liegt versteckt in: {n}',
   // ---------- Items ----------
-  'i.heal.name': 'Energiezelle', 'i.heal.desc': 'Heilt 30 Leben.', 'i.magnet.name': 'Datenmagnet', 'i.magnet.desc': 'Zieht alle Kristalle an.',
+  'i.heal.name': 'Energiezelle', 'i.heal.desc': 'Heilt 30 Leben.', 'i.magnet.name': 'Datenmagnet', 'i.magnet.desc': 'Zieht alle Chips an.',
   'i.bomb.name': 'Formatierung', 'i.bomb.desc': 'Löscht alle Gegner auf dem Bildschirm.', 'i.freeze.name': 'Zeitstopp', 'i.freeze.desc': 'Friert alle Gegner 5 Sekunden ein.',
   'i.gold.name': 'Goldbeutel', 'i.gold.desc': '+25 Gold.', 'i.coin.name': 'Münze', 'i.coin.desc': '+2 Gold.', 'i.chest.name': 'Boss-Truhe', 'i.chest.desc': 'Enthält 1, 3 oder 5 Upgrades – oder eine Evolution.',
   // ---------- Shop ----------
@@ -200,7 +200,7 @@ export const de: Record<string, string> = {
   'set.fps': 'Debug-Anzeige (F3)', 'set.fullscreen': 'Vollbild', 'set.on': 'An', 'set.off': 'Aus', 'set.tutorial': 'Tutorial wiederholen',
   'key.up': 'Hoch', 'key.down': 'Runter', 'key.left': 'Links', 'key.right': 'Rechts', 'key.pause': 'Pause', 'key.confirm': 'Bestätigen', 'key.debug': 'Debug',
   // ---------- Mitwirkende ----------
-  'cred.text': 'Siliziumnacht ist ein eigenständiges Spiel. Alle Grafiken, Klänge und Musikstücke werden im Code erzeugt: Pixel für Pixel und Welle für Welle.',
+  'cred.text': 'Chipstorm ist ein eigenständiges Spiel. Alle Grafiken, Klänge und Musikstücke werden im Code erzeugt: Pixel für Pixel und Welle für Welle.',
   'cred.made': 'Spielidee, Code, Pixel-Art, Audio', 'cred.tech': 'Technik: Phaser 3, TypeScript, Vite, WebAudio, Electron, Capacitor', 'cred.thanks': 'Danke fürs Spielen – und fürs Neustarten.',
   // ---------- Level-up-Beschreibungen ----------
   'up.dmg': '+{n} Schaden', 'up.cooldown': '{n} s Abklingzeit', 'up.amount': '+{n} Anzahl', 'up.area': '+{n} % Fläche', 'up.speed': '+{n} Tempo', 'up.duration': '+{n} s Dauer',
@@ -219,7 +219,7 @@ export const de: Record<string, string> = {
   'set.tutorialOn': 'Das Tutorial läuft beim nächsten Lauf wieder.', 'set.resetDone': 'Spielstand gelöscht.',
   'set.dataHelp': 'Exportiere deinen Spielstand als Datei, um ihn zu sichern oder auf ein anderes Gerät mitzunehmen.',
   'keyname.Space': 'Leertaste', 'keyname.Escape': 'Esc', 'keyname.Enter': 'Enter', 'keyname.Backquote': '^',
-  'cred.team': 'Das Siliziumnacht-Team', 'cred.codeTitle': 'Aus Code', 'cred.code': 'Keine fertigen Bild- oder Tondateien: Pixel, Klänge und Musik sind Programmcode.',
+  'cred.team': 'Das Chipstorm-Team', 'cred.codeTitle': 'Aus Code', 'cred.code': 'Keine fertigen Bild- oder Tondateien: Pixel, Klänge und Musik sind Programmcode.',
   'debug.title': 'Debug',
   'run.again': 'Nochmal',
   'run.chars': 'Figur wechseln',

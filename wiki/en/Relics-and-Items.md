@@ -17,14 +17,14 @@ Each run hides the sector’s first relic you have not found yet, 1500–2300 pi
 | <img src="../img/icon_r_revive.png" alt="Backup Battery" width="32" height="32"> | **Backup Battery** | High Voltage Core | Revive once per run. | [Long Runner](Achievements.md#a_time_20): Survive 20 minutes in one run. |
 | <img src="../img/icon_r_goldchip.png" alt="Golden Board" width="32" height="32"> | **Golden Board** | High Voltage Core | Enemies drop coins. | – |
 | <img src="../img/icon_r_codex.png" alt="Codex Fragment" width="32" height="32"> | **Codex Fragment** | Neural Core | The codex shows hints for undiscovered entries. | – |
-| <img src="../img/icon_r_magnet.png" alt="Magnet Core" width="32" height="32"> | **Magnet Core** | Neural Core | Every 60 seconds a magnetic pulse pulls in all crystals. | [Hoarder](Achievements.md#a_items_50): Collect 50 items. |
+| <img src="../img/icon_r_magnet.png" alt="Magnet Core" width="32" height="32"> | **Magnet Core** | Neural Core | Every 60 seconds a magnetic pulse pulls in all chips. | [Hoarder](Achievements.md#a_items_50): Collect 50 items. |
 
 ## Items on the ground
 
 | | Item | Chance per enemy | Effect |
 |---|---|---:|---|
 | <img src="../img/item_heal.png" alt="Energy Cell" width="28" height="28"> | **Energy Cell** | 0.35 % | Heals 30 health. |
-| <img src="../img/item_magnet.png" alt="Data Magnet" width="28" height="28"> | **Data Magnet** | 0.11 % | Pulls in all crystals. |
+| <img src="../img/item_magnet.png" alt="Data Magnet" width="28" height="28"> | **Data Magnet** | 0.11 % | Pulls in all chips. |
 | <img src="../img/item_bomb.png" alt="Format" width="28" height="28"> | **Format** | 0.08 % | Erases every enemy on screen. |
 | <img src="../img/item_freeze.png" alt="Time Stop" width="28" height="28"> | **Time Stop** | 0.06 % | Freezes all enemies for 5 seconds. (after the relic Time Capsule) |
 | <img src="../img/item_gold.png" alt="Gold Pouch" width="28" height="28"> | **Gold Pouch** | 0.2 % | +25 gold. |

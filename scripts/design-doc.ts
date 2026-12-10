@@ -26,13 +26,13 @@ const name = (k: string) => t(k);
 const achText = (a: AchievementDef) => t('ach.' + a.kind, { n: a.target, s: a.arg ? t(`s.${a.arg}.name`) : '' });
 const unlockOf = (id: string | undefined) => (id ? `${t('achn.' + id)} (${achText(ACHIEVEMENTS.find((a) => a.id === id)!)})` : 'von Anfang an');
 
-L('# Siliziumnacht – Design-Dokument');
+L('# Chipstorm – Design-Dokument');
 L();
 L('> Automatisch erzeugt mit `npm run docs` aus `src/data/*` und `src/i18n/de.ts`. Zahlen sind die Werte im Spiel.');
 L();
 L('## Idee');
 L();
-L('In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-ups und Datenpakete sind außer Kontrolle. Du bist ein kleines Schutzprogramm und musst eine **Rechennacht von 30 Minuten** überleben, bis der Neustart kommt. Deine Waffen feuern von selbst; du bewegst dich, sammelst Kristalle (Erfahrung) und wählst bei jedem Stufenaufstieg ein Upgrade. Bei 10, 20 und 30 Minuten kommen Bosse; der dritte beendet den Lauf als Sieg.');
+L('In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-ups und Datenpakete sind außer Kontrolle. Du bist ein kleines Schutzprogramm und musst eine **Rechennacht von 30 Minuten** überleben, bis der Neustart kommt. Deine Waffen feuern von selbst; du bewegst dich, sammelst Chips (Erfahrung) und wählst bei jedem Stufenaufstieg ein Upgrade. Bei 10, 20 und 30 Minuten kommen Bosse; der dritte beendet den Lauf als Sieg.');
 L();
 L('Ton: dunkel-bunt, Neon auf Nachtblau, mit leichtem Humor (Bugs, Pop-ups, Kekse, ein Toaster mit Wut).');
 L();
