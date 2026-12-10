@@ -10,7 +10,8 @@ Alles darin ist selbst gemacht: Pixelgrafik aus Code, Musik und Geräusche per S
 
 ## Spielen
 
-- **Im Browser:** https://claude.ai/artifact/4cLisBbUvoRh2VdkWie34h (Artifact, zunächst nur für den Besitzer sichtbar, über „Teilen“ freigebbar). In dieser eingebetteten Ansicht gibt es keinen Offline-Modus und keinen Datei-Download. Der Spielstand-Export kopiert deshalb zusätzlich in die Zwischenablage. Wer das Spiel als installierbare PWA mit Offline-Modus will, legt `dist/` auf einen eigenen https-Webspace.
+- **Im Browser (PWA):** https://siliziumnacht.hyseni-alban.workers.dev, offline spielbar und über „Zum Startbildschirm hinzufügen“ wie eine App installierbar.
+- **Als Claude-Artifact:** https://claude.ai/artifact/4cLisBbUvoRh2VdkWie34h (zunächst nur für den Besitzer sichtbar). Dort gibt es keinen Offline-Modus und keinen Datei-Download. Der Spielstand-Export kopiert deshalb zusätzlich in die Zwischenablage.
 - **Desktop:** `release/` nach `npm run dist:linux` bzw. `npm run dist:win`.
 
 ## Inhalt
@@ -159,7 +160,7 @@ Ergebnisse und Waffen-Statistik stehen in [docs/BALANCE.md](docs/BALANCE.md). Di
 
 `npm run build` erzeugt `dist/`, eine statische Seite mit relativen Pfaden. Sie läuft auf jedem Webspace mit https. Dort installiert der Service Worker das Spiel offline, und man kann es wie eine App auf den Startbildschirm legen. Bei einer neuen Version die Cache-Version in `public/sw.js` hochzählen.
 
-**Cloudflare (eingerichtet):** `wrangler.jsonc` beschreibt einen Worker `siliziumnacht`, der nur `dist/` ausliefert, ohne eigenen Code. `npm run deploy` baut und lädt hoch (braucht `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` in der Umgebung). Danach läuft das Spiel unter `https://siliziumnacht.<dein-subdomain>.workers.dev`. Der kostenlose Plan reicht.
+**Cloudflare (eingerichtet):** Das Spiel läuft als Worker `siliziumnacht` unter **https://siliziumnacht.hyseni-alban.workers.dev**. `npm run deploy` baut, packt alle Dateien aus `dist/` mit `scripts/cf-embed.mjs` direkt in den Worker (Ordner `.cf/`, nicht im Repo) und lädt hoch. Dafür braucht es `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` in der Umgebung. Der Worker hat keinen eigenen Code außer der Auslieferung und läuft im kostenlosen Plan.
 
 Andere Wege:
 

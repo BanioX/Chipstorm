@@ -21,5 +21,5 @@ Survivors-Spiel (Bullet Heaven) über einen Supercomputer: Phaser 3, TypeScript 
 
 ## Veröffentlichen
 
-- Web: `npm run deploy` (Cloudflare Worker `siliziumnacht`, liefert `dist/` aus). Vorher die Cache-Version in `public/sw.js` hochzählen.
+- Web: `npm run deploy` (Cloudflare Worker `siliziumnacht`, https://siliziumnacht.hyseni-alban.workers.dev; `scripts/cf-embed.mjs` packt `dist/` in den Worker). Vorher die Cache-Version in `public/sw.js` hochzählen.
 - Desktop: `npm run dist:linux`, `npm run dist:win` (Ausgabe in `release/`, nicht im Repo).

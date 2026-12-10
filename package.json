@@ -30,7 +30,7 @@
     "cap:ios": "npm run cap:sync && cap open ios",
     "wiki": "tsx scripts/wiki.ts",
     "wiki:check": "tsx scripts/wiki.ts --check",
-    "deploy": "npm run build && npx -y wrangler@4 deploy"
+    "deploy": "npm run build && node scripts/cf-embed.mjs && cd .cf && npx -y wrangler@4 deploy"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.0.0",
