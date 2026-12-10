@@ -435,14 +435,16 @@ export class SfxBank {
   }
 
   play(name: Sfx, opts?: SfxOpts): void {
+    if (this.s.ctx.state !== 'running') return;
+    this.playAt(name, this.s.ctx.currentTime, performance.now(), opts);
+  }
+
+  /** Effekt zu einer festen Zeit planen (ms = Uhr für die Mindestpause); auch für Offline-Rendern (Trailer) */
+  playAt(name: Sfx, now: number, ms: number, opts?: SfxOpts): void {
     const d = DEFS[name];
     if (d === undefined) return;
     const sl = this.slots.get(name)!;
-    const ms = performance.now();
     if (ms - sl.last < d.gap) return;
-    const ctx = this.s.ctx;
-    if (ctx.state !== 'running') return;
-    const now = ctx.currentTime;
     const ends = sl.ends;
     let slot = -1;
     for (let i = 0; i < ends.length; i++) if (ends[i] <= now) { slot = i; break; }

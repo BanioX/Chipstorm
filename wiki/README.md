@@ -6,6 +6,8 @@
 
 In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-ups und Datenpakete sind außer Kontrolle. Du bist ein kleines Schutzprogramm und musst eine **Rechennacht von 30 Minuten** überstehen, bis der Neustart kommt. Deine Waffen feuern von selbst: Du bewegst dich, sammelst Chips und wählst bei jedem Stufenaufstieg ein Upgrade.
 
+**Neu hier?** Die [Spielanleitung](../docs/Anleitung.md) erklärt alles Schritt für Schritt. 🎬 [Trailer ansehen](../media/chipstorm-trailer-de.mp4)
+
 ## Seiten
 
 - [Grundlagen](Grundlagen.md)

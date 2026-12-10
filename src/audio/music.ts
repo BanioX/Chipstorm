@@ -728,6 +728,21 @@ export class Music {
   players(): number { return (this.cur ? 1 : 0) + this.dying.size; }
 }
 
+/**
+ * Offline-Rendern (Trailer): Track von t0 bis t1 planen, Intensität je Takt aus intensityAt(t).
+ * fadeOut > 0 blendet am Ende aus. Liefert nichts zurück, die Knoten hängen an dest.
+ */
+export function scheduleTrack(s: Synth, dest: AudioNode, track: Exclude<Track, 'none'>, t0: number, t1: number, intensityAt: (t: number) => number, fade = FADE, fadeOut = FADE): void {
+  let cur = t0;
+  const p = new Player(s, DEFS[track], compose(DEFS[track]), dest, () => intensityAt(cur), t0, fade);
+  for (cur = t0; cur < t1; cur += 0.25) p.tick(cur, Math.min(t1, cur + 0.25));
+  if (fadeOut > 0) {
+    const g = p.out.gain, v = DEFS[track].vol;
+    g.setValueAtTime(v, t1 - fadeOut);
+    g.linearRampToValueAtTime(0.0001, t1);
+  }
+}
+
 /** Für Tests: komponierten Song eines Tracks ansehen */
 export function composeTrack(track: Exclude<Track, 'none'>): Song {
   return compose(DEFS[track]);

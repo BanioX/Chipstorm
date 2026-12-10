@@ -11,6 +11,7 @@ Survivors-Spiel (Bullet Heaven) über einen Supercomputer: Phaser 3, TypeScript 
 - Spielstand nie brechen: neue Felder mit Standardwert in `fresh()`, Umzüge in `migrate()` (`src/core/save.ts`), Version hochzählen, Test in `tests/unit/save.test.ts`.
 - Logik (`src/core`) kennt weder Phaser noch DOM. Inhalte stehen als Daten in `src/data`.
 - Grafik, Musik und Geräusche entstehen aus Code (`src/art`, `src/audio`). Keine fremden Assets, Namen oder Figuren.
+- Spielanleitung: `docs/Anleitung.md` (Deutsch) und `docs/Manual.md` (Englisch) von Hand, immer beide gleich halten. Nach sichtbaren Änderungen an Titel, Figurenwahl, Level-up oder Pause: `npm run build && node scripts/manual-shots.mjs`.
 - Antworten an den Nutzer auf Deutsch, mit „du“.
 
 ## Testen
@@ -23,3 +24,4 @@ Survivors-Spiel (Bullet Heaven) über einen Supercomputer: Phaser 3, TypeScript 
 
 - Web: `npm run deploy` (Cloudflare Worker `chipstorm`, https://chipstorm.hyseni-alban.workers.dev; `scripts/cf-embed.mjs` packt `dist/` in den Worker). Vorher die Cache-Version in `public/sw.js` hochzählen.
 - Desktop: `npm run dist:linux`, `npm run dist:win` (Ausgabe in `release/`, nicht im Repo).
+- Trailer: `npm run trailer` (Aufnahme aus dem echten Spiel, Szenen in `scripts/trailer/make.mjs`), dann `trailer/chipstorm-trailer-*.mp4` nach `media/` kopieren. Jede Datei unter 50 MB halten (GitHub), sonst mit höherer CRF neu kodieren.

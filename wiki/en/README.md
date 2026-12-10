@@ -6,6 +6,8 @@
 
 Inside a supercomputer the AI **OMNIKERN** has awoken. Printers, toasters, pop-ups and data packets are out of control. You are a small guardian program and must survive a **30-minute compute night** until the reboot. Your weapons fire on their own: you move, collect chips and pick an upgrade at every level-up.
 
+**New here?** The [game manual](../../docs/Manual.md) explains everything step by step. 🎬 [Watch the trailer](../../media/chipstorm-trailer-en.mp4)
+
 ## Pages
 
 - [Basics](Basics.md)

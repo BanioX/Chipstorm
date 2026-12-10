@@ -8,6 +8,16 @@ Alles darin ist selbst gemacht: Pixelgrafik aus Code, Musik und Geräusche per S
 - **Steuerung:** Tastatur, Gamepad und Touch (dynamischer Joystick). Das Spiel erkennt das Gerät selbst, und jedes Menü funktioniert mit allen drei.
 - **Sprachen:** Deutsch (Standard) und Englisch, nach Gerätesprache gewählt, umschaltbar direkt auf dem Titel (DE / EN) und in den Einstellungen.
 
+## Trailer und Anleitung
+
+[![Trailer ansehen](media/trailer-poster.jpg)](media/chipstorm-trailer-de.mp4)
+
+- 🎬 **Trailer** (2:46, in Kapiteln: Programme, Sektoren, alle 20 Specials, alle 12 Bosse, Finale): [Deutsch](media/chipstorm-trailer-de.mp4) · [English](media/chipstorm-trailer-en.mp4)
+- 📖 **Spielanleitung:** [Deutsch](docs/Anleitung.md) · [English](docs/Manual.md)
+- 📚 **Wiki:** [Deutsch](wiki/README.md) · [English](wiki/en/README.md)
+
+Der Trailer entsteht aus dem echten Spiel mit `npm run trailer` (siehe unten).
+
 ## Spielen
 
 - **Im Browser (PWA):** https://chipstorm.hyseni-alban.workers.dev, offline spielbar und über „Zum Startbildschirm hinzufügen“ wie eine App installierbar.
@@ -71,12 +81,14 @@ chipstorm/
 │  ├─ input/       Tastatur, Gamepad, Touch-Joystick, Belegung
 │  ├─ i18n/        de.ts, en.ts
 │  └─ platform/    Speicher (localStorage oder Capacitor Preferences), Export und Import
-├─ scripts/        build-art (Atlas), sim (Balance), design-doc (DESIGN.md), Vorschauen
+├─ scripts/        build-art (Atlas), sim (Balance), design-doc (DESIGN.md), wiki, manual-shots (Bilder der Anleitung),
+│                  trailer/ (Trailer aus dem echten Spiel), Vorschauen
 ├─ tests/unit/     Vitest: Schadensformel, Upgrade-Auswahl, Evolution/Fusion, Status, Migration
 ├─ tests/e2e/      Playwright: Start, Lauf, Level-up, Pause, Game Over, Shop, Stresstest
 ├─ electron/       Desktop-Hülle (Vollbild/Fenster, Fensterzustand, app://-Protokoll)
 ├─ public/         Manifest, Service Worker, Icons
-└─ docs/           DESIGN.md (alle Werte), BALANCE.md (Simulation), ART_SPEC.md
+├─ media/          Trailer (Deutsch, Englisch) und Vorschaubild
+└─ docs/           Anleitung.md / Manual.md (Spielanleitung), DESIGN.md (alle Werte), BALANCE.md (Simulation), ART_SPEC.md
 ```
 
 **Logik und Darstellung sind getrennt.** `src/core` kennt weder Phaser noch das DOM. Die Welt meldet Ereignisse wie Treffer, Explosion oder Aufsammeln über einen Ringpuffer (`core/fx.ts`), und `render/view.ts` macht daraus Bilder und Töne. Deshalb läuft dieselbe Logik auch ohne Bildschirm, schneller als Echtzeit (Balance-Simulation, Unit-Tests).
@@ -167,6 +179,17 @@ Andere Wege:
 - **GitHub Pages:** bei privaten Repos nur mit einem bezahlten GitHub-Plan.
 - **Netlify:** `dist/` hochladen.
 - **itch.io:** `dist/` als ZIP hochladen und „This file will be played in the browser“ wählen.
+
+### Trailer
+
+```bash
+npm run trailer                       # beide Trailer neu bauen (etwa 20 Minuten)
+npm run trailer -- --only=specials    # nur ein Kapitel aufnehmen, zum Ausprobieren
+```
+
+`scripts/trailer/make.mjs` startet einen Vite-Dev-Server und nimmt das echte Spiel in Chromium auf. Jedes Bild bekommt eine feste Zeit (1/30 s), darum wird es flüssig, auch auf einem Rechner ohne Grafikkarte. Dafür steuert `scripts/trailer/api.ts` die Szenen: Figur, Sektor, Waffe, Gegnermenge, Boss. Die Soundeffekte des Spiels werden mitgeschrieben. `scripts/trailer/studio.ts` rendert die Bauchbinden und Kapitel-Tafeln auf Deutsch und Englisch, dazu Musik und Effekte offline mit dem Synthesizer des Spiels. ffmpeg schneidet alles zusammen. Ergebnis: `trailer/chipstorm-trailer-de.mp4` und `-en.mp4` (1920×1080), dazu `-720p.mp4` (unter 50 MB). Die 720p-Fassungen liegen im Repo unter `media/`.
+
+Die Bilder der Spielanleitung erneuert `node scripts/manual-shots.mjs` (nach `npm run build`).
 
 ### Desktop (Electron, Steam)
 
