@@ -1,6 +1,7 @@
 /** Debug-Anzeige (F3 / Select): Bildrate, Objektzahlen, Rechenzeit je Bild */
 import type { World } from '../../core/world';
 import { h } from '../dom';
+import { t } from '../../i18n';
 
 export class Debug {
   private el = h('pre.debug');
@@ -12,7 +13,6 @@ export class Debug {
     (window as unknown as { snDebug: unknown }).snDebug = this.stats;
   }
   setVisible(v: boolean): void { this.on = v; if (v) document.getElementById('ui')!.appendChild(this.el); else this.el.remove(); }
-  toggle(): void { this.setVisible(!this.on); }
   update(w: World, deltaMs: number): void {
     this.acc += deltaMs; this.frames++; this.worst = Math.max(this.worst, deltaMs); this.t += deltaMs;
     if (this.acc >= 500) {
@@ -25,8 +25,8 @@ export class Debug {
         const v = this.host.view;
         this.el.textContent = `FPS ${s.fps}  (min ${s.minFps}, worst ${s.worstMs} ms)\n` +
           `Sim ${this.host.stepMs.toFixed(2)} ms\n` +
-          `Gegner ${w.eCount}  Geschosse ${w.pCount}  Gegnerschüsse ${w.qCount}\n` +
-          `Chips ${w.gCount}  Partikel ${v.parts.count + v.partsAdd.count}  Zahlen ${v.nums.count}`;
+          t('dbg.line1', { e: w.eCount, p: w.pCount, q: w.qCount }) + '\n' +
+          t('dbg.line2', { g: w.gCount, f: v.parts.count + v.partsAdd.count, n: v.nums.count });
       }
       this.acc = 0; this.frames = 0; this.worst = 0;
     }

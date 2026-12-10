@@ -6,7 +6,7 @@ Alles darin ist selbst gemacht: Pixelgrafik aus Code, Musik und Geräusche per S
 
 - **Plattformen:** Browser/PWA (offline spielbar), Desktop mit Electron (Windows, Linux, macOS; für Steam vorbereitet), Android und iOS mit Capacitor.
 - **Steuerung:** Tastatur, Gamepad und Touch (dynamischer Joystick). Das Spiel erkennt das Gerät selbst, und jedes Menü funktioniert mit allen drei.
-- **Sprachen:** Deutsch (Standard) und Englisch, nach Gerätesprache gewählt und in den Einstellungen umschaltbar.
+- **Sprachen:** Deutsch (Standard) und Englisch, nach Gerätesprache gewählt, umschaltbar direkt auf dem Titel (DE / EN) und in den Einstellungen.
 
 ## Spielen
 
@@ -52,7 +52,7 @@ Zum Testen gibt es zwei Adress-Zusätze:
 - `?stress` hält 600 Gegner, 1000 Geschosse und 300 Chips auf dem Feld, der Spieler ist dabei unverwundbar.
 - `?bot` lässt einen Bot spielen.
 
-F3 (Gamepad: Select) blendet die Debug-Anzeige mit Bildrate, Rechenzeit und Objektzahlen ein.
+F3 (Gamepad: Select) blendet die FPS-Anzeige mit Bildrate, Rechenzeit und Objektzahlen ein. Auf dem Handy gibt es dafür einen Schalter in der Pause. Die Wahl bleibt gespeichert.
 
 ## Aufbau
 

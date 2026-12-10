@@ -77,7 +77,7 @@ export class RunScene extends Phaser.Scene implements RunHost {
     this.fitZoom();
     input.onNav((e) => {
       if (!this.w) return;
-      if (e === 'debug') this.debug.toggle();
+      if (e === 'debug' && this.w) { this.setFps(!this.app.save.settings.showFps); this.app.save.settings.showFps = !this.app.save.settings.showFps; this.app.persist(); }
       if (e === 'pause' && input.seq !== this.navSeq && !this.blocked && !this.w.over) this.pause();
     });
     document.addEventListener('visibilitychange', () => { if (document.hidden && this.w && !this.blocked && !this.w.over) this.pause(); });
@@ -99,6 +99,9 @@ export class RunScene extends Phaser.Scene implements RunHost {
   }
 
   active(): boolean { return !!this.w; }
+
+  /** FPS-Anzeige zeigen oder verbergen (Pause-Schalter, F3); im Stresstest bleibt sie an */
+  setFps(on: boolean): void { this.debug.setVisible(on || this.stress); }
 
   start(opts: { char: string; stage: string; hard: boolean }): void {
     const s = this.app.save;

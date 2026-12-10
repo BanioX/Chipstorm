@@ -13,7 +13,8 @@
 | Zurück | Esc / Rücktaste | B | Zurück-Knopf |
 | Pause | Esc / P | Start | Knopf oben rechts |
 | Neu würfeln / Überspringen / Verbannen | R / Q / B | X / Y / LB | Knöpfe unter den Karten |
-| Debug-Anzeige | F3 | Select | – |
+| FPS-Anzeige | F3 | Select | Schalter in der Pause |
+| Sprache | Titel: DE / EN | Titel: DE / EN | Titel: DE / EN |
 
 Die Tasten lassen sich in den Einstellungen neu belegen. Das Spiel erkennt selbst, womit du spielst.
 

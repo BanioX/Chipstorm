@@ -129,6 +129,7 @@ body.input-touch .upcard .key, body.input-pad .upcard .key { display: none; }
 .tutskip { min-height: 32px !important; font-size: .72em; padding: 4px 8px; flex: none; }
 
 /* Debug */
-.debug { position: absolute; right: calc(8px + var(--safe-r)); bottom: calc(8px + var(--safe-b)); margin: 0; padding: 6px 8px; background: #000c; color: #7dffb0; font: 600 12px/1.35 var(--font); z-index: 60; pointer-events: none; }
+.debug { position: absolute; right: calc(8px + var(--safe-r)); bottom: calc(8px + var(--safe-b)); margin: 0; padding: 6px 8px; background: #000c; color: #7dffb0; font: 600 12px/1.35 var(--font); z-index: 15; pointer-events: none; }
+.pvol .se-tog { justify-self: start; }
 
 body.in-run #ui > .screen { display: none; }

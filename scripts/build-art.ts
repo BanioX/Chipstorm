@@ -38,7 +38,7 @@ for (const { def, pix } of sprites) {
 out('public/assets/atlas.png', encodePng(AW, AH, atlas));
 out('public/assets/atlas.json', JSON.stringify({ frames, meta: { app: 'chipstorm/build-art', image: 'atlas.png', size: { w: AW, h: AH }, scale: 1 } }));
 
-// ---- Icons: das App-Zeichen (app_icon, 32×32) hochskaliert auf Hintergrund ----
+// ---- Icons: das App-Zeichen (app_icon, 64×64) hochskaliert auf Hintergrund ----
 const icon = sprites.find((s) => s.def.key === 'app_icon');
 if (!icon) throw new Error('app_icon fehlt');
 function scaled(src: Pix, size: number, bg: number | null, margin: number): Buffer {
@@ -46,13 +46,19 @@ function scaled(src: Pix, size: number, bg: number | null, margin: number): Buff
   const inner = size - margin * 2, sc = inner / src.w;
   const [br, bgc, bb] = bg === null ? [0, 0, 0] : rgba(bg);
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    // Flächenmittel über die Quellpixel, die dieses Zielpixel überdeckt (bei ganzzahligem Faktor exakt wie Nächster Nachbar)
+    let r = 0, gg = 0, b = 0, a = 0;
+    const x0 = (x - margin) / sc, x1 = (x + 1 - margin) / sc, y0 = (y - margin) / sc, y1 = (y + 1 - margin) / sc;
+    for (let sy = Math.floor(y0); sy < y1; sy++) for (let sx = Math.floor(x0); sx < x1; sx++) {
+      const w = (Math.min(x1, sx + 1) - Math.max(x0, sx)) * (Math.min(y1, sy + 1) - Math.max(y0, sy)) * sc * sc;
+      if (w <= 0) continue;
+      const c = sx < 0 || sy < 0 || sx >= src.w || sy >= src.h ? 0 : src.data[sy * src.w + sx];
+      if (c) { const [cr, cg, cb] = rgba(c); r += cr * w; gg += cg * w; b += cb * w; a += w; }
+      else if (bg !== null) { r += br * w; gg += bgc * w; b += bb * w; a += w; }
+    }
     const o = (y * size + x) * 4;
-    if (bg !== null) { buf[o] = br; buf[o + 1] = bgc; buf[o + 2] = bb; buf[o + 3] = 255; }
-    const sx = Math.floor((x - margin) / sc), sy = Math.floor((y - margin) / sc);
-    if (sx < 0 || sy < 0 || sx >= src.w || sy >= src.h) continue;
-    const c = src.data[sy * src.w + sx];
-    if (!c) continue;
-    const [r, g, b] = rgba(c); buf[o] = r; buf[o + 1] = g; buf[o + 2] = b; buf[o + 3] = 255;
+    if (bg !== null) { buf[o] = Math.round(r); buf[o + 1] = Math.round(gg); buf[o + 2] = Math.round(b); buf[o + 3] = 255; }
+    else if (a > 0) { buf[o] = Math.round(r / a); buf[o + 1] = Math.round(gg / a); buf[o + 2] = Math.round(b / a); buf[o + 3] = Math.round(Math.min(1, a) * 255); }
   }
   return encodePng(size, size, buf);
 }

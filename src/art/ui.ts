@@ -74,22 +74,68 @@ function logo(g: Pix): void {
 
 // ---------------------------------------------------------------- App-Zeichen
 
+/** Kleinschrift 3×5 (M 5 breit) für den Namen im App-Zeichen */
+const MINI: Record<string, string[]> = {
+  C: ['###', '#..', '#..', '#..', '###'], H: ['#.#', '#.#', '###', '#.#', '#.#'], I: ['###', '.#.', '.#.', '.#.', '###'],
+  P: ['##.', '#.#', '##.', '#..', '#..'], S: ['.##', '#..', '.#.', '..#', '##.'], T: ['###', '.#.', '.#.', '.#.', '.#.'],
+  O: ['###', '#.#', '#.#', '#.#', '###'], R: ['##.', '#.#', '##.', '#.#', '#.#'], M: ['#...#', '##.##', '#.#.#', '#...#', '#...#'],
+};
+
+/** App-Zeichen 64×64: Chip-Gehäuse, darin das rote Auge des Omnikerns und der Name */
 function appIcon(g: Pix): void {
-  // Chip-Beinchen
-  for (let i = 9; i <= 22; i += 3) {
-    g.rect(i, 2, 2, 4, C.steelL).rect(i, 26, 2, 4, C.steelL);
-    g.rect(2, i, 4, 2, C.steelL).rect(26, i, 4, 2, C.steelL);
+  // Chip-Beinchen rundum
+  for (let i = 13; i <= 48; i += 7) {
+    g.rect(i, 1, 3, 6, C.steelL).rect(i, 57, 3, 6, C.steelL);
+    g.rect(1, i, 6, 3, C.steelL).rect(57, i, 6, 3, C.steelL);
+    g.px(i, 1, C.white).px(1, i, C.white);
   }
-  // Gehäuse
-  g.rect(5, 5, 22, 22, C.purple);
-  g.rect(5, 5, 22, 1, C.violet).rect(5, 5, 1, 22, C.violet).rect(5, 26, 22, 1, C.plum).rect(26, 5, 1, 22, C.plum);
-  g.rect(7, 7, 18, 18, C.night);
-  g.box(7, 7, 18, 18, C.navy);
-  // Blitz: der Sturm im Chip (Zickzack, Licht oben links, Schatten unten rechts)
-  g.poly([18, 7, 22, 7, 18, 14, 23, 14, 12, 26, 15, 18, 10, 18], C.yellow);
-  g.line(18, 8, 11, 17, C.cream).line(15, 18, 13, 23, C.cream);
-  g.line(22, 14, 13, 25, C.orange).line(21, 8, 18, 13, C.orange);
-  g.px(9, 9, C.neon).px(23, 9, C.pink).px(23, 22, C.neon).px(9, 22, C.violet);
+  // Gehäuse mit Kante
+  g.rect(6, 6, 52, 52, C.purple);
+  g.rect(6, 6, 52, 2, C.violet).rect(6, 6, 2, 52, C.violet).rect(6, 56, 52, 2, C.plum).rect(56, 6, 2, 52, C.plum);
+  // Die
+  g.rect(10, 10, 44, 44, C.night);
+  g.box(10, 10, 44, 44, C.navy);
+  // Leuchten hinter dem Auge, gerastert
+  const EX = 32, EY = 27;
+  for (let y = 11; y < 53; y++) for (let x = 11; x < 53; x++) {
+    const d = Math.hypot((x - EX) / 21, (y - EY) / 17);
+    if (d < 0.8) g.px(x, y, (x + y) % 2 ? C.purple : C.plum);
+    else if (d < 1.05 && (x + y) % 2 === 0) g.px(x, y, C.plum);
+  }
+  // Leiterbahnen vom Auge zu den Ecken
+  for (const [x, y] of [[12, 12], [51, 12], [12, 40], [51, 40]]) {
+    g.line(x, y, x < EX ? 17 : 46, y < EY ? 16 : 37, C.blue);
+    g.px(x, y, C.neon);
+  }
+  // Auge: Stahlring mit Rippen, rote Iris, Schlitzpupille, Glanz
+  g.ellipse(EX, EY, 18, 14.5, C.steelD);
+  for (let a = 0; a < 360; a += 30) {
+    const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180);
+    g.line(EX + c * 14.5, EY + s * 11.5, EX + c * 18, EY + s * 14.5, C.steel);
+  }
+  g.ellipse(EX, EY, 14.5, 11.5, C.wine);
+  g.ellipse(EX, EY, 12.5, 10, C.crimson);
+  g.ellipse(EX, EY, 10, 8, C.red);
+  g.ellipse(EX, EY, 7.5, 6.5, C.pink);
+  g.ellipse(EX, EY, 4.5, 4, C.violet);
+  g.ellipse(EX, EY, 2, 7.5, C.ink);
+  g.line(EX, EY - 4, EX, EY + 4, C.plum);
+  g.rect(EX - 7, EY - 6, 2, 2, C.white).px(EX - 4, EY - 7, C.cream).px(EX - 5, EY - 7, C.cream).px(EX + 6, EY + 5, C.orange);
+  // Name: CHIPSTORM in Kleinschrift, mit Schatten
+  const word = 'CHIPSTORM';
+  const ww = [...word].reduce((n, ch) => n + MINI[ch][0].length, 0) + word.length - 1;
+  const rows = [C.white, C.ice, C.neon, C.neon, C.sky];
+  const draw = (ox: number, oy: number, col: (j: number) => number) => {
+    let x = ox;
+    for (const ch of word) {
+      MINI[ch].forEach((r, j) => { for (let i = 0; i < r.length; i++) if (r[i] === '#') g.px(x + i, oy + j, col(j)); });
+      x += MINI[ch][0].length + 1;
+    }
+  };
+  const tx = (64 - ww) >> 1;
+  g.rect(tx - 2, 44, ww + 4, 9, C.ink);
+  draw(tx, 47, () => C.plum);
+  draw(tx, 46, (j) => rows[j]);
   g.outline(C.ink, true);
 }
 
@@ -222,7 +268,7 @@ function titleArt(g: Pix): void {
 }
 
 export function artUi(reg: Reg): void {
-  reg('app_icon', 32, 32, appIcon);
+  reg('app_icon', 64, 64, appIcon);
   reg('logo', wordW + 8, 32, logo);
   reg('title_art', 240, 135, titleArt);
 }

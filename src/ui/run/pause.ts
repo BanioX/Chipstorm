@@ -10,7 +10,7 @@ import { RELIC_BY_ID } from '../../data/relics';
 import { t } from '../../i18n';
 import { input } from '../../input/input';
 
-export function openPause(app: App, _host: unknown, w: World, resume: () => void, quit: () => void): void {
+export function openPause(app: App, host: { setFps(on: boolean): void }, w: World, resume: () => void, quit: () => void): void {
   const st = w.stats;
   const weapons = h('div.pbuild', ...w.weapons.map((x) => h('div.pitem', iconFit(weaponIcon(x.def.id), 32),
     h('div', h('div.upname', t(`w.${x.def.id}.name`)), h('div.small.dim', x.def.special ? t(x.def.special === 'evo' ? 'lvl.evo' : 'lvl.fusion') : t('lvl.level', { n: x.level }))))));
@@ -27,6 +27,10 @@ export function openPause(app: App, _host: unknown, w: World, resume: () => void
     inp.addEventListener('input', () => { app.save.settings[key] = Number(inp.value); app.applySettings(); app.persist(); });
     return h('label.pvol', h('span', label), inp);
   };
+  // FPS-Anzeige mitten im Lauf an- und ausschalten (gleiche Einstellung wie im Menü und F3)
+  const fpsBtn = h<'button'>('button.btn.se-tog', { onclick: () => { app.save.settings.showFps = !app.save.settings.showFps; host.setFps(app.save.settings.showFps); app.persist(); syncFps(); } });
+  const syncFps = () => { const on = app.save.settings.showFps; fpsBtn.classList.toggle('on', on); fpsBtn.replaceChildren(h('i.se-led'), h('span', on ? t('set.on') : t('set.off'))); fpsBtn.setAttribute('aria-pressed', String(on)); };
+  syncFps();
   let el: HTMLElement;
   const close = () => { el.remove(); nav.pop(scope); };
   const doResume = () => { close(); resume(); };
@@ -40,7 +44,7 @@ export function openPause(app: App, _host: unknown, w: World, resume: () => void
           h('h3', t('menu.passives')), w.passives.length ? passives : h('div.dim.small', '–'),
           relics.length ? h('h3', t('menu.relics')) : null,
           relics.length ? h('div.pbuild', ...relics.map((id) => h('div.pitem', iconFit('icon_r_' + id, 32), h('div', h('div.upname', t(`r.${id}.name`)), h('div.small.dim', t(`r.${id}.desc`)))))) : null),
-        h('div.col', h('h3', t('menu.stats')), stats, vol(t('set.music'), 'music'), vol(t('set.sfx'), 'sfx'))),
+        h('div.col', h('h3', t('menu.stats')), stats, vol(t('set.music'), 'music'), vol(t('set.sfx'), 'sfx'), h('div.pvol', h('span', t('set.fpsShort')), fpsBtn))),
       h('div.row.center',
         h('button.btn.primary.big', { 'data-autofocus': true, onclick: doResume }, icon('icon_ui_play', 2), t('menu.resume')),
         h('button.btn', { onclick: doQuit }, t('menu.quit')))));

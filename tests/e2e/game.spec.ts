@@ -92,3 +92,29 @@ test('Shop: Kauf zieht Gold ab und wird gespeichert', async ({ page }) => {
   expect(s.gold).toBeLessThan(5000);
   expect(errors).toEqual([]);
 });
+
+test('Titel: Sprachschalter DE/EN wechselt sofort', async ({ page }) => {
+  const errors = await boot(page);
+  await page.locator('.t-lang-btn', { hasText: 'EN' }).click();
+  await expect(page.locator('.t-play')).toContainText('Play');
+  await expect(page.locator('.t-lang-btn.on')).toHaveText('EN');
+  await page.locator('.t-lang-btn', { hasText: 'DE' }).click();
+  await expect(page.locator('.t-play')).toContainText('Spielen');
+  expect(await page.evaluate(() => (window as any).sn.app.save.settings.lang)).toBe('de');
+  expect(errors).toEqual([]);
+});
+
+test('Pause: FPS-Anzeige ein- und ausschalten', async ({ page }) => {
+  const errors = await boot(page);
+  await startRunViaMenu(page);
+  await expect(page.locator('.debug')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  const tog = page.locator('.pause .se-tog');
+  await tog.click();
+  await expect(tog).toHaveClass(/on/);
+  await expect(page.locator('.debug')).toHaveCount(1);
+  await tog.click();
+  await expect(page.locator('.debug')).toHaveCount(0);
+  expect(await page.evaluate(() => (window as any).sn.app.save.settings.showFps)).toBe(false);
+  expect(errors).toEqual([]);
+});

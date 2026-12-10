@@ -197,7 +197,8 @@ export const de: Record<string, string> = {
   'set.reduceFlash': 'Blitzeffekte reduzieren', 'set.colorblind': 'Farbenblind-Palette', 'set.uiScale': 'Oberflächen-Größe', 'set.lang': 'Sprache', 'set.langAuto': 'Automatisch',
   'set.controls': 'Steuerung', 'set.rebind': 'Taste drücken …', 'set.resetKeys': 'Tasten zurücksetzen', 'set.data': 'Spielstand', 'set.export': 'Exportieren', 'set.copied': 'Spielstand gespeichert und in die Zwischenablage kopiert.', 'set.import': 'Importieren',
   'set.importOk': 'Spielstand geladen.', 'set.importFail': 'Datei ungültig.', 'set.reset': 'Spielstand löschen', 'set.resetConfirm': 'Wirklich alles löschen? Das lässt sich nicht rückgängig machen.',
-  'set.fps': 'Debug-Anzeige (F3)', 'set.fullscreen': 'Vollbild', 'set.on': 'An', 'set.off': 'Aus', 'set.tutorial': 'Tutorial wiederholen',
+  'set.fps': 'FPS-Anzeige (F3)', 'set.fpsShort': 'FPS-Anzeige',
+  'dbg.line1': 'Gegner {e}  Geschosse {p}  Gegnerschüsse {q}', 'dbg.line2': 'Chips {g}  Partikel {f}  Zahlen {n}', 'set.fullscreen': 'Vollbild', 'set.on': 'An', 'set.off': 'Aus', 'set.tutorial': 'Tutorial wiederholen',
   'key.up': 'Hoch', 'key.down': 'Runter', 'key.left': 'Links', 'key.right': 'Rechts', 'key.pause': 'Pause', 'key.confirm': 'Bestätigen', 'key.debug': 'Debug',
   // ---------- Mitwirkende ----------
   'cred.text': 'Chipstorm ist ein eigenständiges Spiel. Alle Grafiken, Klänge und Musikstücke werden im Code erzeugt: Pixel für Pixel und Welle für Welle.',

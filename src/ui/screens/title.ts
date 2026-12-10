@@ -95,9 +95,19 @@ registerScreen('title', (app) => {
 
   const walker = anim.sprite('char_' + (app.save.chars.includes(app.pick.char) ? app.pick.char : 'bit'), 2, { cls: 't-walker' });
   const gold = goldTag(app);
+  // Sprachschalter direkt auf dem Titel: DE | EN, die aktive Sprache leuchtet
+  const langSw = h('div.t-lang', { role: 'group', 'aria-label': t('set.lang') },
+    ...(['de', 'en'] as const).map((l) => h('button.btn.t-lang-btn' + (getLang() === l ? '.on' : ''), {
+      'aria-pressed': String(getLang() === l), title: t('set.lang.' + l),
+      onclick: () => {
+        if (getLang() === l) return;
+        app.save.settings.lang = l; app.applySettings(); app.persist();
+        app.show('title');
+      },
+    }, l.toUpperCase())));
   const el = h('div',
     art, h('div.t-shade'), motes,
-    h('div.t-head', h('span'), gold),
+    h('div.t-head', langSw, gold),
     h('div.t-main', logo, h('p.t-tag', t('game.tagline')), menu),
     h('div.t-foot', walker, h('span.dim.small', t('menu.version', { n: __VERSION__ }))),
   );
