@@ -55,7 +55,7 @@ npm run build        # erzeugt dist/ (Web/PWA)
 npm run preview      # dist/ ansehen auf http://localhost:4174
 ```
 
-Voraussetzung: Node.js 20 oder neuer.
+Voraussetzung: Node.js 24 oder neuer (Capacitor 9 verlangt es).
 
 Zum Testen gibt es zwei Adress-Zusätze:
 
@@ -277,4 +277,4 @@ Gamepads funktionieren auf iOS über das Web-Gamepad-API von WKWebView (MFi-, Xb
 
 ## Lizenz und Herkunft
 
-Code, Grafik, Musik und Texte entstanden für dieses Projekt. Verwendete Bibliotheken: Phaser 3 (MIT), Capacitor (MIT), Electron (MIT).
+Code, Grafik, Musik und Texte entstanden für dieses Projekt. Verwendete Bibliotheken: Phaser 4 (MIT), Capacitor (MIT), Electron (MIT).

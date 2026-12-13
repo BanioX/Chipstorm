@@ -10,6 +10,8 @@ import { spriteName } from '../core/sprites';
 import { M } from '../core/weapons';
 import { ENEMIES } from '../data/enemies';
 import { BOSSES } from '../data/bosses';
+
+const { FILL, MULTIPLY } = Phaser.TintModes;
 import { ITEMS } from '../data/relics';
 import { ImagePool } from './pool';
 import { Particles, Numbers, Lines } from './effects';
@@ -420,7 +422,7 @@ export class View {
       else if (w.sShadowN[e] >= 1) tint = 0xc8a0ff;
       else if (w.sChill[e] > 0 || w.sSlowT[e] > 0) tint = 0xc0f0ff;
       img.setScale(scale).setRotation(rot).setAlpha(alpha).setFlipX(w.eFace[e] < 0);
-      if (w.eFlash[e] > 0.065) img.setTintFill(0xffffff); else img.setTint(tint);
+      if (w.eFlash[e] > 0.065) img.setTint(0xffffff).setTintMode(FILL); else img.setTint(tint).setTintMode(MULTIPLY);
     }
   }
 
@@ -432,7 +434,7 @@ export class View {
     const bob = moving ? 0 : Math.round(Math.sin(time * 3) * 0.6);
     this.player.setFrame(this.fChar[frame]).setPosition(Math.round(w.px), Math.round(w.py) - 4 + bob).setFlipX(w.faceX < -0.1);
     this.player.setAlpha(w.invuln > 0 && (Math.floor(time * 20) & 1) ? 0.45 : 1);
-    if (w.invuln > PLAYER.invuln - 0.1 && w.invuln <= PLAYER.invuln) this.player.setTintFill(0xffffff); else this.player.setTint(w.slowT > 0 ? 0xb0e8ff : 0xffffff);
+    if (w.invuln > PLAYER.invuln - 0.1 && w.invuln <= PLAYER.invuln) this.player.setTint(0xffffff).setTintMode(FILL); else this.player.setTint(w.slowT > 0 ? 0xb0e8ff : 0xffffff).setTintMode(MULTIPLY);
     this.pShadow.setPosition(Math.round(w.px), Math.round(w.py) + 7).setAlpha(0.55);
     const hp = Math.max(0, w.hp / w.stats.maxHp);
     const bw = 18;

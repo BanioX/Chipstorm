@@ -13,6 +13,7 @@ export default defineConfig({
     outDir: 'dist',
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 2000,
-    rollupOptions: { output: { manualChunks: { phaser: ['phaser'] } } },
+    // Phaser als eigener Chunk (ändert sich selten, bleibt im Cache)
+    rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'phaser', test: /node_modules[\\/]phaser/ }] } } },
   },
 });

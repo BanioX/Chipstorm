@@ -1,6 +1,6 @@
 # Chipstorm: Regeln für die Arbeit an diesem Repo
 
-Survivors-Spiel (Bullet Heaven) über einen Supercomputer: Phaser 3, TypeScript strict, Vite, PWA, Electron, Capacitor. Überblick, Aufbau und Veröffentlichung stehen in `README.md`, alle Werte in `docs/DESIGN.md`.
+Survivors-Spiel (Bullet Heaven) über einen Supercomputer: Phaser 4, TypeScript strict, Vite, PWA, Electron, Capacitor. Überblick, Aufbau und Veröffentlichung stehen in `README.md`, alle Werte in `docs/DESIGN.md`.
 
 ## Immer
 

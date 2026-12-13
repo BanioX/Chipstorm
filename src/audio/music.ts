@@ -436,7 +436,7 @@ function compose(def: Def): Song {
 
 // ---------------------------------------------------------------- Abspielen
 
-function distCurve(k: number): Float32Array {
+function distCurve(k: number): Float32Array<ArrayBuffer> {
   const n = 1024;
   const c = new Float32Array(n);
   for (let i = 0; i < n; i++) {
