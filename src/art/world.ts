@@ -189,6 +189,20 @@ function neuron(t: Pix, x: number, y: number, big: boolean): void {
 }
 
 export function artWorld(reg: Reg): void {
+  // Punkt für Datenpulse auf dem Boden (wird eingefärbt)
+  reg('fx_dot', 2, 2, (g) => { g.rect(0, 0, 2, 2, C.white); });
+  // Lüfterrad über den Gittern im Kühlkreislauf (dreht sich in der Darstellung)
+  reg('fan_rotor', 48, 48, (g) => {
+    for (let k = 0; k < 5; k++) {
+      const a0 = (k / 5) * Math.PI * 2;
+      for (let s = 0; s < 14; s++) {
+        const rr = 5 + s * 1.35, a = a0 + s * 0.06;
+        const w = 0.32 - s * 0.012;
+        for (let q = -w; q <= w; q += 0.04) g.px(24 + Math.cos(a + q) * rr, 24 + Math.sin(a + q) * rr, q < -w * 0.4 ? C.steelL : C.steel);
+      }
+    }
+    g.circle(24, 24, 5, C.steelD); g.ring(24, 24, 5, C.steel, 1); g.px(23, 23, C.steelL);
+  });
   // ───────────── Bodenkacheln ─────────────
   reg('tile_hall', 64, 64, (g) => tile(g, (t) => {
     hallBase(t, 101);

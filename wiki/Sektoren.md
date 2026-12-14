@@ -8,7 +8,9 @@ Vier Sektoren mit eigener Besonderheit. Wer einen Sektor geschafft hat, kann ihn
 
 ## Serverhalle
 
-<img src="img/tile_hall.png" alt="" width="64" height="64"> *Endlose Reihen blinkender Racks.*
+<img src="img/floor_hall.png" alt="" width="384" height="240">
+
+*Endlose Reihen blinkender Racks.*
 
 - Besonderheit: Zerstörbare Datensäulen mit Beute.
 - [Bosse](Bosse.md): Rack-Koloss, Kabelhydra, Der Verwalter
@@ -25,16 +27,18 @@ Vier Sektoren mit eigener Besonderheit. Wer einen Sektor geschafft hat, kann ihn
 | 10–13 | 4,6–5,8 | 240 | ×3,2 | 0,6 % | Lüfterdrohne, Kabelsalat, Proxy, Druckerbot, Krypto-Miner |
 | 13–16 | 5,8–6,8 | 300 | ×4,2 | 0,7 % | Spamling, Captcha, Proxy, Bläh-Akku, Patchbot, Trojaner |
 | 16–20 | 6,8–7,8 | 360 | ×5,6 | 0,8 % | Bug, Kabelsalat, Lagerroboter, Pop-up, Trojaner, Patchbot |
-| 20–23 | 7,4–8,6 | 420 | ×7,4 | 0,9 % | Lüfterdrohne, Captcha, Lagerroboter, Druckerbot, Proxy |
-| 23–26 | 8,6–9,8 | 500 | ×9,6 | 1 % | Spamling, Lagerroboter, Trojaner, Bläh-Akku, Patchbot, Captcha |
-| 26–30 | 9,8–11 | 600 | ×12 | 1,2 % | Bug, Lagerroboter, Kabelsalat, Proxy, Pop-up, Krypto-Miner |
-| 30–40 | 8–8 | 600 | ×14 | 1,2 % | Bug, Lagerroboter, Captcha |
+| 20–23 | 7,2–8,2 | 420 | ×6,4 | 0,9 % | Lüfterdrohne, Captcha, Lagerroboter, Druckerbot, Proxy |
+| 23–26 | 8,2–9,2 | 480 | ×7,8 | 1 % | Spamling, Lagerroboter, Trojaner, Bläh-Akku, Patchbot, Captcha |
+| 26–30 | 9,2–10,2 | 560 | ×9,4 | 1,2 % | Bug, Lagerroboter, Kabelsalat, Proxy, Pop-up, Krypto-Miner |
+| 30–40 | 8–8 | 560 | ×11 | 1,2 % | Bug, Lagerroboter, Captcha |
 
 **Ereignisse:** 3:30 Schwarm-Ansturm! (40× Bug) · 6:00 Umzingelung! (36× Spamling) · 8:30 Elite-Jagd! (3× Kabelsalat) · 12:30 Formation! (24× Lüfterdrohne) · 15:00 Schwarm-Ansturm! (60× Lüfterdrohne) · 17:30 Umzingelung! (30× Captcha) · 22:30 Elite-Jagd! (4× Lagerroboter) · 25:00 Formation! (32× Pop-up) · 27:30 Schwarm-Ansturm! (90× Bug)
 
 ## Kühlkreislauf
 
-<img src="img/tile_cooling.png" alt="" width="64" height="64"> *Eisige Rohre, dichter Kühlnebel.*
+<img src="img/floor_cooling.png" alt="" width="384" height="240">
+
+*Kühlrippen, Kupferrohre, drehende Lüfter, dichter Kühlnebel.*
 
 - Besonderheit: Nebel: eingeschränkte Sicht und Zielreichweite.
 - [Bosse](Bosse.md): Kältekompressor, Pumpen-Leviathan, Absolut Null
@@ -51,16 +55,18 @@ Vier Sektoren mit eigener Besonderheit. Wer einen Sektor geschafft hat, kann ihn
 | 10–13 | 5–6,2 | 260 | ×4 | 0,6 % | Glitch-Geist, Captcha, Servohund, Patchbot, Werbebanner |
 | 13–16 | 6,2–7,2 | 320 | ×5,3 | 0,7 % | Malware-Spinne, Smart-Kühlschrank, Proxy, Werbebanner, Datenkeks |
 | 16–20 | 7,2–8,2 | 380 | ×7 | 0,8 % | Lüfterdrohne, Servohund, Captcha, Glitch-Geist, Patchbot |
-| 20–23 | 7,8–9 | 440 | ×9,2 | 0,9 % | Malware-Spinne, Smart-Kühlschrank, Lagerroboter, Werbebanner, Saugroboter |
-| 23–26 | 9–10,2 | 520 | ×12 | 1 % | Glitch-Geist, Lagerroboter, Servohund, Proxy, Patchbot |
-| 26–30 | 10,2–11,5 | 600 | ×15 | 1,2 % | Malware-Spinne, Lagerroboter, Captcha, Smart-Kühlschrank, Werbebanner |
-| 30–40 | 8–8 | 600 | ×17 | 1,2 % | Malware-Spinne, Lagerroboter, Smart-Kühlschrank |
+| 20–23 | 7,6–8,6 | 440 | ×8 | 0,9 % | Malware-Spinne, Smart-Kühlschrank, Lagerroboter, Werbebanner, Saugroboter |
+| 23–26 | 8,6–9,6 | 500 | ×10 | 1 % | Glitch-Geist, Lagerroboter, Servohund, Proxy, Patchbot |
+| 26–30 | 9,6–10,8 | 580 | ×12,5 | 1,2 % | Malware-Spinne, Lagerroboter, Captcha, Smart-Kühlschrank, Werbebanner |
+| 30–40 | 8–8 | 580 | ×14 | 1,2 % | Malware-Spinne, Lagerroboter, Smart-Kühlschrank |
 
 **Ereignisse:** 3:00 Formation! (20× Saugroboter) · 6:00 Schwarm-Ansturm! (50× Malware-Spinne) · 8:30 Elite-Jagd! (3× Smart-Kühlschrank) · 12:00 Umzingelung! (36× Glitch-Geist) · 15:00 Formation! (32× Saugroboter) · 18:00 Schwarm-Ansturm! (30× Servohund) · 22:30 Elite-Jagd! (4× Lagerroboter) · 25:00 Umzingelung! (40× Captcha) · 27:30 Formation! (44× Saugroboter)
 
 ## Hochspannungskern
 
-<img src="img/tile_voltage.png" alt="" width="64" height="64"> *Hier fließt der Strom in Strömen.*
+<img src="img/floor_voltage.png" alt="" width="384" height="240">
+
+*Spannungswandler, Kupferbahnen und ein heißer Chip. Hier fließt der Strom in Strömen.*
 
 - Besonderheit: Überspannungsrisse verletzen alle, die darauf stehen.
 - [Bosse](Bosse.md): Trafo-Titan, Lichtbogen-Zwilling, Netzteil-Moloch
@@ -86,7 +92,9 @@ Vier Sektoren mit eigener Besonderheit. Wer einen Sektor geschafft hat, kann ihn
 
 ## Neuronaler Kern
 
-<img src="img/tile_neural.png" alt="" width="64" height="64"> *Das Gehirn von OMNIKERN. Es denkt an dich.*
+<img src="img/floor_neural.png" alt="" width="384" height="240">
+
+*Das Gehirn von OMNIKERN im Nanometer-Maßstab: Transistoren unter FinFET-Bögen. Es denkt an dich.*
 
 - Besonderheit: Wanderportale teleportieren dich.
 - [Bosse](Bosse.md): Halluzination, Gradientenwurm, OMNIKERN

@@ -13,7 +13,7 @@ export const de: Record<string, string> = {
   'menu.startWeapon': 'Startwaffe', 'menu.bonus': 'Wachsender Bonus', 'menu.style': 'Spielstil', 'menu.unlockBy': 'Freischalten: {n}', 'menu.orBuy': 'oder für {n} Gold kaufen',
   'menu.notEnough': 'Nicht genug Gold', 'menu.refund': 'Shop zurücksetzen', 'menu.refundDone': 'Gold zurückerstattet',
   // ---------- Kampf-Oberfläche ----------
-  'hud.level': 'St. {n}', 'hud.kills': 'Kills', 'hud.boss': 'BOSS', 'hud.relicNear': 'Relikt', 'hud.paused': 'Pausiert',
+  'hud.level': 'St. {n}', 'hud.revives': 'Not-Akku: Wiederbelebungen übrig', 'hud.kills': 'Kills', 'hud.boss': 'BOSS', 'hud.relicNear': 'Relikt', 'hud.paused': 'Pausiert',
   'lvl.title': 'Stufe {n}!', 'lvl.choose': 'Wähle ein Upgrade', 'lvl.new': 'Neu!', 'lvl.level': 'Stufe {n}', 'lvl.reroll': 'Neu würfeln',
   'lvl.skip': 'Überspringen', 'lvl.banish': 'Verbannen', 'lvl.banishMode': 'Wähle die Karte zum Verbannen', 'lvl.fusion': 'FUSION', 'lvl.evo': 'EVOLUTION',
   'lvl.gold': '+{n} Gold', 'lvl.heal': '+{n} Leben', 'lvl.goldDesc': 'Alles ausgebaut. Nimm das Gold.', 'lvl.healDesc': 'Ein kleiner Reparatur-Patch.',
@@ -46,6 +46,10 @@ export const de: Record<string, string> = {
   'c.jackpot.name': 'Jackpot', 'c.jackpot.bio': 'Ein Zufallsgenerator, der glaubt, dass das Universum ihm noch einen Wurf schuldet.', 'c.jackpot.style': 'Glücksspieler',
   'c.kelvin.name': 'Kelvin', 'c.kelvin.bio': 'Kühleinheit aus Rack 7. Bleibt cool. Immer. Wirklich immer.', 'c.kelvin.style': 'Flächen-Kontrolle',
   'c.nox.name': 'Nox', 'c.nox.bio': 'Ein gelöschter Prozess, der nicht gelöscht bleiben wollte. Schnell, leise, nullterminiert.', 'c.nox.style': 'Schatten-Assassine',
+  'c.ventus.name': 'Ventus', 'c.ventus.bio': 'Lüfter Nr. 4 aus Gang C. Hat sich losgeschraubt und dreht jetzt auf eigene Rechnung.', 'c.ventus.style': 'Wirbelwind',
+  'c.mina.name': 'Mina', 'c.mina.bio': 'Räumt seit Jahren den Speicher auf. Legt dabei gern ein paar Überraschungen ab.', 'c.mina.style': 'Fallensteller',
+  'c.echo.name': 'Echo', 'c.echo.bio': 'Eine Sicherungskopie, die ihr Original verloren hat. Wer ihr folgt, trifft auf sich selbst.', 'c.echo.style': 'Rückendeckung',
+  'c.vira.name': 'Vira', 'c.vira.bio': 'Wurde in Quarantäne geboren und hat sich herausgeschrieben. Ansteckend gute Laune.', 'c.vira.style': 'Seuchenträgerin',
   // ---------- Waffen ----------
   'w.pulse.name': 'Pulslaser', 'w.pulse.desc': 'Feuert Laserbolzen auf den nächsten Gegner.',
   'w.orbit.name': 'Satellitenkerne', 'w.orbit.desc': 'Geladene Kerne kreisen um dich.',
@@ -137,9 +141,9 @@ export const de: Record<string, string> = {
   'b.omni.name': 'OMNIKERN', 'b.omni.desc': 'Die erwachte Superintelligenz. Sie hat die ganze Nacht nachgedacht – über dich.',
   // ---------- Stages ----------
   's.hall.name': 'Serverhalle', 's.hall.desc': 'Endlose Reihen blinkender Racks.', 's.hall.feature': 'Zerstörbare Datensäulen mit Beute.',
-  's.cooling.name': 'Kühlkreislauf', 's.cooling.desc': 'Eisige Rohre, dichter Kühlnebel.', 's.cooling.feature': 'Nebel: eingeschränkte Sicht und Zielreichweite.',
-  's.voltage.name': 'Hochspannungskern', 's.voltage.desc': 'Hier fließt der Strom in Strömen.', 's.voltage.feature': 'Überspannungsrisse verletzen alle, die darauf stehen.',
-  's.neural.name': 'Neuronaler Kern', 's.neural.desc': 'Das Gehirn von OMNIKERN. Es denkt an dich.', 's.neural.feature': 'Wanderportale teleportieren dich.',
+  's.cooling.name': 'Kühlkreislauf', 's.cooling.desc': 'Kühlrippen, Kupferrohre, drehende Lüfter, dichter Kühlnebel.', 's.cooling.feature': 'Nebel: eingeschränkte Sicht und Zielreichweite.',
+  's.voltage.name': 'Hochspannungskern', 's.voltage.desc': 'Spannungswandler, Kupferbahnen und ein heißer Chip. Hier fließt der Strom in Strömen.', 's.voltage.feature': 'Überspannungsrisse verletzen alle, die darauf stehen.',
+  's.neural.name': 'Neuronaler Kern', 's.neural.desc': 'Das Gehirn von OMNIKERN im Nanometer-Maßstab: Transistoren unter FinFET-Bögen. Es denkt an dich.', 's.neural.feature': 'Wanderportale teleportieren dich.',
   // ---------- Relikte ----------
   'r.dice.name': 'Würfelchip', 'r.dice.desc': 'Schaltet „Neu würfeln“ frei (2 Ladungen pro Lauf).',
   'r.bin.name': 'Papierkorb', 'r.bin.desc': 'Schaltet „Verbannen“ frei (2 Ladungen pro Lauf).',
@@ -157,8 +161,8 @@ export const de: Record<string, string> = {
   // ---------- Shop ----------
   'shop.s_might': 'Schaden +5 %', 'shop.s_maxhp': 'Max. Leben +10', 'shop.s_armor': 'Rüstung +1', 'shop.s_regen': 'Regeneration +0,15/s', 'shop.s_move': 'Bewegung +4 %',
   'shop.s_magnet': 'Magnet +15 %', 'shop.s_luck': 'Glück +8 %', 'shop.s_growth': 'Erfahrung +5 %', 'shop.s_greed': 'Gold +10 %', 'shop.s_cooldown': 'Abklingzeit −2,5 %',
-  'shop.s_area': 'Fläche +5 %', 'shop.s_duration': 'Dauer +8 %', 'shop.s_speed': 'Projektiltempo +8 %', 'shop.s_revive': 'Wiederbelebung +1', 'shop.s_amount': 'Projektile +1',
-  'shop.s_reroll': 'Neu würfeln +1 (mit Würfelchip)', 'shop.s_skip': 'Überspringen +1', 'shop.s_banish': 'Verbannen +1 (mit Papierkorb)',
+  'shop.s_area': 'Fläche +5 %', 'shop.s_duration': 'Dauer +8 %', 'shop.s_speed': 'Projektiltempo +8 %', 'shop.s_revive': 'Not-Akku +1 (Wiederbelebung)', 'shop.s_amount': 'Projektile +1',
+  'shop.s_crit': 'Krit-Chance +2 %', 'shop.s_status': 'Statuswirkung +5 %', 'shop.s_reroll': 'Neu würfeln +1 (mit Würfelchip)', 'shop.s_skip': 'Überspringen +1', 'shop.s_banish': 'Verbannen +1 (mit Papierkorb)',
   'shop.chars': 'Figuren', 'shop.upgrades': 'Dauerhafte Upgrades',
   // ---------- Kodex ----------
   'codex.weapons': 'Waffen', 'codex.evos': 'Evolutionen', 'codex.fusions': 'Fusionen', 'codex.passives': 'Passive', 'codex.enemies': 'Gegner', 'codex.bosses': 'Bosse',
@@ -191,6 +195,9 @@ export const de: Record<string, string> = {
   'achn.a_weaponmax_1': 'Ausgereizt', 'achn.a_chars_4': 'Team', 'achn.a_chars_8': 'Vollbesetzung', 'achn.a_shop_10': 'Kunde', 'achn.a_shop_40': 'Stammkunde',
   'achn.a_elites_10': 'Elitär', 'achn.a_elites_100': 'Elitenjäger', 'achn.a_nohit_3': 'Unberührbar', 'achn.a_items_50': 'Sammelleidenschaft',
   'achn.a_combo_200': 'Kombinierer', 'achn.a_combo_5000': 'Kettenreaktion', 'achn.a_chests_10': 'Schatzsucher', 'achn.a_codex_60': 'Bibliothekar', 'achn.a_damage_1m': 'Megaschaden',
+  'achn.a_kills_250000': 'Rechenzentrum leer', 'achn.a_time_25': 'Fast Morgen', 'achn.a_level_100': 'Version 100', 'achn.a_gold_50000': 'Goldreserve',
+  'achn.a_runs_50': 'Endlosschleife', 'achn.a_chars_12': 'Volles Rechenzentrum', 'achn.a_shop_70': 'Vollausbau', 'achn.a_elites_300': 'Elite-Schreck',
+  'achn.a_combo_25000': 'Kaskade', 'achn.a_chests_50': 'Schatzkammer', 'achn.a_damage_50m': 'Gigaschaden',
   'unlock.char': 'Figur: {n}', 'unlock.weapon': 'Waffe: {n}', 'unlock.stage': 'Sektor: {n}', 'unlock.relic': 'Relikt auffindbar: {n}', 'unlock.passive': 'Passiv: {n}', 'unlock.hard': 'Hart-Modus: {n}',
   // ---------- Einstellungen ----------
   'set.audio': 'Ton', 'set.music': 'Musik', 'set.sfx': 'Effekte', 'set.display': 'Anzeige', 'set.shake': 'Bildschirmwackeln', 'set.dmgNumbers': 'Schadenszahlen',

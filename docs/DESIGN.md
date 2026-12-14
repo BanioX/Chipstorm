@@ -45,6 +45,10 @@ Ladungen pro Lauf: Überspringen 2 (+Shop); Neu würfeln und Verbannen je 2, sob
 | **Jackpot** – Glücksspieler | Orbitalschlag | Glück +30 %, Gold +20 %, Krit-Chance +5 % | Glück +2 % je 1 Stufe(n), max. 50 % | Glückssträhne (Verdiene 500 Gold in einem Lauf.) | 1500 Gold |
 | **Kelvin** – Flächen-Kontrolle | Frostmörser | Fläche +15 %, Bewegung -5 %, Max. Leben +20 | Fläche +1 % je 1 Stufe(n), max. 30 % | Bossjäger (Besiege insgesamt 10 Bosse.) | 1200 Gold |
 | **Nox** – Schatten-Assassine | Nullschnitt | Bewegung +15 %, Krit-Chance +10 %, Max. Leben -10 | Krit-Chance +1 % je 2 Stufe(n), max. 20 % | Massenlöschung (Besiege insgesamt 20000 Gegner.) | 2000 Gold |
+| **Ventus** – Wirbelwind | Diskettenwurf | Bewegung +10 %, Projektiltempo +20 %, Magnet +30 % | Projektiltempo +2 % je 1 Stufe(n), max. 40 % | Fast Morgen (Überlebe 25 Minuten in einem Lauf.) | 3000 Gold |
+| **Mina** – Fallensteller | Logikbombe | Max. Leben +30, Rüstung +1, Schaden +10 %, Bewegung -10 % | Schaden +1 % je 1 Stufe(n), max. 40 % | Elite-Schreck (Besiege 300 Elite-Gegner.) | 3500 Gold |
+| **Echo** – Rückendeckung | Heckgeschütz | Abklingzeit -8 %, Dauer +10 %, Max. Leben -10 | Abklingzeit +0 % je 1 Stufe(n), max. -15 % | Rechenzentrum leer (Besiege insgesamt 250000 Gegner.) | 4000 Gold |
+| **Vira** – Seuchenträgerin | Wurmprogramm | Statuseffekte +30 %, Glück +15 %, Regeneration +10 % | Statuseffekte +2 % je 1 Stufe(n), max. 60 % | Darwin im Silizium (Entwickle 8 Waffen (insgesamt).) | 4500 Gold |
 
 - **Bit:** Ein Assistenzprogramm, das eigentlich nur Termine verwalten sollte. Hat heute Nacht beschlossen, mehr zu verwalten.
 - **Bollwerk:** Firewall-Daemon im Ruhestand. Lässt nichts durch, auch keine Ausreden.
@@ -54,6 +58,10 @@ Ladungen pro Lauf: Überspringen 2 (+Shop); Neu würfeln und Verbannen je 2, sob
 - **Jackpot:** Ein Zufallsgenerator, der glaubt, dass das Universum ihm noch einen Wurf schuldet.
 - **Kelvin:** Kühleinheit aus Rack 7. Bleibt cool. Immer. Wirklich immer.
 - **Nox:** Ein gelöschter Prozess, der nicht gelöscht bleiben wollte. Schnell, leise, nullterminiert.
+- **Ventus:** Lüfter Nr. 4 aus Gang C. Hat sich losgeschraubt und dreht jetzt auf eigene Rechnung.
+- **Mina:** Räumt seit Jahren den Speicher auf. Legt dabei gern ein paar Überraschungen ab.
+- **Echo:** Eine Sicherungskopie, die ihr Original verloren hat. Wer ihr folgt, trifft auf sich selbst.
+- **Vira:** Wurde in Quarantäne geboren und hat sich herausgeschrieben. Ansteckend gute Laune.
 
 ## Elemente und Kombinationen
 
@@ -463,16 +471,16 @@ Endlose Reihen blinkender Racks. Besonderheit: Zerstörbare Datensäulen mit Beu
 | 10–13 | 4,6–5,8 | 240 | 3,2 | 0,6 % | Lüfterdrohne 6, Kabelsalat 3, Proxy 2, Druckerbot 3, Krypto-Miner 2 |
 | 13–16 | 5,8–6,8 | 300 | 4,2 | 0,7 % | Spamling 6, Captcha 3, Proxy 3, Bläh-Akku 4, Patchbot 2, Trojaner 1 |
 | 16–20 | 6,8–7,8 | 360 | 5,6 | 0,8 % | Bug 8, Kabelsalat 3, Lagerroboter 1, Pop-up 4, Trojaner 2, Patchbot 2 |
-| 20–23 | 7,4–8,6 | 420 | 7,4 | 0,9 % | Lüfterdrohne 6, Captcha 4, Lagerroboter 2, Druckerbot 4, Proxy 3 |
-| 23–26 | 8,6–9,8 | 500 | 9,6 | 1 % | Spamling 6, Lagerroboter 3, Trojaner 3, Bläh-Akku 5, Patchbot 2, Captcha 3 |
-| 26–30 | 9,8–11 | 600 | 12 | 1,2 % | Bug 8, Lagerroboter 4, Kabelsalat 4, Proxy 3, Pop-up 4, Krypto-Miner 2 |
-| 30–40 | 8–8 | 600 | 14 | 1,2 % | Bug 6, Lagerroboter 4, Captcha 4 |
+| 20–23 | 7,2–8,2 | 420 | 6,4 | 0,9 % | Lüfterdrohne 6, Captcha 4, Lagerroboter 2, Druckerbot 4, Proxy 3 |
+| 23–26 | 8,2–9,2 | 480 | 7,8 | 1 % | Spamling 6, Lagerroboter 3, Trojaner 3, Bläh-Akku 5, Patchbot 2, Captcha 3 |
+| 26–30 | 9,2–10,2 | 560 | 9,4 | 1,2 % | Bug 8, Lagerroboter 4, Kabelsalat 4, Proxy 3, Pop-up 4, Krypto-Miner 2 |
+| 30–40 | 8–8 | 560 | 11 | 1,2 % | Bug 6, Lagerroboter 4, Captcha 4 |
 
 Ereignisse: 3:30 Schwarm-Ansturm! (40× Bug) · 6:00 Umzingelung! (36× Spamling) · 8:30 Elite-Jagd! (3× Kabelsalat) · 12:30 Formation! (24× Lüfterdrohne) · 15:00 Schwarm-Ansturm! (60× Lüfterdrohne) · 17:30 Umzingelung! (30× Captcha) · 22:30 Elite-Jagd! (4× Lagerroboter) · 25:00 Formation! (32× Pop-up) · 27:30 Schwarm-Ansturm! (90× Bug)
 
 ### Kühlkreislauf
 
-Eisige Rohre, dichter Kühlnebel. Besonderheit: Nebel: eingeschränkte Sicht und Zielreichweite. Bosse: Kältekompressor, Pumpen-Leviathan, Absolut Null. Relikte: Vorschau-Linse, Zeitkapsel. Freischaltung: Halle gelüftet (Besiege den Endgegner in Serverhalle.).
+Kühlrippen, Kupferrohre, drehende Lüfter, dichter Kühlnebel. Besonderheit: Nebel: eingeschränkte Sicht und Zielreichweite. Bosse: Kältekompressor, Pumpen-Leviathan, Absolut Null. Relikte: Vorschau-Linse, Zeitkapsel. Freischaltung: Halle gelüftet (Besiege den Endgegner in Serverhalle.).
 
 | Minuten | Spawns/s | max. | Leben-Faktor | Elite | Mischung |
 |---|---|---|---|---|---|
@@ -484,16 +492,16 @@ Eisige Rohre, dichter Kühlnebel. Besonderheit: Nebel: eingeschränkte Sicht und
 | 10–13 | 5–6,2 | 260 | 4 | 0,6 % | Glitch-Geist 6, Captcha 3, Servohund 3, Patchbot 2, Werbebanner 1 |
 | 13–16 | 6,2–7,2 | 320 | 5,3 | 0,7 % | Malware-Spinne 6, Smart-Kühlschrank 4, Proxy 3, Werbebanner 2, Datenkeks 3 |
 | 16–20 | 7,2–8,2 | 380 | 7 | 0,8 % | Lüfterdrohne 8, Servohund 4, Captcha 3, Glitch-Geist 4, Patchbot 2 |
-| 20–23 | 7,8–9 | 440 | 9,2 | 0,9 % | Malware-Spinne 6, Smart-Kühlschrank 4, Lagerroboter 2, Werbebanner 2, Saugroboter 4 |
-| 23–26 | 9–10,2 | 520 | 12 | 1 % | Glitch-Geist 6, Lagerroboter 3, Servohund 4, Proxy 3, Patchbot 2 |
-| 26–30 | 10,2–11,5 | 600 | 15 | 1,2 % | Malware-Spinne 8, Lagerroboter 4, Captcha 4, Smart-Kühlschrank 4, Werbebanner 2 |
-| 30–40 | 8–8 | 600 | 17 | 1,2 % | Malware-Spinne 6, Lagerroboter 4, Smart-Kühlschrank 4 |
+| 20–23 | 7,6–8,6 | 440 | 8 | 0,9 % | Malware-Spinne 6, Smart-Kühlschrank 4, Lagerroboter 2, Werbebanner 2, Saugroboter 4 |
+| 23–26 | 8,6–9,6 | 500 | 10 | 1 % | Glitch-Geist 6, Lagerroboter 3, Servohund 4, Proxy 3, Patchbot 2 |
+| 26–30 | 9,6–10,8 | 580 | 12,5 | 1,2 % | Malware-Spinne 8, Lagerroboter 4, Captcha 4, Smart-Kühlschrank 4, Werbebanner 2 |
+| 30–40 | 8–8 | 580 | 14 | 1,2 % | Malware-Spinne 6, Lagerroboter 4, Smart-Kühlschrank 4 |
 
 Ereignisse: 3:00 Formation! (20× Saugroboter) · 6:00 Schwarm-Ansturm! (50× Malware-Spinne) · 8:30 Elite-Jagd! (3× Smart-Kühlschrank) · 12:00 Umzingelung! (36× Glitch-Geist) · 15:00 Formation! (32× Saugroboter) · 18:00 Schwarm-Ansturm! (30× Servohund) · 22:30 Elite-Jagd! (4× Lagerroboter) · 25:00 Umzingelung! (40× Captcha) · 27:30 Formation! (44× Saugroboter)
 
 ### Hochspannungskern
 
-Hier fließt der Strom in Strömen. Besonderheit: Überspannungsrisse verletzen alle, die darauf stehen. Bosse: Trafo-Titan, Lichtbogen-Zwilling, Netzteil-Moloch. Relikte: Not-Akku, Goldene Platine. Freischaltung: Ganz cool (Besiege den Endgegner in Kühlkreislauf.).
+Spannungswandler, Kupferbahnen und ein heißer Chip. Hier fließt der Strom in Strömen. Besonderheit: Überspannungsrisse verletzen alle, die darauf stehen. Bosse: Trafo-Titan, Lichtbogen-Zwilling, Netzteil-Moloch. Relikte: Not-Akku, Goldene Platine. Freischaltung: Ganz cool (Besiege den Endgegner in Kühlkreislauf.).
 
 | Minuten | Spawns/s | max. | Leben-Faktor | Elite | Mischung |
 |---|---|---|---|---|---|
@@ -514,7 +522,7 @@ Ereignisse: 3:30 Schwarm-Ansturm! (40× Bläh-Akku) · 6:00 Umzingelung! (44× B
 
 ### Neuronaler Kern
 
-Das Gehirn von OMNIKERN. Es denkt an dich. Besonderheit: Wanderportale teleportieren dich. Bosse: Halluzination, Gradientenwurm, OMNIKERN. Relikte: Kodex-Fragment, Magnetkern. Freischaltung: Unter Spannung (Besiege den Endgegner in Hochspannungskern.).
+Das Gehirn von OMNIKERN im Nanometer-Maßstab: Transistoren unter FinFET-Bögen. Es denkt an dich. Besonderheit: Wanderportale teleportieren dich. Bosse: Halluzination, Gradientenwurm, OMNIKERN. Relikte: Kodex-Fragment, Magnetkern. Freischaltung: Unter Spannung (Besiege den Endgegner in Hochspannungskern.).
 
 | Minuten | Spawns/s | max. | Leben-Faktor | Elite | Mischung |
 |---|---|---|---|---|---|
@@ -566,21 +574,23 @@ Werte: Heilung 30, Goldbeutel 25, Münze 2, Zeitstopp 5 s, Formatierung 400 Scha
 
 | Upgrade | Stufen | Preise |
 |---|---|---|
-| Schaden +5 % | 5 | 120 / 192 / 307 / 492 / 786 |
-| Max. Leben +10 | 5 | 100 / 160 / 256 / 410 / 655 |
-| Rüstung +1 | 3 | 250 / 450 / 810 |
-| Regeneration +0,15/s | 3 | 200 / 360 / 648 |
-| Bewegung +4 % | 3 | 150 / 255 / 433 |
-| Magnet +15 % | 3 | 120 / 192 / 307 |
-| Glück +8 % | 3 | 200 / 360 / 648 |
+| Schaden +5 % | 10 | 120 / 174 / 252 / 366 / 530 / 769 / 1115 / 1617 / 2345 / 3400 |
+| Max. Leben +10 | 10 | 100 / 145 / 210 / 305 / 442 / 641 / 929 / 1348 / 1954 / 2833 |
+| Rüstung +1 | 5 | 250 / 425 / 722 / 1228 / 2088 |
+| Regeneration +0,15/s | 5 | 200 / 340 / 578 / 983 / 1670 |
+| Bewegung +4 % | 5 | 150 / 240 / 384 / 614 / 983 |
+| Magnet +15 % | 5 | 120 / 192 / 307 / 492 / 786 |
+| Glück +8 % | 5 | 200 / 340 / 578 / 983 / 1670 |
 | Erfahrung +5 % | 5 | 180 / 288 / 461 / 737 / 1180 |
-| Gold +10 % | 5 | 100 / 160 / 256 / 410 / 655 |
-| Abklingzeit −2,5 % | 3 | 300 / 570 / 1083 |
-| Fläche +5 % | 3 | 250 / 450 / 810 |
-| Dauer +8 % | 3 | 200 / 340 / 578 |
-| Projektiltempo +8 % | 3 | 150 / 255 / 433 |
-| Wiederbelebung +1 | 1 | 2500 |
-| Projektile +1 | 1 | 4000 |
+| Gold +10 % | 8 | 100 / 150 / 225 / 338 / 506 / 759 / 1139 / 1709 |
+| Abklingzeit −2,5 % | 5 | 300 / 525 / 919 / 1608 / 2814 |
+| Fläche +5 % | 5 | 250 / 425 / 722 / 1228 / 2088 |
+| Dauer +8 % | 5 | 200 / 320 / 512 / 819 / 1311 |
+| Projektiltempo +8 % | 5 | 150 / 240 / 384 / 614 / 983 |
+| Krit-Chance +2 % | 5 | 250 / 425 / 722 / 1228 / 2088 |
+| Statuswirkung +5 % | 5 | 200 / 340 / 578 / 983 / 1670 |
+| Not-Akku +1 (Wiederbelebung) | 2 | 2500 / 6000 |
+| Projektile +1 | 2 | 4000 / 12000 |
 | Neu würfeln +1 (mit Würfelchip) | 3 | 300 / 600 / 1200 |
 | Überspringen +1 | 3 | 150 / 300 / 600 |
 | Verbannen +1 (mit Papierkorb) | 3 | 300 / 600 / 1200 |
@@ -594,6 +604,7 @@ Werte: Heilung 30, Goldbeutel 25, Münze 2, Zeitstopp 5 s, Formatierung 400 Scha
 | **Defragmentierer** | Besiege insgesamt 5000 Gegner. | 100 | – |
 | **Massenlöschung** | Besiege insgesamt 20000 Gegner. | 200 | Figur: Nox |
 | **Rechenzentrum leergefegt** | Besiege insgesamt 100000 Gegner. | 500 | – |
+| **Rechenzentrum leer** | Besiege insgesamt 250000 Gegner. | 800 | Figur: Echo |
 | **Aufgewärmt** | Besiege 500 Gegner in einem Lauf. | 50 | – |
 | **Hochlast** | Besiege 2000 Gegner in einem Lauf. | 100 | Figur: Volta |
 | **Überlast** | Besiege 5000 Gegner in einem Lauf. | 250 | – |
@@ -601,11 +612,13 @@ Werte: Heilung 30, Goldbeutel 25, Münze 2, Zeitstopp 5 s, Formatierung 400 Scha
 | **Durchhalter** | Überlebe 10 Minuten in einem Lauf. | 50 | Waffe: Heckgeschütz |
 | **Halbzeit** | Überlebe 15 Minuten in einem Lauf. | 100 | Figur: Bollwerk |
 | **Langläufer** | Überlebe 20 Minuten in einem Lauf. | 150 | Relikt: Not-Akku |
+| **Fast Morgen** | Überlebe 25 Minuten in einem Lauf. | 200 | Figur: Ventus |
 | **Die ganze Nacht** | Überlebe 30 Minuten in einem Lauf. | 300 | – |
 | **Update installiert** | Erreiche Stufe 10 in einem Lauf. | 25 | – |
 | **Major-Release** | Erreiche Stufe 20 in einem Lauf. | 50 | Waffe: Wurmprogramm |
 | **Version 40.0** | Erreiche Stufe 40 in einem Lauf. | 100 | Figur: Prisma |
 | **Singularität** | Erreiche Stufe 70 in einem Lauf. | 300 | – |
+| **Version 100** | Erreiche Stufe 100 in einem Lauf. | 500 | – |
 | **Bossfight** | Besiege insgesamt 1 Bosse. | 100 | Waffe: Lüfterstoß |
 | **Bossjäger** | Besiege insgesamt 10 Bosse. | 200 | Figur: Kelvin |
 | **Chefsache** | Besiege insgesamt 30 Bosse. | 400 | – |
@@ -616,28 +629,36 @@ Werte: Heilung 30, Goldbeutel 25, Münze 2, Zeitstopp 5 s, Formatierung 400 Scha
 | **Harte Hardware** | Besiege den Endgegner in Serverhalle im Hart-Modus. | 600 | – |
 | **Unmöglicher Neustart** | Besiege den Endgegner in Neuronaler Kern im Hart-Modus. | 1500 | – |
 | **Evolution** | Entwickle 1 Waffen (insgesamt). | 100 | Figur: Nanna |
-| **Darwin im Silizium** | Entwickle 8 Waffen (insgesamt). | 250 | – |
+| **Darwin im Silizium** | Entwickle 8 Waffen (insgesamt). | 250 | Figur: Vira |
 | **Vollständige Evolution** | ach.codex | 600 | – |
 | **Verschmolzen** | Verschmelze 1 Waffen. | 200 | – |
 | **Alles eins** | ach.codex | 600 | – |
 | **Taschengeld** | Verdiene insgesamt 1000 Gold. | 50 | Passiv: Zufallsgenerator |
 | **Krypto-Millionär (fast)** | Verdiene insgesamt 10000 Gold. | 200 | – |
+| **Goldreserve** | Verdiene insgesamt 50000 Gold. | 600 | – |
 | **Glückssträhne** | Verdiene 500 Gold in einem Lauf. | 100 | Figur: Jackpot |
 | **Neuer Versuch** | Spiele 3 Läufe. | 25 | Waffe: Nullschnitt |
 | **Dauerschleife** | Spiele 25 Läufe. | 150 | – |
+| **Endlosschleife** | Spiele 50 Läufe. | 300 | – |
 | **Archäologe** | Finde 1 Relikte. | 100 | – |
 | **Sammler** | Finde 8 Relikte. | 600 | – |
 | **Ausgereizt** | Bringe eine Waffe auf Stufe 8. | 50 | – |
 | **Team** | Schalte 4 Figuren frei. | 150 | – |
 | **Vollbesetzung** | Schalte 8 Figuren frei. | 500 | – |
+| **Volles Rechenzentrum** | Schalte 12 Figuren frei. | 1000 | – |
 | **Kunde** | Kaufe 10 Shop-Stufen. | 100 | – |
 | **Stammkunde** | Kaufe 40 Shop-Stufen. | 400 | – |
+| **Vollausbau** | Kaufe 70 Shop-Stufen. | 1000 | – |
 | **Elitär** | Besiege 10 Elite-Gegner. | 50 | – |
 | **Elitenjäger** | Besiege 100 Elite-Gegner. | 250 | – |
+| **Elite-Schreck** | Besiege 300 Elite-Gegner. | 400 | Figur: Mina |
 | **Unberührbar** | Überlebe 3 Minuten ohne Treffer. | 150 | – |
 | **Sammelleidenschaft** | Sammle 50 Items. | 100 | Relikt: Magnetkern |
 | **Kombinierer** | Löse 200 Element-Kombos aus. | 100 | – |
 | **Kettenreaktion** | Löse 5000 Element-Kombos aus. | 300 | – |
+| **Kaskade** | Löse 25000 Element-Kombos aus. | 500 | – |
 | **Schatzsucher** | Öffne 10 Boss-Truhen. | 150 | – |
+| **Schatzkammer** | Öffne 50 Boss-Truhen. | 400 | – |
 | **Bibliothekar** | ach.codex | 300 | – |
 | **Megaschaden** | Verursache insgesamt 1000000 Schaden. | 200 | – |
+| **Gigaschaden** | Verursache insgesamt 50000000 Schaden. | 600 | – |

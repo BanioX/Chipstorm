@@ -28,18 +28,18 @@ Der Trailer entsteht aus dem echten Spiel mit `npm run trailer` (siehe unten).
 
 | | Anzahl |
 |---|---|
-| Spielbare Figuren | 8, mit eigener Startwaffe, Werten und wachsendem Bonus |
+| Spielbare Figuren | 12, mit eigener Startwaffe, Werten und wachsendem Bonus |
 | Waffen | 16, bis Stufe 8, jede mit Element und Evolution (16 Evolutionen) |
 | Fusionen | 4 (zwei Waffen auf Stufe 8 verschmelzen) |
 | Passive | 12, je 5 Stufen; Platz für 6 Waffen und 6 Passive |
 | Elemente | 7 (Hitze, Kryo, Strom, Virus, Photon, Null, Luftstrom) mit 7 Kombinationen |
 | Gegner | 23 Arten mit eigenem Verhalten, dazu Eliten |
 | Bosse | 12, je 3 pro Sektor (Minute 10, 20 und 30), mit Phasen und angezeigten Angriffen |
-| Sektoren | 4, jeder mit eigener Besonderheit und Hart-Modus |
+| Sektoren | 4, jeder mit eigenem lebendigem Boden (Racks mit LEDs, Kühlrippen mit Lüftern, Platine mit Chip, FinFET-Chipfläche), eigener Besonderheit und Hart-Modus |
 | Relikte | 8 versteckte Relikte mit dauerhafter Wirkung |
 | Gegenstände | 7 am Boden (Heilung, Magnet, Formatierung, Zeitstopp …) |
-| Shop | 18 dauerhafte Verbesserungen für Gold |
-| Erfolge | 52, viele schalten Figuren, Waffen, Passive oder Sektoren frei |
+| Shop | 20 dauerhafte Verbesserungen für Gold (106 Stufen), darunter bis zu 2 Not-Akkus (Wiederbelebung) |
+| Erfolge | 63, viele schalten Figuren, Waffen, Passive oder Sektoren frei |
 
 **Wiki für Spieler:** [wiki/](wiki/README.md) (Deutsch) und [wiki/en/](wiki/en/README.md) (Englisch), mit Bildern aus dem Spiel. Es entsteht mit `npm run wiki` aus den Spieldaten.
 
@@ -128,7 +128,7 @@ Alles Spielbare steht in `src/data/`. Neue Inhalte brauchen meist nur drei Schri
 - Ereignissen (`encircle`, `rush`, `elitehunt`, `formation`)
 - drei Bossen, Relikten, Farben und einer Besonderheit (`feature`)
 
-Bodenkacheln kommen aus `src/art/world.ts`.
+Den Boden zeichnet `src/art/floors.ts` zur Laufzeit: eine nahtlose 256er-Kachel mit eigener, gedämpfter Farbtafel je Sektor, dazu LEDs (blinken über vier Bilder), Pfade für Datenpulse und drehende Lüfter. Ansehen ohne Spiel: `npx tsx scripts/preview-floors.ts boden.png 2`. Deko-Sprites kommen aus `src/art/world.ts`.
 
 **Passiv, Relikt, Shop, Erfolg:** jeweils in `passives.ts`, `relics.ts`, `shop.ts` oder `achievements.ts`. Erfolge haben eine Art (`kind`, etwa Kills, Zeit, Stufe oder Boss), ein Ziel, eine Gold-Belohnung und optional eine Freischaltung.
 

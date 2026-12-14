@@ -27,7 +27,7 @@ In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-up
 
 | | Anzahl |
 |---|---|
-| [Figuren](Figuren.md) | 8 |
+| [Figuren](Figuren.md) | 12 |
 | [Waffen](Waffen.md) | 16 |
 | [Evolutionen und Fusionen](Evolutionen-und-Fusionen.md) | 16 + 4 |
 | [Passive](Passive.md) | 12 |
@@ -35,8 +35,8 @@ In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-up
 | [Bosse](Bosse.md) | 12 |
 | [Sektoren](Sektoren.md) | 4 |
 | [Relikte und Gegenstände](Relikte-und-Gegenstaende.md) | 8 + 7 |
-| [Shop](Shop.md) | 18 |
-| [Erfolge](Erfolge.md) | 52 |
+| [Shop](Shop.md) | 20 |
+| [Erfolge](Erfolge.md) | 63 |
 
 Das Wiki entsteht mit `npm run wiki` aus den Spieldaten. Alle Zahlen sind die Werte im Spiel.
 

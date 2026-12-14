@@ -273,7 +273,104 @@ function nox(g: Pix, f: number): void {
   g.px(gx + 6, gy, f % 2 ? C.neon : C.pink);
 }
 
-const CHARS: Record<string, (g: Pix, f: number) => void> = { bit, bulwark, prisma, nanna, volta, jackpot, kelvin, nox };
+/** Ventus: schwebende Lüfter-Drohne, Rotor dreht sich, Schubdüsen unten */
+function ventus(g: Pix, f: number): void {
+  const fl = [0, -1, 0, 1][f], y0 = fl;
+  // Gehäuse: runder Ring
+  g.circle(12, 10 + y0, 7, C.steel);
+  // Schubdüsen
+  g.rect(7, 16 + y0, 3, 3, C.steelD); g.rect(14, 16 + y0, 3, 3, C.steelD);
+  // Antenne
+  g.line(12, 3 + y0, 13, 1 + y0, C.steel);
+  finish(g, () => {
+    g.circle(12, 10 + y0, 5, C.night);
+    // Rotorblätter: vier Stellungen
+    const A = (f * Math.PI) / 8;
+    for (let k = 0; k < 3; k++) {
+      const a = A + (k * Math.PI * 2) / 3;
+      g.line(12, 10 + y0, 12 + Math.cos(a) * 4.4, 10 + y0 + Math.sin(a) * 4.4, C.steelL);
+      g.px(12 + Math.cos(a + 0.5) * 3, 10 + y0 + Math.sin(a + 0.5) * 3, C.steel);
+    }
+    g.rect(11, 9 + y0, 3, 3, C.grey); g.px(12, 10 + y0, C.ice);
+    // Auge oben am Ring
+    g.rect(15, 4 + y0, 3, 2, C.ink); g.px(16, 4 + y0, C.ice);
+    g.px(13, 1 + y0, f % 2 ? C.sky : C.ice);
+  });
+  // Luftstoß unter den Düsen
+  const puff = f % 2 ? C.sky : C.blue;
+  g.px(8, 20 + y0, puff).px(15, 20 + y0, puff);
+  if (f === 1 || f === 3) g.px(9, 21 + y0, C.blue).px(16, 21 + y0, C.blue);
+}
+
+/** Mina: Minenleger auf Ketten mit Kuppel und Warnleuchte */
+function mina(g: Pix, f: number): void {
+  // Kette
+  g.rect(4, 16, 16, 5, C.steelD);
+  g.ellipse(4.5, 18.5, 2, 2.5, C.steelD); g.ellipse(19.5, 18.5, 2, 2.5, C.steelD);
+  // Wanne und Kuppel
+  g.rect(5, 11, 14, 5, C.ochre);
+  g.ellipse(11, 9, 5, 4.5, C.sand);
+  // Minen-Ablage hinten
+  g.rect(2, 12, 3, 4, C.brown);
+  finish(g, () => {
+    for (let x = 4; x < 20; x += 2) g.px(x + (f % 2), 20, C.steel);
+    for (let x = 5; x < 20; x += 3) g.px(x, 16, C.ink);
+    g.line(5, 13, 18, 13, C.brown);
+    for (let x = 6; x < 18; x += 4) { g.px(x, 14, C.ink); g.px(x + 1, 14, C.yellow); }
+    // Sichtfenster
+    g.rect(12, 8, 4, 2, C.ink); g.px(14, 8, f === 3 ? C.ink : C.cream);
+    // Warnleuchte
+    g.rect(10, 3, 2, 2, f % 2 ? C.red : C.crimson);
+    g.px(3, 12, C.ink).px(3, 14, C.ink);
+  });
+}
+
+/** Echo: Spiegel-Programm, halb Gestalt, halb Nachbild */
+function echo(g: Pix, f: number): void {
+  const b = bobOf(f);
+  legs(g, 12, 17 + b, f, C.grey, C.slate, 2, 1);
+  // Mantel
+  g.poly([8, 9 + b, 16, 9 + b, 17, 18 + b, 7, 18 + b], C.mauve);
+  // Kopf: Spiegel-Oval
+  g.ellipse(12, 6 + b, 4, 4.5, C.grey);
+  finish(g, () => {
+    g.ellipse(13, 6 + b, 2.5, 3, C.white);
+    g.line(12, 4 + b, 14, 8 + b, C.grey);
+    g.px(15, 6 + b, C.violet);
+    g.line(12, 10 + b, 12, 17 + b, C.slate);
+    g.px(9, 12 + b, C.grey).px(15, 14 + b, C.slate);
+  });
+  // Nachbild links: versetzter Umriss in Raster
+  const o = f % 2 ? 4 : 5;
+  for (let y = 3; y < 20; y++) for (let x = 2; x < 9; x++) {
+    const src = g.get(x + o, y);
+    if (src && !g.get(x, y) && (x + y + f) % 2 === 0) g.px(x, y, C.dusk);
+  }
+}
+
+/** Vira: Virus-Kern mit Stacheln aus Code, kleine Beine */
+function vira(g: Pix, f: number): void {
+  const b = bobOf(f);
+  legs(g, 11, 17 + b, f, C.green, C.forest, 1, 2, false);
+  g.circle(12, 10 + b, 6, C.green);
+  finish(g, () => {
+    g.circle(12, 10 + b, 3.5, C.forest);
+    g.rect(11, 8 + b, 4, 3, C.ink);
+    g.px(12, 9 + b, C.lime).px(14, 9 + b, C.lime);
+    g.px(9, 13 + b, C.mint).px(16, 7 + b, C.mint);
+  });
+  // Stacheln mit Köpfchen, pulsierend
+  const L = f % 2 ? 8.5 : 8;
+  for (let k = 0; k < 8; k++) {
+    const a = (k / 8) * Math.PI * 2 + 0.2;
+    const x1 = 12 + Math.cos(a) * L, y1 = 10 + b + Math.sin(a) * L;
+    if (y1 > 16 + b) continue;
+    g.line(12 + Math.cos(a) * 6, 10 + b + Math.sin(a) * 6, x1, y1, C.forest);
+    g.px(x1, y1, (k + f) % 3 === 0 ? C.lime : C.mint);
+  }
+}
+
+const CHARS: Record<string, (g: Pix, f: number) => void> = { bit, bulwark, prisma, nanna, volta, jackpot, kelvin, nox, ventus, mina, echo, vira };
 
 /**
  * Vier Frames registrieren. Alle Frames werden einmal vorgezeichnet; ragt die gemeinsame Fläche an einen Rand,

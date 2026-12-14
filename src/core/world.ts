@@ -28,6 +28,8 @@ export const SLOT_MISC = 6, SLOT_ALLY = 7;
 export const ELEM_IDX: Record<string, number> = { none: 0, fire: 1, ice: 2, volt: 3, virus: 4, light: 5, shadow: 6, wind: 7 };
 export const ITEM_IDX: Record<string, number> = Object.fromEntries(ITEMS.map((it, i) => [it.id, i]));
 export const PLAYER = { speed: 92, radius: 7, magnet: 46, invuln: 0.45, pickup: 12 };
+/** Not-Akku: Unverwundbarkeit (s), Gegner eingefroren (s), Schaden an Bossen (Anteil am Höchstleben) */
+export const REVIVE = { invuln: 3.5, freeze: 2.5, boss: 0.1 };
 
 export interface WeaponInst { def: WeaponDef; level: number; timer: number; st: WeaponStats; slot: number; ang: number; alt: number; }
 export interface RunConfig {
@@ -42,7 +44,7 @@ export interface RunConfig {
 export interface RunStats {
   kills: number; elites: number; bosses: number; gold: number; level: number; time: number; items: number; chests: number;
   combos: number; evolutions: string[]; fusions: string[]; damage: Record<string, number>; damageTotal: number;
-  firstHit: number; maxed: number; relic: string | null; enemiesSeen: Set<string>; weaponsSeen: Set<string>;
+  firstHit: number; maxed: number; revived: number; relic: string | null; enemiesSeen: Set<string>; weaponsSeen: Set<string>;
 }
 
 export class World {
@@ -140,7 +142,7 @@ export class World {
     this.char = CHAR_BY_ID[cfg.char] ?? CHAR_BY_ID.bit;
     this.hard = cfg.hard ? HARD : { hp: 1, dmg: 1, speed: 1, rate: 1, gold: 1, xp: 1 };
     this.run = { kills: 0, elites: 0, bosses: 0, gold: 0, level: 1, time: 0, items: 0, chests: 0, combos: 0, evolutions: [], fusions: [],
-      damage: {}, damageTotal: 0, firstHit: -1, maxed: 0, relic: null, enemiesSeen: new Set(), weaponsSeen: new Set() };
+      damage: {}, damageTotal: 0, firstHit: -1, maxed: 0, revived: 0, relic: null, enemiesSeen: new Set(), weaponsSeen: new Set() };
     for (let i = E_CAP - 1; i >= 0; i--) this.eFree[this.eFreeN++] = i;
     for (let i = P_CAP - 1; i >= 0; i--) this.pFree[this.pFreeN++] = i;
     this.recalc();
@@ -291,12 +293,30 @@ export class World {
     this.sound('hurt');
     if (this.hp <= 0) {
       if (this.revives > 0) {
-        this.revives--; this.hp = this.stats.maxHp * 0.5; this.invuln = 2.5;
-        this.fx.push(FX.BOMB, this.px, this.py, 1);
-        this.sound('relic');
-        this.blast(this.px, this.py, 220, 300, 0);
+        this.revive();
       } else { this.hp = 0; this.dead = true; this.over = true; this.sound('death'); }
     }
+  }
+  /**
+   * Not-Akku: volles Leben, kurze Unverwundbarkeit, alles auf dem Bildschirm wird gelöscht (Bosse nehmen 10 %),
+   * gegnerische Schüsse verschwinden, Gegner frieren kurz ein. So bleibt nach der Rettung wirklich Luft.
+   */
+  revive(): void {
+    this.revives--; this.run.revived++;
+    this.hp = this.stats.maxHp; this.invuln = REVIVE.invuln;
+    this.freezeT = Math.max(this.freezeT, REVIVE.freeze);
+    const hw = this.viewW / 2 + 40, hh = this.viewH / 2 + 40;
+    for (let e = 0; e < this.eHigh; e++) {
+      if (!this.eAlive[e] || this.eType[e] === TYPE_PILLAR) continue;
+      if (Math.abs(this.eX[e] - this.px) > hw || Math.abs(this.eY[e] - this.py) > hh) continue;
+      if (this.eType[e] >= TYPE_BOSS) hitEnemy(this, e, this.eMax[e] * REVIVE.boss, 0, SLOT_MISC, 0, 0, 0, 0);
+      else hitEnemy(this, e, this.eHp[e] + 1, 0, SLOT_MISC, 0, 0, 0, 0);
+    }
+    for (let i = 0; i < Q_CAP; i++) if (this.qAlive[i]) { this.qAlive[i] = 0; this.qCount--; }
+    for (let i = 0; i < B_CAP; i++) this.bAlive[i] = 0;
+    this.fx.push(FX.BOMB, this.px, this.py, 2);
+    this.fx.push(FX.SHAKE, 0, 0, 12);
+    this.sound('relic'); this.sound('bomb');
   }
   heal(v: number): void {
     const before = this.hp;

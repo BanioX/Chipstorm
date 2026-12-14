@@ -21,5 +21,13 @@ export const CHARACTERS: CharacterDef[] = [
     stats: { area: 0.15, move: -0.05, maxHp: 20 }, bonus: { stat: 'area', per: 0.01, every: 1, max: 0.3 } },
   { id: 'nox', weapon: 'slash', color: C.pink, price: 2000, unlock: 'a_kills_20000',
     stats: { move: 0.15, crit: 0.1, maxHp: -10 }, bonus: { stat: 'crit', per: 0.01, every: 2, max: 0.2 } },
+  { id: 'ventus', weapon: 'disk', color: C.sky, price: 3000, unlock: 'a_time_25',
+    stats: { move: 0.1, speed: 0.2, magnet: 0.3 }, bonus: { stat: 'speed', per: 0.02, every: 1, max: 0.4 } },
+  { id: 'mina', weapon: 'mine', color: C.sand, price: 3500, unlock: 'a_elites_300',
+    stats: { maxHp: 30, armor: 1, might: 0.1, move: -0.1 }, bonus: { stat: 'might', per: 0.01, every: 1, max: 0.4 } },
+  { id: 'echo', weapon: 'rear', color: C.grey, price: 4000, unlock: 'a_kills_250000',
+    stats: { cooldown: -0.08, duration: 0.1, maxHp: -10 }, bonus: { stat: 'cooldown', per: -0.005, every: 1, max: -0.15 } },
+  { id: 'vira', weapon: 'worm', color: C.green, price: 4500, unlock: 'a_evolve_8',
+    stats: { status: 0.3, luck: 0.15, regen: 0.1 }, bonus: { stat: 'status', per: 0.02, every: 1, max: 0.6 } },
 ];
 export const CHAR_BY_ID: Record<string, CharacterDef> = Object.fromEntries(CHARACTERS.map((c) => [c.id, c]));

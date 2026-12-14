@@ -42,7 +42,12 @@ Keys can be rebound in the settings. The game detects on its own whether you pla
 
 ![Character select](img/manual-chars-en.png)
 
-Every **program** (character) has its own starting weapon, its own stats and a bonus that grows with its level. At first only **Bit** is available. You unlock the other seven through achievements or with gold. Then you pick a **sector**: there are four, each with its own twist, such as fog or power surges.
+Every **program** (character) has its own starting weapon, its own stats and a bonus that grows with its level. At first only **Bit** is available. You unlock the other eleven through achievements or with gold. Then you pick a **sector**: there are four, each with its own floor and its own twist:
+
+- **Server Hall:** rows of racks with blinking LEDs, data running through the cable trays.
+- **Cooling Loop:** heat sinks, copper pipes and spinning fans in the fog.
+- **High Voltage Core:** a circuit board with voltage regulators, power rails and a chip, plus power-surge cracks.
+- **Neural Core:** the chip surface at nanometer scale, transistors under FinFET arches, plus wandering portals.
 
 ### 2. Survive and collect
 
@@ -84,8 +89,9 @@ The pause menu shows your build (all weapons, passives and relics) and all your 
 
 ## After the run: grow stronger for good
 
-- You earn **gold** in every run, even when you lose. Spend it in the **shop** on permanent upgrades.
-- **Achievements** (52 of them) unlock new programs, weapons, passives and sectors.
+- You earn **gold** in every run, even when you lose. Spend it in the **shop** on permanent upgrades (over 100 levels across 20 stats) and new programs.
+- The **backup battery** in the shop (up to 2) saves you from death: full health, every enemy on screen is deleted, the rest freeze for a moment, and you are invulnerable for 3.5 seconds. The hearts next to your health bar show how many saves you have left.
+- **Achievements** (63 of them) unlock new programs, weapons, passives and sectors.
 - Once you have cleared a sector, its **hard mode** opens up: tougher, faster enemies, but more gold.
 - The **Codex** collects everything you have seen so far: weapons, enemies, bosses, relics.
 

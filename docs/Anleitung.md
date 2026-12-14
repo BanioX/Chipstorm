@@ -42,7 +42,12 @@ Tasten kannst du in den Einstellungen neu belegen. Das Spiel erkennt selbst, ob 
 
 ![Figurenwahl](img/manual-chars-de.png)
 
-Jedes **Programm** (jede Figur) hat eine eigene Startwaffe, eigene Werte und einen Bonus, der mit der Stufe wächst. Am Anfang ist nur **Bit** frei, die anderen sieben schaltest du über Erfolge oder mit Gold frei. Danach wählst du den **Sektor**: Es gibt vier, jeder mit eigener Besonderheit, zum Beispiel Nebel oder Überspannungsrisse.
+Jedes **Programm** (jede Figur) hat eine eigene Startwaffe, eigene Werte und einen Bonus, der mit der Stufe wächst. Am Anfang ist nur **Bit** frei, die anderen elf schaltest du über Erfolge oder mit Gold frei. Danach wählst du den **Sektor**: Es gibt vier, jeder mit eigenem Boden und eigener Besonderheit:
+
+- **Serverhalle:** Reihen von Racks mit blinkenden LEDs, Daten laufen durch die Kabeltrassen.
+- **Kühlkreislauf:** Kühlrippen, Kupferrohre und drehende Lüfter im Nebel.
+- **Hochspannungskern:** eine Platine mit Spannungswandlern, Stromschienen und einem Chip, dazu Überspannungsrisse.
+- **Neuronaler Kern:** die Chipfläche im Nanometer-Maßstab, Transistoren unter FinFET-Bögen, dazu wandernde Portale.
 
 ### 2. Überleben und sammeln
 
@@ -84,8 +89,9 @@ Die Pause zeigt deinen Build, also alle Waffen, Passive und Relikte, dazu alle W
 
 ## Nach dem Lauf: dauerhaft stärker werden
 
-- **Gold** bekommst du in jedem Lauf, auch wenn du verlierst. Im **Shop** kaufst du damit dauerhafte Verbesserungen.
-- **Erfolge** (52 Stück) schalten neue Programme, Waffen, Passive und Sektoren frei.
+- **Gold** bekommst du in jedem Lauf, auch wenn du verlierst. Im **Shop** kaufst du damit dauerhafte Verbesserungen (über 100 Stufen in 20 Werten) und neue Programme.
+- Der **Not-Akku** im Shop (bis zu 2 Stück) rettet dich vor dem Tod: volles Leben, alle Gegner auf dem Bildschirm werden gelöscht, die anderen frieren kurz ein, und du bist 3,5 Sekunden unverwundbar. Die Herzen neben deiner Lebensanzeige zeigen, wie viele Rettungen du noch hast.
+- **Erfolge** (63 Stück) schalten neue Programme, Waffen, Passive und Sektoren frei.
 - Hast du einen Sektor geschafft, wartet dort der **Hart-Modus**: zähere, schnellere Gegner, dafür mehr Gold.
 - Der **Kodex** sammelt alles, was du schon gesehen hast: Waffen, Gegner, Bosse, Relikte.
 

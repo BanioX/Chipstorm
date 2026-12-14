@@ -4,7 +4,7 @@
 
 [Wiki home](README.md) · [Basics](Basics.md) · [Characters](Characters.md) · [Weapons](Weapons.md) · [Evolutions and Fusions](Evolutions-and-Fusions.md) · [Passives](Passives.md) · [Elements and combos](Elements.md) · [Enemies](Enemies.md) · [Bosses](Bosses.md) · [Sectors](Sectors.md) · [Relics and items](Relics-and-Items.md) · [Shop](Shop.md) · **Achievements**
 
-52 achievements. Many unlock characters, weapons, passives, relics or sectors, all give gold.
+63 achievements. Many unlock characters, weapons, passives, relics or sectors, all give gold.
 
 | Achievement | Condition | Gold | Unlocks |
 |---|---|---:|---|
@@ -13,6 +13,7 @@
 | <a id="a_kills_5000"></a>**Defragmenter** | Defeat 5000 enemies in total. | 100 | – |
 | <a id="a_kills_20000"></a>**Mass Deletion** | Defeat 20000 enemies in total. | 200 | Character: Nox |
 | <a id="a_kills_100000"></a>**Data Center Swept** | Defeat 100000 enemies in total. | 500 | – |
+| <a id="a_kills_250000"></a>**Data Center Emptied** | Defeat 250000 enemies in total. | 800 | Character: Echo |
 | <a id="a_killsrun_500"></a>**Warmed Up** | Defeat 500 enemies in one run. | 50 | – |
 | <a id="a_killsrun_2000"></a>**High Load** | Defeat 2000 enemies in one run. | 100 | Character: Volta |
 | <a id="a_killsrun_5000"></a>**Overload** | Defeat 5000 enemies in one run. | 250 | – |
@@ -20,11 +21,13 @@
 | <a id="a_time_10"></a>**Stayer** | Survive 10 minutes in one run. | 50 | Weapon: Tail Gun |
 | <a id="a_time_15"></a>**Halftime** | Survive 15 minutes in one run. | 100 | Character: Bulwark |
 | <a id="a_time_20"></a>**Long Runner** | Survive 20 minutes in one run. | 150 | Relic: Backup Battery |
+| <a id="a_time_25"></a>**Almost Morning** | Survive 25 minutes in one run. | 200 | Character: Ventus |
 | <a id="a_time_30"></a>**All Night Long** | Survive 30 minutes in one run. | 300 | – |
 | <a id="a_level_10"></a>**Update Installed** | Reach level 10 in one run. | 25 | – |
 | <a id="a_level_20"></a>**Major Release** | Reach level 20 in one run. | 50 | Weapon: Worm Program |
 | <a id="a_level_40"></a>**Version 40.0** | Reach level 40 in one run. | 100 | Character: Prisma |
 | <a id="a_level_70"></a>**Singularity** | Reach level 70 in one run. | 300 | – |
+| <a id="a_level_100"></a>**Version 100** | Reach level 100 in one run. | 500 | – |
 | <a id="a_boss_1"></a>**Boss Fight** | Defeat 1 bosses in total. | 100 | Weapon: Fan Blast |
 | <a id="a_boss_10"></a>**Boss Hunter** | Defeat 10 bosses in total. | 200 | Character: Kelvin |
 | <a id="a_boss_30"></a>**Executive Matter** | Defeat 30 bosses in total. | 400 | – |
@@ -35,28 +38,36 @@
 | <a id="a_hard_hall"></a>**Hard Hardware** | Defeat the final boss in Server Hall on hard mode. | 600 | – |
 | <a id="a_hard_neural"></a>**Impossible Reboot** | Defeat the final boss in Neural Core on hard mode. | 1500 | – |
 | <a id="a_evolve_1"></a>**Evolution** | Evolve 1 weapons (total). | 100 | Character: Nanna |
-| <a id="a_evolve_8"></a>**Darwin in Silicon** | Evolve 8 weapons (total). | 250 | – |
+| <a id="a_evolve_8"></a>**Darwin in Silicon** | Evolve 8 weapons (total). | 250 | Character: Vira |
 | <a id="a_evolve_all"></a>**Complete Evolution** | ach.codex | 600 | – |
 | <a id="a_fusion_1"></a>**Fused** | Fuse 1 weapons. | 200 | – |
 | <a id="a_fusion_all"></a>**All Is One** | ach.codex | 600 | – |
 | <a id="a_gold_1000"></a>**Pocket Money** | Earn 1000 gold in total. | 50 | Passive: Random Generator |
 | <a id="a_gold_10000"></a>**Crypto Millionaire (almost)** | Earn 10000 gold in total. | 200 | – |
+| <a id="a_gold_50000"></a>**Gold Reserve** | Earn 50000 gold in total. | 600 | – |
 | <a id="a_goldrun_500"></a>**Lucky Streak** | Earn 500 gold in one run. | 100 | Character: Jackpot |
 | <a id="a_runs_3"></a>**Try Again** | Play 3 runs. | 25 | Weapon: Null Slash |
 | <a id="a_runs_25"></a>**Infinite Loop** | Play 25 runs. | 150 | – |
+| <a id="a_runs_50"></a>**Endless Loop** | Play 50 runs. | 300 | – |
 | <a id="a_relics_1"></a>**Archaeologist** | Find 1 relics. | 100 | – |
 | <a id="a_relics_8"></a>**Collector** | Find 8 relics. | 600 | – |
 | <a id="a_weaponmax_1"></a>**Maxed Out** | Bring a weapon to level 8. | 50 | – |
 | <a id="a_chars_4"></a>**Team** | Unlock 4 characters. | 150 | – |
 | <a id="a_chars_8"></a>**Full House** | Unlock 8 characters. | 500 | – |
+| <a id="a_chars_12"></a>**Full Data Center** | Unlock 12 characters. | 1000 | – |
 | <a id="a_shop_10"></a>**Customer** | Buy 10 shop levels. | 100 | – |
 | <a id="a_shop_40"></a>**Regular** | Buy 40 shop levels. | 400 | – |
+| <a id="a_shop_70"></a>**Fully Upgraded** | Buy 70 shop levels. | 1000 | – |
 | <a id="a_elites_10"></a>**Elitist** | Defeat 10 elite enemies. | 50 | – |
 | <a id="a_elites_100"></a>**Elite Hunter** | Defeat 100 elite enemies. | 250 | – |
+| <a id="a_elites_300"></a>**Elite Terror** | Defeat 300 elite enemies. | 400 | Character: Mina |
 | <a id="a_nohit_3"></a>**Untouchable** | Survive 3 minutes without getting hit. | 150 | – |
 | <a id="a_items_50"></a>**Hoarder** | Collect 50 items. | 100 | Relic: Magnet Core |
 | <a id="a_combo_200"></a>**Combinator** | Trigger 200 element combos. | 100 | – |
 | <a id="a_combo_5000"></a>**Chain Reactor** | Trigger 5000 element combos. | 300 | – |
+| <a id="a_combo_25000"></a>**Cascade** | Trigger 25000 element combos. | 500 | – |
 | <a id="a_chests_10"></a>**Treasure Hunter** | Open 10 boss chests. | 150 | – |
+| <a id="a_chests_50"></a>**Treasure Vault** | Open 50 boss chests. | 400 | – |
 | <a id="a_codex_60"></a>**Librarian** | ach.codex | 300 | – |
 | <a id="a_damage_1m"></a>**Mega Damage** | Deal 1000000 damage in total. | 200 | – |
+| <a id="a_damage_50m"></a>**Giga Damage** | Deal 50000000 damage in total. | 600 | – |

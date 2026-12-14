@@ -20,6 +20,7 @@ import { weaponRaw } from '../src/core/stats';
 import { type AchievementDef, type BossAttack, type StatKey, type WeaponDef } from '../src/core/types';
 import { collect, toRgba } from './artlib';
 import { encodePng } from './png';
+import { floorArt, FLOOR } from '../src/art/floors';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -36,6 +37,18 @@ function img(key: string, alt: string, rel: string, size = 48): string {
   used.add(name);
   const scale = Math.max(1, Math.min(4, Math.round(size / Math.max(pix.w, pix.h))));
   return `<img src="${rel}img/${name}.png" alt="${alt.replace(/"/g, '')}" width="${pix.w * scale}" height="${pix.h * scale}">`;
+}
+/** Bodenbild eines Sektors (Ausschnitt der Laufzeit-Kachel, LEDs an) */
+function floorImg(stage: string, rel: string): string {
+  const a = floorArt(stage), pix = a.pix.clone();
+  for (const l of a.leds) pix.px(l.x, l.y, l.on);
+  const W = FLOOR, H = 160, sc = 2, buf = new Uint8Array(W * sc * H * sc * 4);
+  for (let y = 0; y < H * sc; y++) for (let x = 0; x < W * sc; x++) {
+    const hx = a.colors[pix.data[Math.floor(y / sc) * FLOOR + Math.floor(x / sc)]] || '#000000', o = (y * W * sc + x) * 4;
+    buf[o] = parseInt(hx.slice(1, 3), 16); buf[o + 1] = parseInt(hx.slice(3, 5), 16); buf[o + 2] = parseInt(hx.slice(5, 7), 16); buf[o + 3] = 255;
+  }
+  files.set(`wiki/img/floor_${stage}.png`, encodePng(W * sc, H * sc, buf));
+  return `<img src="${rel}img/floor_${stage}.png" alt="" width="${W * sc * 0.75}" height="${H * sc * 0.75}">`;
 }
 function writeImages(): void {
   for (const name of [...used].sort()) {
@@ -319,7 +332,7 @@ const PAGES: Page[] = [
     build: (c) => {
       const out = [c.x(`Vier Sektoren mit eigener Besonderheit. Wer einen Sektor geschafft hat, kann ihn im **Hart-Modus** spielen: Leben ×${HARD.hp}, Schaden ×${HARD.dmg}, Tempo ×${HARD.speed}, Spawnrate ×${HARD.rate}, dafür Gold ×${HARD.gold}.`, `Four sectors, each with its own feature. Once you clear a sector you can play it in **hard mode**: health ×${HARD.hp}, damage ×${HARD.dmg}, speed ×${HARD.speed}, spawn rate ×${HARD.rate}, but gold ×${HARD.gold}.`), ''];
       for (const s of STAGES) {
-        out.push(`## ${t(`s.${s.id}.name`)}`, '', `${img('tile_' + s.id, '', c.rel, 32)} *${t(`s.${s.id}.desc`)}*`, '',
+        out.push(`## ${t(`s.${s.id}.name`)}`, '', floorImg(s.id, c.rel), '', `*${t(`s.${s.id}.desc`)}*`, '',
           `- ${c.x('Besonderheit', 'Feature')}: ${t(`s.${s.id}.feature`)}`,
           `- ${c.link('bosses', c.x('Bosse', 'Bosses'))}: ${s.bosses.map((b) => t(`b.${b}.name`)).join(', ')}`,
           `- ${c.link('relics', c.x('Relikte', 'Relics'))}: ${s.relics.map((r) => t(`r.${r}.name`)).join(', ')}`,

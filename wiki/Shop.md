@@ -8,21 +8,23 @@ Gold aus den Läufen kaufst du hier in dauerhafte Verbesserungen um. Im Shop kan
 
 | Verbesserung | je Stufe | Stufen | Preise | Summe |
 |---|---|---:|---|---:|
-| **Schaden +5 %** | +5 % Schaden | 5 | 120 / 192 / 307 / 492 / 786 | 1897 |
-| **Max. Leben +10** | +10 Max. Leben | 5 | 100 / 160 / 256 / 410 / 655 | 1581 |
-| **Rüstung +1** | +1 Rüstung | 3 | 250 / 450 / 810 | 1510 |
-| **Regeneration +0,15/s** | +0,15 Regeneration | 3 | 200 / 360 / 648 | 1208 |
-| **Bewegung +4 %** | +4 % Bewegung | 3 | 150 / 255 / 433 | 838 |
-| **Magnet +15 %** | +15 % Magnet | 3 | 120 / 192 / 307 | 619 |
-| **Glück +8 %** | +8 % Glück | 3 | 200 / 360 / 648 | 1208 |
+| **Schaden +5 %** | +5 % Schaden | 10 | 120 / 174 / 252 / 366 / 530 / 769 / 1115 / 1617 / 2345 / 3400 | 10688 |
+| **Max. Leben +10** | +10 Max. Leben | 10 | 100 / 145 / 210 / 305 / 442 / 641 / 929 / 1348 / 1954 / 2833 | 8907 |
+| **Rüstung +1** | +1 Rüstung | 5 | 250 / 425 / 722 / 1228 / 2088 | 4713 |
+| **Regeneration +0,15/s** | +0,15 Regeneration | 5 | 200 / 340 / 578 / 983 / 1670 | 3771 |
+| **Bewegung +4 %** | +4 % Bewegung | 5 | 150 / 240 / 384 / 614 / 983 | 2371 |
+| **Magnet +15 %** | +15 % Magnet | 5 | 120 / 192 / 307 / 492 / 786 | 1897 |
+| **Glück +8 %** | +8 % Glück | 5 | 200 / 340 / 578 / 983 / 1670 | 3771 |
 | **Erfahrung +5 %** | +5 % Erfahrung | 5 | 180 / 288 / 461 / 737 / 1180 | 2846 |
-| **Gold +10 %** | +10 % Gold | 5 | 100 / 160 / 256 / 410 / 655 | 1581 |
-| **Abklingzeit −2,5 %** | −2,5 % Abklingzeit | 3 | 300 / 570 / 1083 | 1953 |
-| **Fläche +5 %** | +5 % Fläche | 3 | 250 / 450 / 810 | 1510 |
-| **Dauer +8 %** | +8 % Dauer | 3 | 200 / 340 / 578 | 1118 |
-| **Projektiltempo +8 %** | +8 % Projektiltempo | 3 | 150 / 255 / 433 | 838 |
-| **Wiederbelebung +1** | +1 Wiederbelebung | 1 | 2500 | 2500 |
-| **Projektile +1** | +1 Anzahl | 1 | 4000 | 4000 |
+| **Gold +10 %** | +10 % Gold | 8 | 100 / 150 / 225 / 338 / 506 / 759 / 1139 / 1709 | 4926 |
+| **Abklingzeit −2,5 %** | −2,5 % Abklingzeit | 5 | 300 / 525 / 919 / 1608 / 2814 | 6166 |
+| **Fläche +5 %** | +5 % Fläche | 5 | 250 / 425 / 722 / 1228 / 2088 | 4713 |
+| **Dauer +8 %** | +8 % Dauer | 5 | 200 / 320 / 512 / 819 / 1311 | 3162 |
+| **Projektiltempo +8 %** | +8 % Projektiltempo | 5 | 150 / 240 / 384 / 614 / 983 | 2371 |
+| **Krit-Chance +2 %** | +2 % Krit-Chance | 5 | 250 / 425 / 722 / 1228 / 2088 | 4713 |
+| **Statuswirkung +5 %** | +5 % Statuseffekte | 5 | 200 / 340 / 578 / 983 / 1670 | 3771 |
+| **Not-Akku +1 (Wiederbelebung)** | +1 Wiederbelebung | 2 | 2500 / 6000 | 8500 |
+| **Projektile +1** | +1 Anzahl | 2 | 4000 / 12000 | 16000 |
 | **Neu würfeln +1 (mit Würfelchip)** | +1 Ladung | 3 | 300 / 600 / 1200 | 2100 |
 | **Überspringen +1** | +1 Ladung | 3 | 150 / 300 / 600 | 1050 |
 | **Verbannen +1 (mit Papierkorb)** | +1 Ladung | 3 | 300 / 600 / 1200 | 2100 |

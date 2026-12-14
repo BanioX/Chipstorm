@@ -2,6 +2,7 @@
  * Zur Laufzeit erzeugte Texturen, die keine Pixel-Art sind: weiches Leuchten, Vignette, Nebel, Bodenmuster je Stage.
  */
 import Phaser from 'phaser';
+import { floorArt, ledOn, FLOOR } from '../art/floors';
 
 function canvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -14,7 +15,7 @@ export function makeTextures(scene: Phaser.Scene): void {
   {
     const [c, g] = canvas(64, 64);
     const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.45)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    gr.addColorStop(0, 'rgba(255,255,255,0.75)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.32)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.08)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
     tx.addCanvas('glow', c);
   }
@@ -59,21 +60,25 @@ export function makeTextures(scene: Phaser.Scene): void {
   }
 }
 
-/** Boden: 512×512 aus zufällig gemischten 64er-Kacheln der Stage (a/b), nahtlos kachelbar */
-export function makeFloor(scene: Phaser.Scene, stage: string, seed: number): string {
-  const key = 'floor_' + stage;
-  if (scene.textures.exists(key)) scene.textures.remove(key);
-  const atlas = scene.textures.get('atlas');
-  const img = atlas.getSourceImage() as HTMLImageElement;
-  const fa = atlas.get('tile_' + stage), fb = atlas.get('tile_' + stage + '_b');
-  const [c, g] = canvas(512, 512);
-  g.imageSmoothingEnabled = false;
-  let s = seed >>> 0 || 1;
-  const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647);
-  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
-    const f = rnd() < 0.22 ? fb : fa;
-    g.drawImage(img, f.cutX, f.cutY, 64, 64, x * 64, y * 64, 64, 64);
+/** Boden des Sektors: 4 Bilder (LEDs blinken), nahtlos kachelbar. Gibt die Schlüssel zurück. */
+export function makeFloor(scene: Phaser.Scene, stage: string): string[] {
+  const a = floorArt(stage);
+  const rgb = a.colors.map((h) => (h ? [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)] : [0, 0, 0]));
+  const keys: string[] = [];
+  for (let f = 0; f < 4; f++) {
+    const key = `floor_${stage}_${f}`;
+    keys.push(key);
+    if (scene.textures.exists(key)) continue;
+    const pix = a.pix.clone();
+    for (const l of a.leds) pix.px(l.x, l.y, ledOn(l, f) ? l.on : l.off);
+    const [c, g] = canvas(FLOOR, FLOOR);
+    const img = g.createImageData(FLOOR, FLOOR);
+    for (let i = 0; i < pix.data.length; i++) {
+      const v = rgb[pix.data[i]] ?? rgb[1], o = i * 4;
+      img.data[o] = v[0]; img.data[o + 1] = v[1]; img.data[o + 2] = v[2]; img.data[o + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    scene.textures.addCanvas(key, c);
   }
-  scene.textures.addCanvas(key, c);
-  return key;
+  return keys;
 }

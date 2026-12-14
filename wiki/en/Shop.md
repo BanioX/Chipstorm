@@ -8,21 +8,23 @@ Gold from your runs buys permanent upgrades here. You can refund everything in t
 
 | Upgrade | per level | Levels | Prices | Total |
 |---|---|---:|---|---:|
-| **Damage +5%** | +5 % Damage | 5 | 120 / 192 / 307 / 492 / 786 | 1897 |
-| **Max health +10** | +10 Max health | 5 | 100 / 160 / 256 / 410 / 655 | 1581 |
-| **Armor +1** | +1 Armor | 3 | 250 / 450 / 810 | 1510 |
-| **Regeneration +0.15/s** | +0.15 Regeneration | 3 | 200 / 360 / 648 | 1208 |
-| **Move speed +4%** | +4 % Move speed | 3 | 150 / 255 / 433 | 838 |
-| **Magnet +15%** | +15 % Magnet | 3 | 120 / 192 / 307 | 619 |
-| **Luck +8%** | +8 % Luck | 3 | 200 / 360 / 648 | 1208 |
+| **Damage +5%** | +5 % Damage | 10 | 120 / 174 / 252 / 366 / 530 / 769 / 1115 / 1617 / 2345 / 3400 | 10688 |
+| **Max health +10** | +10 Max health | 10 | 100 / 145 / 210 / 305 / 442 / 641 / 929 / 1348 / 1954 / 2833 | 8907 |
+| **Armor +1** | +1 Armor | 5 | 250 / 425 / 722 / 1228 / 2088 | 4713 |
+| **Regeneration +0.15/s** | +0.15 Regeneration | 5 | 200 / 340 / 578 / 983 / 1670 | 3771 |
+| **Move speed +4%** | +4 % Move speed | 5 | 150 / 240 / 384 / 614 / 983 | 2371 |
+| **Magnet +15%** | +15 % Magnet | 5 | 120 / 192 / 307 / 492 / 786 | 1897 |
+| **Luck +8%** | +8 % Luck | 5 | 200 / 340 / 578 / 983 / 1670 | 3771 |
 | **Experience +5%** | +5 % Experience | 5 | 180 / 288 / 461 / 737 / 1180 | 2846 |
-| **Gold +10%** | +10 % Gold | 5 | 100 / 160 / 256 / 410 / 655 | 1581 |
-| **Cooldown −2.5%** | −2.5 % Cooldown | 3 | 300 / 570 / 1083 | 1953 |
-| **Area +5%** | +5 % Area | 3 | 250 / 450 / 810 | 1510 |
-| **Duration +8%** | +8 % Duration | 3 | 200 / 340 / 578 | 1118 |
-| **Projectile speed +8%** | +8 % Projectile speed | 3 | 150 / 255 / 433 | 838 |
-| **Revival +1** | +1 Revival | 1 | 2500 | 2500 |
-| **Projectiles +1** | +1 Amount | 1 | 4000 | 4000 |
+| **Gold +10%** | +10 % Gold | 8 | 100 / 150 / 225 / 338 / 506 / 759 / 1139 / 1709 | 4926 |
+| **Cooldown −2.5%** | −2.5 % Cooldown | 5 | 300 / 525 / 919 / 1608 / 2814 | 6166 |
+| **Area +5%** | +5 % Area | 5 | 250 / 425 / 722 / 1228 / 2088 | 4713 |
+| **Duration +8%** | +8 % Duration | 5 | 200 / 320 / 512 / 819 / 1311 | 3162 |
+| **Projectile speed +8%** | +8 % Projectile speed | 5 | 150 / 240 / 384 / 614 / 983 | 2371 |
+| **Crit chance +2%** | +2 % Crit chance | 5 | 250 / 425 / 722 / 1228 / 2088 | 4713 |
+| **Status effects +5%** | +5 % Status effects | 5 | 200 / 340 / 578 / 983 / 1670 | 3771 |
+| **Backup battery +1 (revive)** | +1 Revival | 2 | 2500 / 6000 | 8500 |
+| **Projectiles +1** | +1 Amount | 2 | 4000 / 12000 | 16000 |
 | **Reroll +1 (needs Dice Chip)** | +1 charge | 3 | 300 / 600 / 1200 | 2100 |
 | **Skip +1** | +1 charge | 3 | 150 / 300 / 600 | 1050 |
 | **Banish +1 (needs Recycle Bin)** | +1 charge | 3 | 300 / 600 / 1200 | 2100 |

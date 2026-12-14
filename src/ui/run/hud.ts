@@ -12,8 +12,8 @@ export class Hud {
   readonly el: HTMLElement;
   private xp: HTMLElement; private lv: HTMLElement; private timer: HTMLElement; private kills: HTMLElement; private gold: HTMLElement;
   private wRow: HTMLElement; private pRow: HTMLElement; private boss: HTMLElement; private bossName: HTMLElement; private bossFill: HTMLElement;
-  private bannerEl: HTMLElement; private comboEl: HTMLElement; private hpFill: HTMLElement; private hpText: HTMLElement;
-  private last = { lv: -1, time: -1, kills: -1, gold: -1, sig: '', boss: -1, hp: -1 };
+  private bannerEl: HTMLElement; private comboEl: HTMLElement; private hpFill: HTMLElement; private hpText: HTMLElement; private rev: HTMLElement;
+  private last = { lv: -1, time: -1, kills: -1, gold: -1, sig: '', boss: -1, hp: -1, rev: -1 };
   private frame = 0;
   private bannerT: ReturnType<typeof setTimeout> | null = null;
   private comboT: ReturnType<typeof setTimeout> | null = null;
@@ -23,6 +23,7 @@ export class Hud {
     this.timer = h('div.timer', '00:00');
     this.kills = h('span'); this.gold = h('span');
     this.hpFill = h('i'); this.hpText = h('span.hptext');
+    this.rev = h('span.rev', { title: t('hud.revives') });
     this.wRow = h('div.slots.wslots'); this.pRow = h('div.slots.pslots');
     this.bossName = h('span.bname'); this.bossFill = h('i');
     this.boss = h('div.bossbar', this.bossName, h('div.bar', this.bossFill));
@@ -31,7 +32,7 @@ export class Hud {
     this.el = h('div.hud',
       h('div.xpbar', this.xp, this.lv),
       h('div.hudtop',
-        h('div.hudleft', h('div.hp', h('div.bar', this.hpFill), this.hpText), h('div.stat', icon('icon_ui_kill', 1), this.kills), h('div.stat.gold', icon('icon_ui_gold', 1), this.gold)),
+        h('div.hudleft', h('div.hp', h('div.bar', this.hpFill), this.hpText, this.rev), h('div.stat', icon('icon_ui_kill', 1), this.kills), h('div.stat.gold', icon('icon_ui_gold', 1), this.gold)),
         this.timer,
         h('div.hudright', pauseBtn)),
       h('div.build', this.wRow, this.pRow),
@@ -39,7 +40,7 @@ export class Hud {
   }
 
   show(w: World): void {
-    this.last = { lv: -1, time: -1, kills: -1, gold: -1, sig: '', boss: -1, hp: -1 };
+    this.last = { lv: -1, time: -1, kills: -1, gold: -1, sig: '', boss: -1, hp: -1, rev: -1 };
     this.boss.classList.remove('on');
     this.bannerEl.classList.remove('on');
     if (!this.el.isConnected) this.app.ui.appendChild(this.el);
@@ -48,7 +49,7 @@ export class Hud {
   hide(): void { this.el.remove(); }
   setBlocked(b: boolean): void { this.el.classList.toggle('blocked', b); }
 
-  banner(text: string, kind: 'boss' | 'warn' | 'event'): void {
+  banner(text: string, kind: 'boss' | 'warn' | 'event' | 'revive'): void {
     this.bannerEl.textContent = text;
     this.bannerEl.className = 'banner on ' + kind;
     if (this.bannerT) clearTimeout(this.bannerT);
@@ -78,6 +79,11 @@ export class Hud {
       this.hpFill.style.transform = `scaleX(${f})`;
       this.hpFill.className = f < 0.3 ? 'low' : f < 0.6 ? 'mid' : '';
       this.hpText.textContent = `${hp}/${Math.round(w.stats.maxHp)}`;
+    }
+    if (w.revives !== L.rev) {
+      L.rev = w.revives;
+      this.rev.replaceChildren(...Array.from({ length: w.revives }, () => icon('icon_ui_heart', 1)));
+      this.rev.classList.toggle('on', w.revives > 0);
     }
     // Build-Leiste alle 10 Bilder prüfen
     if (this.frame % 10 === 0) {

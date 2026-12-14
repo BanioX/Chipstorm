@@ -11,12 +11,14 @@ Survivors-Spiel (Bullet Heaven) über einen Supercomputer: Phaser 3, TypeScript 
 - Spielstand nie brechen: neue Felder mit Standardwert in `fresh()`, Umzüge in `migrate()` (`src/core/save.ts`), Version hochzählen, Test in `tests/unit/save.test.ts`.
 - Logik (`src/core`) kennt weder Phaser noch DOM. Inhalte stehen als Daten in `src/data`.
 - Grafik, Musik und Geräusche entstehen aus Code (`src/art`, `src/audio`). Keine fremden Assets, Namen oder Figuren.
+- Farben im Spiel gedämpft halten (Palette in `src/art/palette.ts`, wenig additives Leuchten). App-Zeichen und Logo behalten ihre leuchtenden Markenfarben (`rgbaBrand`). Böden der Sektoren: `src/art/floors.ts` (eigene Farbtafel je Sektor, LEDs, Datenpulse, Lüfter), ansehen mit `npx tsx scripts/preview-floors.ts boden.png 2`.
 - Spielanleitung: `docs/Anleitung.md` (Deutsch) und `docs/Manual.md` (Englisch) von Hand, immer beide gleich halten. Nach sichtbaren Änderungen an Titel, Figurenwahl, Level-up oder Pause: `npm run build && node scripts/manual-shots.mjs`.
 - Antworten an den Nutzer auf Deutsch, mit „du“.
 
 ## Testen
 
 - `npm run dev` (Port 5174) oder `npm run build && npm run preview` (Port 4174).
+- Bilder aus dem laufenden Spiel je Sektor: `node scripts/look.mjs <ordner> [hall,cooling,…] [figur]`.
 - Browser-Tests: `npm run build && npm run test:e2e`. Stresstest mit `?stress`, Bot mit `?bot`, Debug-Anzeige F3.
 - Im Browser: `window.sn.app`, `window.sn.scene`, `window.sn.fast(sekunden)`.
 

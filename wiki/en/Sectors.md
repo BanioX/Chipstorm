@@ -8,7 +8,9 @@ Four sectors, each with its own feature. Once you clear a sector you can play it
 
 ## Server Hall
 
-<img src="../img/tile_hall.png" alt="" width="64" height="64"> *Endless rows of blinking racks.*
+<img src="../img/floor_hall.png" alt="" width="384" height="240">
+
+*Endless rows of blinking racks.*
 
 - Feature: Destructible data pillars with loot.
 - [Bosses](Bosses.md): Rack Colossus, Cable Hydra, The Administrator
@@ -25,16 +27,18 @@ Four sectors, each with its own feature. Once you clear a sector you can play it
 | 10–13 | 4.6–5.8 | 240 | ×3.2 | 0.6 % | Fan Drone, Cable Tangle, Proxy, Printer Bot, Crypto Miner |
 | 13–16 | 5.8–6.8 | 300 | ×4.2 | 0.7 % | Spamling, Captcha, Proxy, Swollen Battery, Patch Bot, Trojan |
 | 16–20 | 6.8–7.8 | 360 | ×5.6 | 0.8 % | Bug, Cable Tangle, Warehouse Bot, Pop-up, Trojan, Patch Bot |
-| 20–23 | 7.4–8.6 | 420 | ×7.4 | 0.9 % | Fan Drone, Captcha, Warehouse Bot, Printer Bot, Proxy |
-| 23–26 | 8.6–9.8 | 500 | ×9.6 | 1 % | Spamling, Warehouse Bot, Trojan, Swollen Battery, Patch Bot, Captcha |
-| 26–30 | 9.8–11 | 600 | ×12 | 1.2 % | Bug, Warehouse Bot, Cable Tangle, Proxy, Pop-up, Crypto Miner |
-| 30–40 | 8–8 | 600 | ×14 | 1.2 % | Bug, Warehouse Bot, Captcha |
+| 20–23 | 7.2–8.2 | 420 | ×6.4 | 0.9 % | Fan Drone, Captcha, Warehouse Bot, Printer Bot, Proxy |
+| 23–26 | 8.2–9.2 | 480 | ×7.8 | 1 % | Spamling, Warehouse Bot, Trojan, Swollen Battery, Patch Bot, Captcha |
+| 26–30 | 9.2–10.2 | 560 | ×9.4 | 1.2 % | Bug, Warehouse Bot, Cable Tangle, Proxy, Pop-up, Crypto Miner |
+| 30–40 | 8–8 | 560 | ×11 | 1.2 % | Bug, Warehouse Bot, Captcha |
 
 **Events:** 3:30 Swarm rush! (40× Bug) · 6:00 Encircled! (36× Spamling) · 8:30 Elite hunt! (3× Cable Tangle) · 12:30 Formation! (24× Fan Drone) · 15:00 Swarm rush! (60× Fan Drone) · 17:30 Encircled! (30× Captcha) · 22:30 Elite hunt! (4× Warehouse Bot) · 25:00 Formation! (32× Pop-up) · 27:30 Swarm rush! (90× Bug)
 
 ## Cooling Loop
 
-<img src="../img/tile_cooling.png" alt="" width="64" height="64"> *Icy pipes, thick coolant mist.*
+<img src="../img/floor_cooling.png" alt="" width="384" height="240">
+
+*Heat sinks, copper pipes, spinning fans, thick coolant mist.*
 
 - Feature: Mist: limited sight and targeting range.
 - [Bosses](Bosses.md): Cold Compressor, Pump Leviathan, Absolute Zero
@@ -51,16 +55,18 @@ Four sectors, each with its own feature. Once you clear a sector you can play it
 | 10–13 | 5–6.2 | 260 | ×4 | 0.6 % | Glitch Ghost, Captcha, Servo Hound, Patch Bot, Ad Banner |
 | 13–16 | 6.2–7.2 | 320 | ×5.3 | 0.7 % | Malware Spider, Smart Fridge, Proxy, Ad Banner, Data Cookie |
 | 16–20 | 7.2–8.2 | 380 | ×7 | 0.8 % | Fan Drone, Servo Hound, Captcha, Glitch Ghost, Patch Bot |
-| 20–23 | 7.8–9 | 440 | ×9.2 | 0.9 % | Malware Spider, Smart Fridge, Warehouse Bot, Ad Banner, Robot Vacuum |
-| 23–26 | 9–10.2 | 520 | ×12 | 1 % | Glitch Ghost, Warehouse Bot, Servo Hound, Proxy, Patch Bot |
-| 26–30 | 10.2–11.5 | 600 | ×15 | 1.2 % | Malware Spider, Warehouse Bot, Captcha, Smart Fridge, Ad Banner |
-| 30–40 | 8–8 | 600 | ×17 | 1.2 % | Malware Spider, Warehouse Bot, Smart Fridge |
+| 20–23 | 7.6–8.6 | 440 | ×8 | 0.9 % | Malware Spider, Smart Fridge, Warehouse Bot, Ad Banner, Robot Vacuum |
+| 23–26 | 8.6–9.6 | 500 | ×10 | 1 % | Glitch Ghost, Warehouse Bot, Servo Hound, Proxy, Patch Bot |
+| 26–30 | 9.6–10.8 | 580 | ×12.5 | 1.2 % | Malware Spider, Warehouse Bot, Captcha, Smart Fridge, Ad Banner |
+| 30–40 | 8–8 | 580 | ×14 | 1.2 % | Malware Spider, Warehouse Bot, Smart Fridge |
 
 **Events:** 3:00 Formation! (20× Robot Vacuum) · 6:00 Swarm rush! (50× Malware Spider) · 8:30 Elite hunt! (3× Smart Fridge) · 12:00 Encircled! (36× Glitch Ghost) · 15:00 Formation! (32× Robot Vacuum) · 18:00 Swarm rush! (30× Servo Hound) · 22:30 Elite hunt! (4× Warehouse Bot) · 25:00 Encircled! (40× Captcha) · 27:30 Formation! (44× Robot Vacuum)
 
 ## High Voltage Core
 
-<img src="../img/tile_voltage.png" alt="" width="64" height="64"> *Power flows in torrents here.*
+<img src="../img/floor_voltage.png" alt="" width="384" height="240">
+
+*Voltage regulators, copper traces and a hot chip. Power flows in torrents here.*
 
 - Feature: Surge cracks hurt everyone standing on them.
 - [Bosses](Bosses.md): Transformer Titan, Arc Twins, PSU Moloch
@@ -86,7 +92,9 @@ Four sectors, each with its own feature. Once you clear a sector you can play it
 
 ## Neural Core
 
-<img src="../img/tile_neural.png" alt="" width="64" height="64"> *The brain of OMNIKERN. It is thinking of you.*
+<img src="../img/floor_neural.png" alt="" width="384" height="240">
+
+*The brain of OMNIKERN at nanometer scale: transistors under FinFET arches. It is thinking of you.*
 
 - Feature: Wandering portals teleport you.
 - [Bosses](Bosses.md): Hallucination, Gradient Worm, OMNIKERN

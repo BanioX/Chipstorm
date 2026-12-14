@@ -1,6 +1,6 @@
 /**
  * Feste Palette (32 Farben + transparent). Alle Sprites zeichnen nur mit diesen Indizes.
- * Stil: dunkle Konturen (1), kühle Metalltöne, kristalline Neon-Akzente (21, 24, 25, 32).
+ * Stil: dunkle Konturen (1), kühle Metalltöne, wenige gedämpfte Akzente (21, 24, 25, 32). Bewusst nicht grell: der Bildschirm ist voll.
  */
 export const PALETTE: readonly string[] = [
   '#00000000', // 0  transparent
@@ -13,29 +13,29 @@ export const PALETTE: readonly string[] = [
   '#e8e8f5', // 7  Weiß
   '#3b1d2e', // 8  Weinrot dunkel
   '#7a2337', // 9  Karmin
-  '#d6304a', // 10 Rot
-  '#ff7a45', // 11 Orange
-  '#ffc847', // 12 Gelb
-  '#fff3a8', // 13 Hellgelb
+  '#c23d4c', // 10 Rot
+  '#e27b4f', // 11 Orange
+  '#e9c160', // 12 Gelb
+  '#f3ecba', // 13 Hellgelb
   '#14332b', // 14 Dunkelgrün
   '#1e6b4a', // 15 Grün
-  '#3fd17a', // 16 Hellgrün
-  '#b6ff6e', // 17 Limette
+  '#4fba80', // 16 Hellgrün
+  '#a9d97a', // 17 Limette
   '#0f2a44', // 18 Tiefblau
   '#1d5aa6', // 19 Blau
-  '#36a3ff', // 20 Himmelblau
-  '#8fe8ff', // 21 Eiscyan
+  '#4a97d6', // 20 Himmelblau
+  '#97d6e8', // 21 Eiscyan
   '#2a1748', // 22 Tiefviolett
   '#5b2ca0', // 23 Violett
-  '#a35cff', // 24 Lila
-  '#ff6be6', // 25 Magenta
+  '#9369d4', // 24 Lila
+  '#cf72bd', // 25 Magenta
   '#4a2f1f', // 26 Braun
   '#8a5a32', // 27 Ocker
   '#c99a5b', // 28 Sand
   '#233038', // 29 Stahl dunkel
   '#4f6672', // 30 Stahl
   '#8aa3ad', // 31 Stahl hell
-  '#00ffd0', // 32 Neon-Türkis (Kristall)
+  '#3fd3b5', // 32 Türkis (Kristall), gedämpft
 ];
 
 /** Benannte Indizes, damit Zeichen-Code lesbar bleibt */
@@ -47,6 +47,16 @@ export const C = {
   plum: 22, purple: 23, violet: 24, pink: 25,
   brown: 26, ochre: 27, sand: 28, steelD: 29, steel: 30, steelL: 31, neon: 32,
 } as const;
+
+/** Leuchtende Fassung nur für App-Zeichen und Logo (Markenbild bleibt gleich, das Spiel selbst ist gedämpft) */
+const BRAND: Record<number, string> = {
+  10: '#d6304a', 11: '#ff7a45', 12: '#ffc847', 13: '#fff3a8', 16: '#3fd17a', 17: '#b6ff6e',
+  20: '#36a3ff', 21: '#8fe8ff', 24: '#a35cff', 25: '#ff6be6', 32: '#00ffd0',
+};
+export function rgbaBrand(i: number): [number, number, number, number] {
+  const h = BRAND[i];
+  return h ? [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16), 255] : rgba(i);
+}
 
 export function rgba(i: number): [number, number, number, number] {
   const h = PALETTE[i];

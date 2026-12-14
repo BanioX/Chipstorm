@@ -34,6 +34,8 @@ body.input-touch .bossbar { bottom: calc(24px + var(--safe-b)); }
 .banner.on { opacity: 1; transform: scale(1); }
 .banner.boss, .banner.warn { color: var(--red); animation: none; } .banner.warn.on { animation: blink .4s steps(2) 4; }
 .banner.event { color: var(--gold); }
+.banner.revive { color: #7dffa0; }
+.hp .rev { display: none; gap: 2px; } .hp .rev.on { display: inline-flex; }
 .combo { position: absolute; left: 0; right: 0; top: 22%; text-align: center; font-size: calc(15px * var(--ui)); letter-spacing: .2em; opacity: 0; transition: opacity .2s; text-shadow: 0 2px 0 #000; }
 .combo.on { opacity: .95; }
 .combo.c1 { color: #8fe8ff; } .combo.c2 { color: #b6ff6e; } .combo.c3 { color: #ff7a45; } .combo.c4 { color: #fff; } .combo.c5 { color: #a35cff; } .combo.c6 { color: #b6ff6e; } .combo.c7 { color: #ff6be6; }

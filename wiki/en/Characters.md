@@ -117,3 +117,59 @@ A deleted process that refused to stay deleted. Fast, quiet, null-terminated.
 | Growing bonus | +1 % Crit chance per 2 level(s), at most +20 % Crit chance |
 | Unlock | [Mass Deletion](Achievements.md#a_kills_20000): Defeat 20000 enemies in total. |
 | Price | 2000 gold |
+
+## <img src="../img/char_ventus_0.png" alt="Ventus" width="48" height="48"> Ventus
+
+*Whirlwind*
+
+Fan no. 4 from aisle C. Unscrewed itself and now spins for its own account.
+
+| | |
+|---|---|
+| Starting weapon | <img src="../img/icon_w_disk.png" alt="Floppy Toss" width="32" height="32"> [Floppy Toss](Weapons.md) |
+| Stats | +10 % Move speed, +20 % Projectile speed, +30 % Magnet |
+| Growing bonus | +2 % Projectile speed per 1 level(s), at most +40 % Projectile speed |
+| Unlock | [Almost Morning](Achievements.md#a_time_25): Survive 25 minutes in one run. |
+| Price | 3000 gold |
+
+## <img src="../img/char_mina_0.png" alt="Mina" width="48" height="48"> Mina
+
+*Trapper*
+
+Has been cleaning up memory for years. Likes to leave a few surprises behind.
+
+| | |
+|---|---|
+| Starting weapon | <img src="../img/icon_w_mine.png" alt="Logic Bomb" width="32" height="32"> [Logic Bomb](Weapons.md) |
+| Stats | +30 Max health, +1 Armor, +10 % Damage, −10 % Move speed |
+| Growing bonus | +1 % Damage per 1 level(s), at most +40 % Damage |
+| Unlock | [Elite Terror](Achievements.md#a_elites_300): Defeat 300 elite enemies. |
+| Price | 3500 gold |
+
+## <img src="../img/char_echo_0.png" alt="Echo" width="48" height="48"> Echo
+
+*Rear guard*
+
+A backup that lost its original. Whoever follows it runs into themselves.
+
+| | |
+|---|---|
+| Starting weapon | <img src="../img/icon_w_rear.png" alt="Tail Gun" width="32" height="32"> [Tail Gun](Weapons.md) |
+| Stats | −8 % Cooldown, +10 % Duration, −10 Max health |
+| Growing bonus | −0.5 % Cooldown per 1 level(s), at most −15 % Cooldown |
+| Unlock | [Data Center Emptied](Achievements.md#a_kills_250000): Defeat 250000 enemies in total. |
+| Price | 4000 gold |
+
+## <img src="../img/char_vira_0.png" alt="Vira" width="48" height="48"> Vira
+
+*Plague bearer*
+
+Born in quarantine and wrote her way out. Contagiously cheerful.
+
+| | |
+|---|---|
+| Starting weapon | <img src="../img/icon_w_worm.png" alt="Worm Program" width="32" height="32"> [Worm Program](Weapons.md) |
+| Stats | +30 % Status effects, +15 % Luck, +0.1 Regeneration |
+| Growing bonus | +2 % Status effects per 1 level(s), at most +60 % Status effects |
+| Unlock | [Darwin in Silicon](Achievements.md#a_evolve_8): Evolve 8 weapons (total). |
+| Price | 4500 gold |

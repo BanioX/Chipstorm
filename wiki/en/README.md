@@ -27,7 +27,7 @@ Inside a supercomputer the AI **OMNIKERN** has awoken. Printers, toasters, pop-u
 
 | | Count |
 |---|---|
-| [Characters](Characters.md) | 8 |
+| [Characters](Characters.md) | 12 |
 | [Weapons](Weapons.md) | 16 |
 | [Evolutions and Fusions](Evolutions-and-Fusions.md) | 16 + 4 |
 | [Passives](Passives.md) | 12 |
@@ -35,8 +35,8 @@ Inside a supercomputer the AI **OMNIKERN** has awoken. Printers, toasters, pop-u
 | [Bosses](Bosses.md) | 12 |
 | [Sectors](Sectors.md) | 4 |
 | [Relics and items](Relics-and-Items.md) | 8 + 7 |
-| [Shop](Shop.md) | 18 |
-| [Achievements](Achievements.md) | 52 |
+| [Shop](Shop.md) | 20 |
+| [Achievements](Achievements.md) | 63 |
 
 This wiki is generated from the game data with `npm run wiki`. All numbers are the values used in the game.
 

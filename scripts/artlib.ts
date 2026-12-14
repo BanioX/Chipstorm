@@ -17,10 +17,10 @@ export function collect(filter?: (key: string) => boolean): { def: SpriteDef; pi
   return out;
 }
 
-export function toRgba(p: Pix, scale = 1): Uint8Array {
+export function toRgba(p: Pix, scale = 1, col: (i: number) => [number, number, number, number] = rgba): Uint8Array {
   const W = p.w * scale, H = p.h * scale, out = new Uint8Array(W * H * 4);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const [r, g, b, a] = rgba(p.data[Math.floor(y / scale) * p.w + Math.floor(x / scale)]);
+    const [r, g, b, a] = col(p.data[Math.floor(y / scale) * p.w + Math.floor(x / scale)]);
     const o = (y * W + x) * 4; out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = a;
   }
   return out;

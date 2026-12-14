@@ -163,6 +163,7 @@ export class RunScene extends Phaser.Scene implements RunHost {
       else if (a === 1) this.hud.banner(t('warn.phase'), 'warn');
       else if (a === 3) this.hud.banner(t('event.' + ['encircle', 'rush', 'elitehunt', 'formation'][b | 0]), 'event');
     } else if (ty === FX.COMBO) this.hud.combo(a);
+    else if (ty === FX.BOMB && a === 2) this.hud.banner(t('run.revive'), 'revive');
     this.tut?.event(ty);
   }
 

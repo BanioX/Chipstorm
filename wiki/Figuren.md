@@ -117,3 +117,59 @@ Ein gelöschter Prozess, der nicht gelöscht bleiben wollte. Schnell, leise, nul
 | Wachsender Bonus | +1 % Krit-Chance je 2 Stufe(n), höchstens +20 % Krit-Chance |
 | Freischaltung | [Massenlöschung](Erfolge.md#a_kills_20000): Besiege insgesamt 20000 Gegner. |
 | Preis | 2000 Gold |
+
+## <img src="img/char_ventus_0.png" alt="Ventus" width="48" height="48"> Ventus
+
+*Wirbelwind*
+
+Lüfter Nr. 4 aus Gang C. Hat sich losgeschraubt und dreht jetzt auf eigene Rechnung.
+
+| | |
+|---|---|
+| Startwaffe | <img src="img/icon_w_disk.png" alt="Diskettenwurf" width="32" height="32"> [Diskettenwurf](Waffen.md) |
+| Werte | +10 % Bewegung, +20 % Projektiltempo, +30 % Magnet |
+| Wachsender Bonus | +2 % Projektiltempo je 1 Stufe(n), höchstens +40 % Projektiltempo |
+| Freischaltung | [Fast Morgen](Erfolge.md#a_time_25): Überlebe 25 Minuten in einem Lauf. |
+| Preis | 3000 Gold |
+
+## <img src="img/char_mina_0.png" alt="Mina" width="48" height="48"> Mina
+
+*Fallensteller*
+
+Räumt seit Jahren den Speicher auf. Legt dabei gern ein paar Überraschungen ab.
+
+| | |
+|---|---|
+| Startwaffe | <img src="img/icon_w_mine.png" alt="Logikbombe" width="32" height="32"> [Logikbombe](Waffen.md) |
+| Werte | +30 Max. Leben, +1 Rüstung, +10 % Schaden, −10 % Bewegung |
+| Wachsender Bonus | +1 % Schaden je 1 Stufe(n), höchstens +40 % Schaden |
+| Freischaltung | [Elite-Schreck](Erfolge.md#a_elites_300): Besiege 300 Elite-Gegner. |
+| Preis | 3500 Gold |
+
+## <img src="img/char_echo_0.png" alt="Echo" width="48" height="48"> Echo
+
+*Rückendeckung*
+
+Eine Sicherungskopie, die ihr Original verloren hat. Wer ihr folgt, trifft auf sich selbst.
+
+| | |
+|---|---|
+| Startwaffe | <img src="img/icon_w_rear.png" alt="Heckgeschütz" width="32" height="32"> [Heckgeschütz](Waffen.md) |
+| Werte | −8 % Abklingzeit, +10 % Dauer, −10 Max. Leben |
+| Wachsender Bonus | −0,5 % Abklingzeit je 1 Stufe(n), höchstens −15 % Abklingzeit |
+| Freischaltung | [Rechenzentrum leer](Erfolge.md#a_kills_250000): Besiege insgesamt 250000 Gegner. |
+| Preis | 4000 Gold |
+
+## <img src="img/char_vira_0.png" alt="Vira" width="48" height="48"> Vira
+
+*Seuchenträgerin*
+
+Wurde in Quarantäne geboren und hat sich herausgeschrieben. Ansteckend gute Laune.
+
+| | |
+|---|---|
+| Startwaffe | <img src="img/icon_w_worm.png" alt="Wurmprogramm" width="32" height="32"> [Wurmprogramm](Waffen.md) |
+| Werte | +30 % Statuseffekte, +15 % Glück, +0,1 Regeneration |
+| Wachsender Bonus | +2 % Statuseffekte je 1 Stufe(n), höchstens +60 % Statuseffekte |
+| Freischaltung | [Darwin im Silizium](Erfolge.md#a_evolve_8): Entwickle 8 Waffen (insgesamt). |
+| Preis | 4500 Gold |

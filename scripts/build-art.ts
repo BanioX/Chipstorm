@@ -8,7 +8,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { encodePng } from './png';
 import { collect, pack, toRgba } from './artlib';
-import { rgba } from '../src/art/palette';
+import { rgba as rgbaGame, rgbaBrand } from '../src/art/palette';
+
+/** Markenbilder (App-Zeichen, Logo) in den leuchtenden Farben, alles andere gedämpft */
+const BRAND_KEYS = new Set(['app_icon', 'logo']);
+let rgba = rgbaGame;
 import { Pix } from '../src/art/pix';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,6 +24,7 @@ const atlas = new Uint8Array(AW * AH * 4);
 const frames: Record<string, unknown> = {};
 for (const { def, pix } of sprites) {
   const p = pos.get(def.key)!;
+  rgba = BRAND_KEYS.has(def.key) ? rgbaBrand : rgbaGame;
   const put = (x: number, y: number, c: number) => {
     if (x < 0 || y < 0 || x >= AW || y >= AH) return;
     const [r, g, b, a] = rgba(c); const o = (y * AW + x) * 4;
@@ -38,6 +43,7 @@ for (const { def, pix } of sprites) {
 out('public/assets/atlas.png', encodePng(AW, AH, atlas));
 out('public/assets/atlas.json', JSON.stringify({ frames, meta: { app: 'chipstorm/build-art', image: 'atlas.png', size: { w: AW, h: AH }, scale: 1 } }));
 
+rgba = rgbaBrand;
 // ---- Icons: das App-Zeichen (app_icon, 64×64) hochskaliert auf Hintergrund ----
 const icon = sprites.find((s) => s.def.key === 'app_icon');
 if (!icon) throw new Error('app_icon fehlt');
@@ -80,6 +86,6 @@ if (logo) {
     buf[o] = r; buf[o + 1] = g; buf[o + 2] = b;
   }
   out('resources/splash.png', encodePng(S, S, buf));
-  out('public/assets/logo.png', encodePng(logo.pix.w * 4, logo.pix.h * 4, toRgba(logo.pix, 4)));
+  out('public/assets/logo.png', encodePng(logo.pix.w * 4, logo.pix.h * 4, toRgba(logo.pix, 4, rgbaBrand)));
 }
 console.log(`Atlas ${AW}×${AH}, ${sprites.length} Sprites`);

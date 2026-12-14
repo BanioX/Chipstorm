@@ -15,6 +15,7 @@ import { ImagePool } from './pool';
 import { Particles, Numbers, Lines } from './effects';
 import { COL, pal } from './colors';
 import { makeFloor } from './textures';
+import { floorArt, along, FLOOR, type FloorArt } from '../art/floors';
 import { audio } from '../audio/audio';
 import type { Sfx } from '../audio/api';
 import type { Settings } from '../core/save';
@@ -45,6 +46,7 @@ export class View {
   private fEnemy: F[][] = []; private fBoss: F[][] = []; private fChar: F[] = []; private fGem: F[] = []; private fItem: F[] = [];
   private fShard: F[] = []; private fExplo: F[] = []; private fSmoke: F[] = []; private fPortal: F[] = []; private fChest: F[] = [];
   private fDecor: F[] = [];
+  private floorKeys: string[] = []; private floorF = -1; private fa!: FloorArt; private pt = { x: 0, y: 0 };
   // Zustand
   shake = 0; hitStop = 0; private hitStopCd = 0; private flashA = 0; private flashCol = 0xffffff; private freezeA = 0;
   private walk = 0; private soundSeen = new Uint8Array(64); private lastBossHitSnd = 0;
@@ -95,8 +97,10 @@ export class View {
     this.stageId = w.stage.id;
     this.fChar = [0, 1, 2, 3].map((k) => this.f(`char_${w.char.id}_${k}`));
     this.fDecor = [0, 1, 2, 3, 4, 5].map((k) => this.f(`decor_${w.stage.id}_${k}`));
-    const key = makeFloor(this.scene, w.stage.id, w.cfg.seed);
-    this.floor.setTexture(key);
+    this.floorKeys = makeFloor(this.scene, w.stage.id);
+    this.fa = floorArt(w.stage.id);
+    this.floorF = -1;
+    this.floor.setAlpha(this.fa.alpha);
     this.parts.clear(); this.partsAdd.clear(); this.nums.clear(); this.lines.clear();
     this.shake = 0; this.hitStop = 0; this.flashA = 0; this.freezeA = 0;
     this.fog?.destroy(); this.mist?.destroy(); this.fog = null; this.mist = null;
@@ -115,7 +119,7 @@ export class View {
     this.soundSeen.fill(0);
     for (let i = 0; i < q.n; i++) {
       const x = q.x[i], y = q.y[i], a = q.a[i], b = q.b[i], c = q.c[i], d = q.d[i], ty = q.type[i];
-      if (this.onEvent && (ty === FX.WARN || ty === FX.BOSS || ty === FX.PICKUP || ty === FX.RELIC || ty === FX.COMBO || ty === FX.HURT)) this.onEvent(ty, a, b);
+      if (this.onEvent && (ty === FX.WARN || ty === FX.BOSS || ty === FX.PICKUP || ty === FX.RELIC || ty === FX.COMBO || ty === FX.HURT || ty === FX.BOMB)) this.onEvent(ty, a, b);
       switch (ty) {
         case FX.DMG: {
           if (!s.dmgNumbers) break;
@@ -158,7 +162,12 @@ export class View {
           this.burst(x, y, 6, COL.hurt, 70, this.f('fx_spark'), true);
           break;
         case FX.BOMB:
-          this.flashScreen(a === 1 ? 0xffd23f : 0xffffff, 0.9); this.ring(x, y, 260, a === 1 ? 0xffd23f : 0xffffff, 0.7); this.addShake(10);
+          if (a === 2) { // Not-Akku
+            this.flashScreen(0xffffff, 1); this.stop(0.12, 0.5);
+            this.ring(x, y, 80, COL.heal, 0.5); this.ring(x, y, 200, COL.heal, 0.8); this.ring(x, y, 380, 0xffffff, 1.0);
+            this.burst(x, y, 50, COL.heal, 240, this.f('fx_spark'), true);
+          } else { this.flashScreen(0xffffff, 0.9); this.ring(x, y, 260, 0xffffff, 0.7); }
+          this.addShake(10);
           break;
         case FX.TELEPORT: this.burst(x, y, Math.round(10 * (a || 1)), COL.elem[6], 70 * (a || 1), this.f('fx_spark'), true); this.ring(x, y, 20 * (a || 1), 0xa35cff, 0.3); break;
         case FX.RELIC: this.ring(x, y, 120, 0xffd23f, 0.8); this.burst(x, y, 40, 0xffd23f, 150, this.f('fx_spark'), true); this.flashScreen(0xffd23f, 0.4); break;
@@ -251,6 +260,9 @@ export class View {
     // Boden
     this.floor.setPosition(Math.floor(vx) - 1, Math.floor(vy) - 1).setSize(Math.ceil(vw) + 2, Math.ceil(vh) + 2);
     this.floor.setTilePosition(Math.floor(vx) - 1, Math.floor(vy) - 1);
+    // LEDs blinken: Bild des Bodens alle 0,3 s wechseln
+    const ff = Math.floor(time / 0.3) & 3;
+    if (ff !== this.floorF) { this.floorF = ff; this.floor.setTexture(this.floorKeys[ff]); }
 
     this.ground.begin(); this.pick.begin(); this.enemy.begin(); this.proj.begin(); this.glow.begin(); this.shot.begin(); this.top.begin();
     this.gfx.clear();
@@ -287,16 +299,40 @@ export class View {
   }
 
   private drawDecor(x0: number, y0: number, x1: number, y1: number, time: number): void {
-    const C = 96;
+    // Lebendiger Boden: Datenpulse auf Leitungen, drehende Lüfter
+    const fa = this.fa, T = FLOOR, pt = this.pt, dot = this.f('fx_dot');
+    const tx0 = Math.floor(x0 / T), tx1 = Math.floor(x1 / T), ty0 = Math.floor(y0 / T), ty1 = Math.floor(y1 / T);
+    for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) {
+      const bx = tx * T, by = ty * T;
+      for (const fan of fa.fans) {
+        const x = bx + fan.x, y = by + fan.y;
+        if (x + fan.r < x0 || x - fan.r > x1 || y + fan.r < y0 || y - fan.r > y1) continue;
+        this.ground.get().setFrame(this.f('fan_rotor')).setPosition(x, y).setScale((fan.r * 2 - 4) / 48).setRotation(time * 5 * fan.dir).setAlpha(0.55).setTint(0x9ab4c4).setFlipX(false);
+      }
+      for (let pi = 0; pi < fa.paths.length; pi++) {
+        // waagerechte Pfade laufen über Kachelgrenzen weiter: Versatz nur je Zeile, senkrechte nur je Spalte
+        const p = fa.paths[pi];
+        for (let k = 0; k < p.n; k++) {
+          const d = time * p.speed + (k / p.n) * p.len + pi * 37 + (p.pts[1] === p.pts[3] ? ty * 53 : tx * 91);
+          for (let tr = 0; tr < 3; tr++) {
+            along(p, d - tr * 3, pt);
+            const x = bx + pt.x, y = by + pt.y;
+            if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+            this.ground.get().setFrame(dot).setPosition(x, y).setScale(tr ? 0.5 : 1).setRotation(0).setAlpha(tr ? 0.45 / tr : 0.9).setTint(p.col).setFlipX(false);
+          }
+        }
+      }
+    }
+    // Deko: selten, damit der Boden für sich spricht
+    const C = 128;
     const cx0 = Math.floor(x0 / C), cx1 = Math.floor(x1 / C), cy0 = Math.floor(y0 / C), cy1 = Math.floor(y1 / C);
     for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
       let h = (cx * 374761393 + cy * 668265263) ^ 0x5bd1e995; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16;
       const r = (h >>> 0) / 4294967296;
-      if (r > 0.3) continue;
-      const k = (h >>> 8) % 6, ox = ((h >>> 12) & 63) + 16, oy = ((h >>> 18) & 63) + 16;
+      if (r > 0.16) continue;
+      const k = (h >>> 8) % 6, ox = ((h >>> 12) & 63) + 32, oy = ((h >>> 18) & 63) + 32;
       const img = this.ground.get();
-      img.setFrame(this.fDecor[k]).setPosition(cx * C + ox, cy * C + oy).setScale(1).setRotation(0).setAlpha(1).setTint(0xffffff).setFlipX(((h >>> 24) & 1) === 1);
-      if (k === 2) { const g = this.glow.get(); g.setPosition(cx * C + ox, cy * C + oy).setScale(0.9).setTint(this.accent()).setAlpha(0.35 + 0.15 * Math.sin(time * 2 + h)); }
+      img.setFrame(this.fDecor[k]).setPosition(cx * C + ox, cy * C + oy).setScale(1).setRotation(0).setAlpha(0.85).setTint(0xffffff).setFlipX(((h >>> 24) & 1) === 1);
     }
   }
   private accent(): number { return this.w.stage.accent || 0x00ffd0; }
@@ -368,7 +404,7 @@ export class View {
       const v = w.gVal[i], k = v >= 15 ? 2 : v >= 3 ? 1 : 0;
       const bob = Math.sin(time * 4 + i) * 1.2;
       this.pick.get().setFrame(this.fGem[k]).setPosition(x, y + bob).setScale(v >= 60 ? 1.5 : 1).setRotation(0).setAlpha(1).setTint(0xffffff).setFlipX(false);
-      if (k > 0 || (i & 1) === 0) this.glow.get().setPosition(x, y + bob).setScale(k === 2 ? 0.7 : 0.4).setRotation(0).setTint(COL.gem[k]).setAlpha(0.6);
+      if (k > 0) this.glow.get().setPosition(x, y + bob).setScale(k === 2 ? 0.6 : 0.35).setRotation(0).setTint(COL.gem[k]).setAlpha(0.3);
     }
     for (let i = 0; i < w.kHigh; i++) {
       if (!w.kAlive[i]) continue;
@@ -380,7 +416,7 @@ export class View {
       if (id === 'chest') img.setFrame(this.fChest[0]).setScale(1.2);
       else img.setFrame(this.fItem[w.kType[i]]).setScale(1);
       img.setPosition(x, y + bob - 2).setRotation(0).setAlpha(1).setTint(0xffffff).setFlipX(false);
-      this.glow.get().setPosition(x, y + bob).setScale(id === 'chest' ? 1.4 : 0.8).setRotation(0).setTint(id === 'chest' ? 0xffd23f : id === 'heal' ? COL.heal : 0xffffff).setAlpha(0.45 + 0.2 * Math.sin(time * 5 + i));
+      this.glow.get().setPosition(x, y + bob).setScale(id === 'chest' ? 1.2 : 0.7).setRotation(0).setTint(id === 'chest' ? 0xe9c160 : id === 'heal' ? COL.heal : 0xffffff).setAlpha(0.28 + 0.08 * Math.sin(time * 3 + i));
     }
   }
 
@@ -406,7 +442,7 @@ export class View {
         img.setFrame(fr[(Math.floor(time * 7 + e * 0.37)) & 3]).setPosition(x, y - 2);
         const age = time - w.eSpawnT[e];
         if (age < 0.25) { scale *= 0.4 + age * 2.4; alpha = age * 4; }
-        if (w.eElite[e]) { const gl = this.glow.get(); gl.setPosition(x, y).setScale(1.1 * scale).setRotation(0).setTint(0xffd23f).setAlpha(0.45 + 0.2 * Math.sin(time * 6 + e)); }
+        if (w.eElite[e]) { const gl = this.glow.get(); gl.setPosition(x, y).setScale(1.0 * scale).setRotation(0).setTint(0xe9c160).setAlpha(0.3 + 0.08 * Math.sin(time * 4 + e)); }
         if (w.eState[e] === 9) alpha = 0.3;
         const ai = ENEMIES[type].ai;
         if (ai === 'explode' && w.eState[e] === 1) tint = (Math.floor(time * 16) & 1) ? 0xff5050 : 0xffffff;
@@ -472,7 +508,7 @@ export class View {
           const a = w.pA[i], len = w.pC[i];
           img = this.proj.get();
           img.setFrame(fr).setOrigin(0, 0.5).setPosition(w.px, w.py).setRotation(a).setScale(len / fr.width, (w.pR[i] * 2) / fr.height).setAlpha(0.95).setTint(w.pElem[i] === 6 ? 0xc8a0ff : 0xffffff).setFlipX(false);
-          if (glows < 260) for (let k = 1; k <= 3; k++) { const g = this.glow.get(); glows++; g.setPosition(w.px + Math.cos(a) * len * k / 3.5, w.py + Math.sin(a) * len * k / 3.5).setScale(w.pR[i] / 12).setRotation(0).setTint(elemCol).setAlpha(0.5); }
+          if (glows < 260) for (let k = 1; k <= 3; k++) { const g = this.glow.get(); glows++; g.setPosition(w.px + Math.cos(a) * len * k / 3.5, w.py + Math.sin(a) * len * k / 3.5).setScale(w.pR[i] / 12).setRotation(0).setTint(elemCol).setAlpha(0.3); }
           continue;
         }
         case M.RING: {
@@ -505,7 +541,7 @@ export class View {
           img = this.ground.get();
           const armed = w.pA[i] <= 0;
           img.setFrame(fr).setOrigin(0.5).setPosition(x, y).setScale(w.pScale[i] || 1).setRotation(0).setAlpha(Math.min(1, life * 3)).setTint(armed && (Math.floor(time * 6 + i) & 1) ? 0xffa070 : 0xffffff).setFlipX(false);
-          if (armed && glows < 300) { const g = this.glow.get(); glows++; g.setPosition(x, y).setScale(0.35).setRotation(0).setTint(elemCol).setAlpha(0.6); }
+          if (armed && glows < 300) { const g = this.glow.get(); glows++; g.setPosition(x, y).setScale(0.35).setRotation(0).setTint(elemCol).setAlpha(0.35); }
           continue;
         }
       }
@@ -515,7 +551,7 @@ export class View {
       else if (m === M.BOOM || m === M.ORBIT || m === M.NODE) rot = time * 14 + i;
       else if (m === M.MINION || m === M.DRONE) rot = 0;
       img.setFrame(fr).setOrigin(0.5).setPosition(x, y).setScale(w.pScale[i] || 1).setRotation(rot).setAlpha(L).setTint(0xffffff).setFlipX(m === M.MINION && w.pVX[i] < 0);
-      if (glows < 320 && (i & 1 || m !== M.STRAIGHT)) { const g = this.glow.get(); glows++; g.setPosition(x, y).setScale(0.45 * (w.pScale[i] || 1)).setRotation(0).setTint(elemCol).setAlpha(0.55 * L); }
+      if (glows < 200 && (i & 3) === 0) { const g = this.glow.get(); glows++; g.setPosition(x, y).setScale(0.45 * (w.pScale[i] || 1)).setRotation(0).setTint(elemCol).setAlpha(0.3 * L); }
     }
   }
 
@@ -527,7 +563,7 @@ export class View {
       if (x < x0 || x > x1 || y < y0 || y > y1) continue;
       const img = this.shot.get();
       img.setFrame(this.f(spriteName(w.qSprite[i]))).setOrigin(0.5).setPosition(x, y).setRotation(Math.atan2(w.qVY[i], w.qVX[i])).setScale(1).setAlpha(1).setTint(0xffffff).setFlipX(false);
-      const g = this.glow.get(); g.setPosition(x, y).setScale(w.qR[i] / 9 + 0.15 * Math.sin(time * 14 + i)).setRotation(0).setTint(COL.danger).setAlpha(0.75);
+      const g = this.glow.get(); g.setPosition(x, y).setScale(w.qR[i] / 10 + 0.06 * Math.sin(time * 8 + i)).setRotation(0).setTint(COL.danger).setAlpha(0.5);
     }
   }
 
