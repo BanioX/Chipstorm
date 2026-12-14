@@ -98,7 +98,7 @@ Die Pause zeigt deinen Build, also alle Waffen, Passive und Relikte, dazu alle W
 ## Einstellungen
 
 - **Sprache:** Deutsch, Englisch oder automatisch (auch direkt auf dem Titel).
-- **Anzeige:** Oberflächen-Größe, Vollbild, Bildschirmwackeln, Schadenszahlen, Blitzeffekte reduzieren, Farbenblind-Palette, FPS-Anzeige.
+- **Anzeige:** Oberflächen-Größe, Vollbild, Bildschirmwackeln, Schadenszahlen, Lebensbalken der Gegner (kleine Batterie über dem Kopf, sobald ein Gegner Schaden hat), Blitzeffekte reduzieren, Farbenblind-Palette, FPS-Anzeige.
 - **Steuerung:** jede Taste neu belegen.
 - **Spielstand:** exportieren und importieren (zum Beispiel aufs neue Handy), oder ganz löschen.
 

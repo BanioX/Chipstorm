@@ -184,7 +184,7 @@ export const en: Record<string, string> = {
   'achn.a_runs_50': 'Endless Loop', 'achn.a_chars_12': 'Full Data Center', 'achn.a_shop_70': 'Fully Upgraded', 'achn.a_elites_300': 'Elite Terror',
   'achn.a_combo_25000': 'Cascade', 'achn.a_chests_50': 'Treasure Vault', 'achn.a_damage_50m': 'Giga Damage',
   'unlock.char': 'Character: {n}', 'unlock.weapon': 'Weapon: {n}', 'unlock.stage': 'Sector: {n}', 'unlock.relic': 'Relic findable: {n}', 'unlock.passive': 'Passive: {n}', 'unlock.hard': 'Hard mode: {n}',
-  'set.audio': 'Audio', 'set.music': 'Music', 'set.sfx': 'Effects', 'set.display': 'Display', 'set.shake': 'Screen shake', 'set.dmgNumbers': 'Damage numbers',
+  'set.audio': 'Audio', 'set.music': 'Music', 'set.sfx': 'Effects', 'set.display': 'Display', 'set.shake': 'Screen shake', 'set.enemyBars': 'Enemy health bars', 'set.dmgNumbers': 'Damage numbers',
   'set.reduceFlash': 'Reduce flashing', 'set.colorblind': 'Colorblind palette', 'set.uiScale': 'Interface size', 'set.lang': 'Language', 'set.langAuto': 'Automatic',
   'set.controls': 'Controls', 'set.rebind': 'Press a key …', 'set.resetKeys': 'Reset keys', 'set.data': 'Save data', 'set.export': 'Export', 'set.copied': 'Save exported and copied to the clipboard.', 'set.import': 'Import',
   'set.importOk': 'Save loaded.', 'set.importFail': 'Invalid file.', 'set.reset': 'Delete save', 'set.resetConfirm': 'Really delete everything? This cannot be undone.',

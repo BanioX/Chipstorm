@@ -20,7 +20,7 @@ try {
   await page.addScriptTag({ type: 'module', url: '/scripts/trailer/api.ts' });
   await page.waitForFunction(() => !!window.trailer);
   for (const st of stages) {
-    await page.evaluate(([st, char]) => { window.trailer.run({ char, stage: st, fast: 420, keep: 160, crowd: 120, zoom: 2 }); }, [st, char]);
+    await page.evaluate(([st, char, zoom]) => { window.trailer.run({ char, stage: st, fast: 420, keep: 160, crowd: 120, zoom }); }, [st, char, Number(process.env.ZOOM ?? 2)]);
     await page.waitForTimeout(2500);
     await page.screenshot({ path: `${out}/${st}.png` });
     await page.evaluate(() => { window.sn.scene.cameras.main.setZoom(1); window.sn.scene.view.zoom = 1; });

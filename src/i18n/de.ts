@@ -200,7 +200,7 @@ export const de: Record<string, string> = {
   'achn.a_combo_25000': 'Kaskade', 'achn.a_chests_50': 'Schatzkammer', 'achn.a_damage_50m': 'Gigaschaden',
   'unlock.char': 'Figur: {n}', 'unlock.weapon': 'Waffe: {n}', 'unlock.stage': 'Sektor: {n}', 'unlock.relic': 'Relikt auffindbar: {n}', 'unlock.passive': 'Passiv: {n}', 'unlock.hard': 'Hart-Modus: {n}',
   // ---------- Einstellungen ----------
-  'set.audio': 'Ton', 'set.music': 'Musik', 'set.sfx': 'Effekte', 'set.display': 'Anzeige', 'set.shake': 'Bildschirmwackeln', 'set.dmgNumbers': 'Schadenszahlen',
+  'set.audio': 'Ton', 'set.music': 'Musik', 'set.sfx': 'Effekte', 'set.display': 'Anzeige', 'set.shake': 'Bildschirmwackeln', 'set.enemyBars': 'Lebensbalken der Gegner', 'set.dmgNumbers': 'Schadenszahlen',
   'set.reduceFlash': 'Blitzeffekte reduzieren', 'set.colorblind': 'Farbenblind-Palette', 'set.uiScale': 'Oberflächen-Größe', 'set.lang': 'Sprache', 'set.langAuto': 'Automatisch',
   'set.controls': 'Steuerung', 'set.rebind': 'Taste drücken …', 'set.resetKeys': 'Tasten zurücksetzen', 'set.data': 'Spielstand', 'set.export': 'Exportieren', 'set.copied': 'Spielstand gespeichert und in die Zwischenablage kopiert.', 'set.import': 'Importieren',
   'set.importOk': 'Spielstand geladen.', 'set.importFail': 'Datei ungültig.', 'set.reset': 'Spielstand löschen', 'set.resetConfirm': 'Wirklich alles löschen? Das lässt sich nicht rückgängig machen.',

@@ -13,7 +13,7 @@ import { header } from './title';
 
 const ACTIONS: Action[] = ['up', 'down', 'left', 'right', 'confirm', 'pause', 'debug'];
 const LANGS: Settings['lang'][] = ['auto', 'de', 'en'];
-type BoolKey = 'shake' | 'dmgNumbers' | 'reduceFlash' | 'colorblind' | 'showFps';
+type BoolKey = 'shake' | 'dmgNumbers' | 'enemyBars' | 'reduceFlash' | 'colorblind' | 'showFps';
 
 /** Tastencode lesbar machen: KeyW → W, ArrowUp → ↑, Space → Leertaste */
 export function keyName(code: string): string {
@@ -94,6 +94,7 @@ registerScreen('settings', (app, arg) => {
     fsOk ? row(t('set.fullscreen'), fsBtn) : null,
     row(t('set.shake'), toggle('shake')),
     row(t('set.dmgNumbers'), toggle('dmgNumbers')),
+    row(t('set.enemyBars'), toggle('enemyBars')),
     row(t('set.reduceFlash'), toggle('reduceFlash')),
     row(t('set.colorblind'), toggle('colorblind')),
     row(t('set.fps'), toggle('showFps')));

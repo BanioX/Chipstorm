@@ -189,6 +189,8 @@ function neuron(t: Pix, x: number, y: number, big: boolean): void {
 }
 
 export function artWorld(reg: Reg): void {
+  // Batterie-Rahmen für die Lebensbalken der Gegner (innen 8×1 frei, rechts der Pluspol)
+  reg('hp_batt', 11, 3, (g) => { g.box(0, 0, 10, 3, C.grey); g.px(10, 1, C.grey); });
   // Punkt für Datenpulse auf dem Boden (wird eingefärbt)
   reg('fx_dot', 2, 2, (g) => { g.rect(0, 0, 2, 2, C.white); });
   // Lüfterrad über den Gittern im Kühlkreislauf (dreht sich in der Darstellung)

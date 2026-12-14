@@ -98,7 +98,7 @@ The pause menu shows your build (all weapons, passives and relics) and all your 
 ## Settings
 
 - **Language:** German, English or automatic (also right on the title screen).
-- **Display:** interface size, fullscreen, screen shake, damage numbers, reduced flashing, colorblind palette, FPS display.
+- **Display:** interface size, fullscreen, screen shake, damage numbers, enemy health bars (a tiny battery above the head once an enemy is hurt), reduced flashing, colorblind palette, FPS display.
 - **Controls:** rebind every key.
 - **Save data:** export and import (for example to a new phone), or delete everything.
 

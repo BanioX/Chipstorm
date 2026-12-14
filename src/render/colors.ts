@@ -8,7 +8,7 @@ const ELEM_NORMAL = [0xe0e0ee, 0xe68a5a, 0x9ad6e6, 0xe8cf66, 0xa9d97a, 0xf0e6b8,
 const ELEM_CB = [0xffffff, 0xff9d2e, 0x36c5ff, 0xffff66, 0x2e7dff, 0xfff8d8, 0xb060ff, 0xbfbfbf];
 export const COL = {
   elem: ELEM_NORMAL.slice(),
-  crit: 0xffd23f, dot: 0xb0a8c8, heal: 0x5cff7a, hurt: 0xff4a4a,
+  crit: 0xe9c160, dot: 0xb0a8c8, heal: 0x6fd08a, hurt: 0xd86a6a,
   gem: [0x4fba80, 0x4a97d6, 0x9369d4], gold: 0xe9c160, danger: 0xff3355, tele: 0xff5070,
 };
 export function setColorblind(on: boolean): void {
@@ -16,4 +16,11 @@ export function setColorblind(on: boolean): void {
   for (let i = 0; i < src.length; i++) COL.elem[i] = src[i];
   COL.gem = on ? [0x36c5ff, 0xffffff, 0xff9d2e] : [0x4fba80, 0x4a97d6, 0x9369d4];
   COL.danger = on ? 0xff9d2e : 0xff3355; COL.tele = on ? 0xffb050 : 0xff5070;
+}
+
+/** Farbe abschwächen: Anteil k Richtung ruhiges Grau (für Effekte, die nicht grell sein sollen) */
+export function soft(col: number, k = 0.4): number {
+  const g = [0x8c, 0x8a, 0x98];
+  const r = ((col >> 16) & 255) * (1 - k) + g[0] * k, gg = ((col >> 8) & 255) * (1 - k) + g[1] * k, b = (col & 255) * (1 - k) + g[2] * k;
+  return (Math.round(r) << 16) | (Math.round(gg) << 8) | Math.round(b);
 }

@@ -20,7 +20,7 @@ export const DEFAULT_KEYS: Record<Action, string[]> = {
   pause: ['Escape', 'KeyP'], confirm: ['Enter', 'Space'], debug: ['F3', 'Backquote'],
 };
 export interface Settings {
-  music: number; sfx: number; shake: boolean; dmgNumbers: boolean; reduceFlash: boolean; colorblind: boolean;
+  music: number; sfx: number; shake: boolean; dmgNumbers: boolean; enemyBars: boolean; reduceFlash: boolean; colorblind: boolean;
   uiScale: number; lang: 'auto' | 'de' | 'en'; keys: Record<Action, string[]>; showFps: boolean;
 }
 export interface Codex { weapons: string[]; passives: string[]; enemies: string[]; bosses: string[]; relics: string[]; items: string[]; }
@@ -40,7 +40,7 @@ export interface SaveData {
 }
 
 export function freshSettings(): Settings {
-  return { music: 0.7, sfx: 0.8, shake: true, dmgNumbers: true, reduceFlash: false, colorblind: false, uiScale: 1, lang: 'auto', keys: structuredClone(DEFAULT_KEYS), showFps: false };
+  return { music: 0.7, sfx: 0.8, shake: true, dmgNumbers: true, enemyBars: true, reduceFlash: false, colorblind: false, uiScale: 1, lang: 'auto', keys: structuredClone(DEFAULT_KEYS), showFps: false };
 }
 export function fresh(): SaveData {
   return {

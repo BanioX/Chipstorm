@@ -13,7 +13,7 @@ import { BOSSES } from '../data/bosses';
 import { ITEMS } from '../data/relics';
 import { ImagePool } from './pool';
 import { Particles, Numbers, Lines } from './effects';
-import { COL, pal } from './colors';
+import { COL, pal, soft } from './colors';
 import { makeFloor } from './textures';
 import { floorArt, along, FLOOR, type FloorArt } from '../art/floors';
 import { audio } from '../audio/audio';
@@ -35,7 +35,7 @@ export class View {
   private Lplayer: Phaser.GameObjects.Layer; private Lproj: Phaser.GameObjects.Layer; private Lglow: Phaser.GameObjects.Layer;
   private Lshot: Phaser.GameObjects.Layer; private Lpart: Phaser.GameObjects.Layer; private Lnum: Phaser.GameObjects.Layer; private Lover: Phaser.GameObjects.Layer;
   private ground: ImagePool; private pick: ImagePool; private enemy: ImagePool; private proj: ImagePool; private glow: ImagePool; private shot: ImagePool;
-  private top: ImagePool;
+  private top: ImagePool; private bars!: ImagePool;
   parts: Particles; partsAdd: Particles; nums: Numbers; lines: Lines;
   private gfx: Phaser.GameObjects.Graphics;
   private player: Phaser.GameObjects.Image; private pShadow: Phaser.GameObjects.Image;
@@ -66,6 +66,7 @@ export class View {
     this.ground = new ImagePool(scene, this.Lground); this.pick = new ImagePool(scene, this.Lpick); this.enemy = new ImagePool(scene, this.Lenemy);
     this.proj = new ImagePool(scene, this.Lproj); this.glow = new ImagePool(scene, this.Lglow, 'glow', Phaser.BlendModes.ADD); this.shot = new ImagePool(scene, this.Lshot);
     this.top = new ImagePool(scene, this.Lpart);
+    this.bars = new ImagePool(scene, this.Lplayer);
     this.parts = new Particles(new ImagePool(scene, this.Lpart));
     this.partsAdd = new Particles(new ImagePool(scene, this.Lpart, 'atlas', Phaser.BlendModes.ADD));
     this.nums = new Numbers(scene, this.Lnum);
@@ -130,7 +131,7 @@ export class View {
           if (this.nums.spawn(x, y, crit ? txt + '!' : txt, crit ? COL.crit : dot ? COL.dot : c ? COL.elem[c] : 0xffffff, crit ? 1.35 : dot ? 0.75 : 1, crit ? 0.85 : 0.6)) numsThisFrame++;
           break;
         }
-        case FX.HIT: if (this.partsAdd.count < 700) this.partsAdd.spawn(this.f('fx_hit'), x, y, 0, 0, 0.12, 0.9, 1.4, COL.elem[a] ?? 0xffffff, { rot: Math.random() * TAU }); break;
+        case FX.HIT: if (this.partsAdd.count < 700) this.partsAdd.spawn(this.f('fx_hit'), x, y, 0, 0, 0.1, 0.8, 1.1, soft(COL.elem[a] ?? 0xffffff, 0.3), { rot: Math.random() * TAU, alpha: 0.6 }); break;
         case FX.DEATH: this.death(x, y, a, b, c); break;
         case FX.EXPLO: this.explo(x, y, a, b); break;
         case FX.LINE: this.lines.add(x, y, a, b, COL.elem[c] ?? 0xffffff, d, c === 4 ? 1.5 : 2); break;
@@ -157,9 +158,9 @@ export class View {
         case FX.COMBO: this.combo(x, y, a); break;
         case FX.SHATTER: this.burst(x, y, 16, COL.elem[2], a * 2.4, this.fShard, false); this.ring(x, y, a, COL.elem[2], 0.3); break;
         case FX.HURT:
-          this.addShake(4); this.stop(0.04, 0.3); this.flashScreen(0xff2040, 0.18);
+          this.addShake(4); this.stop(0.04, 0.3); this.flashScreen(0xb04050, 0.1);
           if (s.dmgNumbers) this.nums.spawn(x, y - 16, String(Math.round(a)), COL.hurt, 1.1, 0.7);
-          this.burst(x, y, 6, COL.hurt, 70, this.f('fx_spark'), true);
+          this.burst(x, y, 4, COL.hurt, 60, this.f('fx_spark'), false);
           break;
         case FX.BOMB:
           if (a === 2) { // Not-Akku
@@ -199,7 +200,7 @@ export class View {
     }
   }
   private death(x: number, y: number, type: number, shard: number, scale: number): void {
-    const col = pal(shard | 0);
+    const col = soft(pal(shard | 0), 0.45);
     if (type === -1) { // Boss
       this.flashScreen(0xffffff, 0.8); this.addShake(14); this.stop(0.16, 0.5);
       for (let k = 0; k < 6; k++) this.explo(x + (Math.random() - 0.5) * 70, y + (Math.random() - 0.5) * 60, 30 + Math.random() * 30, 1);
@@ -208,12 +209,12 @@ export class View {
       return;
     }
     if (type === -2) { this.burst(x, y, 14, col, 120, this.fShard, false); this.smoke(x, y, 4, 1.5); return; }
-    const n = this.parts.count > 600 ? 2 : Math.min(9, Math.round(3 + scale * 2));
+    const n = this.parts.count > 600 ? 2 : Math.min(6, Math.round(2 + scale * 1.5));
     for (let k = 0; k < n; k++) {
       const a = Math.random() * TAU, v = 40 + Math.random() * 70 * scale;
       this.parts.spawn(this.fShard[k % 3], x, y, Math.cos(a) * v, Math.sin(a) * v - 30, 0.45 + Math.random() * 0.3, scale, 0.5, col, { drag: 3, grav: 160, rot: Math.random() * TAU, vr: (Math.random() - 0.5) * 18 });
     }
-    if (this.partsAdd.count < 500) this.partsAdd.spawn(this.f('fx_hit'), x, y, 0, 0, 0.16, 1.2 * scale, 2.4 * scale, col);
+    if (this.partsAdd.count < 500) this.partsAdd.spawn(this.f('fx_hit'), x, y, 0, 0, 0.14, 1.0 * scale, 1.8 * scale, col, { alpha: 0.45 });
   }
   private smoke(x: number, y: number, n: number, s: number): void {
     for (let k = 0; k < n; k++) this.parts.spawn(this.fSmoke[k % 2], x + (Math.random() - 0.5) * 16, y + (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 20, -15 - Math.random() * 20, 0.6 + Math.random() * 0.4, s, s * 1.8, 0x6b6791, { alpha: 0.7 });
@@ -226,11 +227,11 @@ export class View {
     if (r > 40) this.smoke(x, y, 3, 1.4);
   }
   private pickup(x: number, y: number, type: number, val: number): void {
-    if (type < 0) { if (this.partsAdd.count < 500) this.partsAdd.spawn(this.f('fx_spark'), x, y, 0, -20, 0.2, 1.4, 0.3, val >= 15 ? COL.gem[2] : val >= 3 ? COL.gem[1] : COL.gem[0]); return; }
+    if (type < 0) { if (this.partsAdd.count < 500) this.partsAdd.spawn(this.f('fx_spark'), x, y, 0, -20, 0.18, 1.1, 0.3, val >= 15 ? COL.gem[2] : val >= 3 ? COL.gem[1] : COL.gem[0], { alpha: 0.6 }); return; }
     const id = ITEMS[type]?.id;
-    const col = id === 'heal' ? COL.heal : id === 'freeze' ? COL.elem[2] : id === 'bomb' ? 0xff7a45 : id === 'magnet' ? 0x36a3ff : 0xffd23f;
-    this.ring(x, y, 40, col, 0.35);
-    this.burst(x, y, 10, col, 90, this.f('fx_spark'), true);
+    const col = soft(id === 'heal' ? COL.heal : id === 'freeze' ? COL.elem[2] : id === 'bomb' ? 0xe27b4f : id === 'magnet' ? 0x4a97d6 : 0xe9c160, 0.25);
+    this.ring(x, y, 40, col, 0.3);
+    this.burst(x, y, 6, col, 80, this.f('fx_spark'), false);
   }
   private combo(x: number, y: number, kind: number): void {
     switch (kind) {
@@ -264,7 +265,7 @@ export class View {
     const ff = Math.floor(time / 0.3) & 3;
     if (ff !== this.floorF) { this.floorF = ff; this.floor.setTexture(this.floorKeys[ff]); }
 
-    this.ground.begin(); this.pick.begin(); this.enemy.begin(); this.proj.begin(); this.glow.begin(); this.shot.begin(); this.top.begin();
+    this.ground.begin(); this.pick.begin(); this.enemy.begin(); this.proj.begin(); this.glow.begin(); this.shot.begin(); this.top.begin(); this.bars.begin();
     this.gfx.clear();
     this.drawDecor(x0, y0, x1, y1, time);
     this.drawFeature(x0, y0, x1, y1, time);
@@ -275,7 +276,7 @@ export class View {
     this.drawProjectiles(x0, y0, x1, y1, time);
     this.drawShots(x0, y0, x1, y1, time);
     this.drawRelicArrow(vx, vy, vw, vh, time);
-    this.ground.end(); this.pick.end(); this.enemy.end(); this.proj.end(); this.glow.end(); this.shot.end(); this.top.end();
+    this.ground.end(); this.pick.end(); this.enemy.end(); this.proj.end(); this.glow.end(); this.shot.end(); this.top.end(); this.bars.end();
 
     if (!paused) { this.parts.update(dt); this.partsAdd.update(dt); this.nums.update(dt); }
     this.lines.update(paused ? 0 : dt, time);
@@ -422,6 +423,8 @@ export class View {
 
   private drawEnemies(x0: number, y0: number, x1: number, y1: number, time: number): void {
     const w = this.w;
+    const bars = this.settings.enemyBars, batt = this.f('hp_batt'), white = this.f('fx_white');
+    let nBars = 0;
     for (let e = 0; e < w.eHigh; e++) {
       if (!w.eAlive[e]) continue;
       const x = w.eX[e], y = w.eY[e];
@@ -457,6 +460,16 @@ export class View {
       else if (w.sChill[e] > 0 || w.sSlowT[e] > 0) tint = 0xc0f0ff;
       img.setScale(scale).setRotation(rot).setAlpha(alpha).setFlipX(w.eFace[e] < 0);
       if (w.eFlash[e] > 0.065) img.setTintFill(0xffffff); else img.setTint(tint);
+      // Lebensbalken als kleine Batterie über dem Kopf, sobald der Gegner Schaden hat
+      if (bars && type !== TYPE_PILLAR && type < TYPE_BOSS && w.eHp[e] < w.eMax[e] && nBars < 500) {
+        const f = Math.max(0, w.eHp[e] / w.eMax[e]);
+        const by = y - 2 - (img.frame.height * scale) / 2 - 3, bx = Math.round(x) - 5;
+        this.bars.get().setFrame(batt).setOrigin(0, 0).setPosition(bx, Math.round(by)).setScale(1).setRotation(0).setAlpha(0.55 * alpha).setTint(0xffffff).setFlipX(false);
+        const fill = this.bars.get();
+        fill.setFrame(white).setOrigin(0, 0).setPosition(bx + 1, Math.round(by) + 1).setScale(Math.max(0.25, (8 * f) / 4), 0.25).setRotation(0).setAlpha(alpha)
+          .setTint(f > 0.5 ? 0x6cc48a : f > 0.2 ? 0xd9b95a : 0xc95a5a).setFlipX(false);
+        nBars++;
+      }
     }
   }
 
@@ -495,7 +508,7 @@ export class View {
         case M.AURA: {
           img = this.ground.get();
           const s = (w.pR[i] * 2) / fr.width;
-          img.setFrame(fr).setOrigin(0.5).setPosition(w.px, w.py).setScale(s * (1 + 0.03 * Math.sin(time * 5))).setRotation(time * 0.6).setAlpha(0.55).setTint(0xffffff).setFlipX(false);
+          img.setFrame(fr).setOrigin(0.5).setPosition(w.px, w.py).setScale(s * (1 + 0.03 * Math.sin(time * 5))).setRotation(time * 0.6).setAlpha(0.38).setTint(0xffffff).setFlipX(false);
           continue;
         }
         case M.ZONE: {
