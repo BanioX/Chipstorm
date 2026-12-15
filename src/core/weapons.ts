@@ -9,7 +9,7 @@ import { hitEnemy } from './status';
 
 export const M = {
   STRAIGHT: 0, ORBIT: 1, BOOM: 2, HOMING: 3, ZONE: 4, MINE: 5, MINION: 6, LOB: 7, STRIKE: 8, RING: 9, SLASH: 10,
-  AURA: 11, BEAM: 12, NODE: 13, DRONE: 14,
+  AURA: 11, BEAM: 12, NODE: 13, DRONE: 14, HELIX: 15, MOEBIUS: 16,
 } as const;
 /** Flags je Geschoss */
 const F_FRAG = 1, F_MINI = 2, F_TRAIL = 4, F_EXEC = 8, F_ZAP = 16, F_SPLIT = 32, F_PULL = 64;
@@ -19,7 +19,25 @@ const spr = (n: string): number => (sprCache[n] ??= spriteId(n));
 const TAU = Math.PI * 2;
 let allyCount = 0;
 
-const isPermanent = (inst: WeaponInst): boolean => inst.def.behavior === 'aura' || inst.st.duration >= 99 || inst.def.behavior === 'plasmanet' || inst.def.behavior === 'eclipse' || inst.def.behavior === 'botnet';
+const isPermanent = (inst: WeaponInst): boolean => inst.def.behavior === 'aura' || inst.st.duration >= 99 || inst.def.behavior === 'plasmanet' || inst.def.behavior === 'eclipse' || inst.def.behavior === 'botnet' || inst.def.behavior === 'moebius';
+
+/**
+ * Möbiusschleife im Stil von ONESTRAND: ein Ring um die Figur, schräg von oben gesehen (Neigung MOEBIUS_TILT),
+ * mit einem Band, das sich auf einem Umlauf um eine halbe Drehung verdreht. u läuft von 0 bis 2: auf 0..1 die eine
+ * Schiene (Mensch, silbern), auf 1..2 die andere (Maschine, blau). Beide sind in Wahrheit ein einziger Strang.
+ * rot dreht den Ring um die Figur, spin lässt die halbe Drehung um den Ring wandern. out = [dx, dy, Tiefe -1..1].
+ */
+export const MOEBIUS_TILT = 1.05, MOEBIUS_BAND = 0.33;
+export function moebiusPoint(u: number, R: number, rot: number, spin: number, out: Float32Array | number[]): void {
+  const th = TAU * u + rot, ph = Math.PI * u + spin, b = R * MOEBIUS_BAND;
+  const off = Math.cos(ph) * b, z = Math.sin(ph) * b;
+  const x = Math.cos(th) * (R + off), y = Math.sin(th) * (R + off);
+  const ct = Math.cos(MOEBIUS_TILT), st = Math.sin(MOEBIUS_TILT);
+  out[0] = x; out[1] = y * ct - z * st; out[2] = (y * st + z * ct) / (R + b);
+}
+export const moebiusRot = (time: number): number => time * 0.35;
+export const moebiusSpin = (time: number): number => time * 0.9;
+const mp = new Float32Array(3);
 
 /** Nächster Gegner (ohne Datensäulen) im Umkreis, -1 wenn keiner */
 export function nearest(w: World, x: number, y: number, range: number): number {
@@ -75,6 +93,12 @@ export function refreshWeapon(w: World, inst: WeaponInst): void {
     }
   } else if (b === 'summon') {
     for (let k = 0; k < st.amount; k++) minion(w, inst, w.px, w.py, 1e9);
+  } else if (b === 'moebius') {
+    const R = st.extra * Math.sqrt(st.area);
+    for (let k = 0; k < st.amount; k++) {
+      const i = spawn(w, inst, M.MOEBIUS, w.px, w.py, 0, 0, 1e9, 8 * Math.sqrt(st.area), inst.def.sprite);
+      if (i >= 0) { w.pA[i] = (k / st.amount) * 2; w.pB[i] = R; w.pC[i] = st.speed; w.pEvery[i] = 0.35; }
+    }
   } else if (b === 'botnet') {
     for (let k = 0; k < st.amount; k++) {
       const i = spawn(w, inst, M.DRONE, w.px, w.py, 0, 0, 1e9, 6, inst.def.sprite);
@@ -117,13 +141,15 @@ export function updateWeapons(w: World, dt: number): void {
     const perm = isPermanent(inst);
     if (perm) {
       if (inst.def.behavior === 'plasmanet' && inst.timer <= 0) { inst.timer = inst.st.cooldown; plasmaLinks(w, inst); }
+      if (inst.def.behavior === 'moebius' && inst.timer <= 0) { inst.timer = inst.st.cooldown; moebiusBand(w, inst); }
       continue;
     }
     if (inst.timer > 0) continue;
     const extraTime = fire(w, inst);
     inst.timer += inst.st.cooldown + extraTime;
     if (inst.timer < 0) inst.timer = inst.st.cooldown;
-    w.sound(inst.def.sfx);
+    // Die Spirale feuert sehr oft: nur jede vierte Salve klingt
+    if (inst.def.behavior !== 'spiral' || ((inst.alt = (inst.alt + 1) & 3) === 0)) w.sound(inst.def.sfx);
   }
 }
 
@@ -248,7 +274,48 @@ function fire(w: World, inst: WeaponInst): number {
       }
       return 0;
     }
+    case 'spiral': {
+      // wie die Spiralkugeln des Endbosses: Arme gleichmäßig verteilt, die Spirale dreht sich je Salve weiter.
+      // Die Evolution dreht jeden zweiten Arm gegenläufig: zwei Spiralen kreuzen sich.
+      inst.ang += st.extra;
+      const two = def.special === 'evo';
+      for (let k = 0; k < st.amount; k++) {
+        const a = (two && k % 2 ? -inst.ang : inst.ang) + (k / st.amount) * TAU;
+        const i = spawn(w, inst, M.STRAIGHT, px, py, Math.cos(a) * st.speed, Math.sin(a) * st.speed, st.duration, 4 * Math.sqrt(st.area), def.sprite);
+        if (i >= 0) w.pScale[i] = Math.sqrt(st.area);
+      }
+      return 0;
+    }
+    case 'helix': {
+      // je Paar zwei Perlen mit halber Drehung Versatz: sie umkreisen einander auf dem Weg nach vorn
+      const amp = st.extra * Math.sqrt(st.area);
+      for (let k = 0; k < st.amount; k++) {
+        const a = aimA + (k - (st.amount - 1) / 2) * 0.5;
+        let first = -1;
+        for (let h = 0; h < 2; h++) {
+          const i = spawn(w, inst, M.HELIX, px, py, Math.cos(a) * st.speed, Math.sin(a) * st.speed, st.duration, 5 * Math.sqrt(st.area), def.sprite);
+          if (i < 0) continue;
+          w.pA[i] = a; w.pB[i] = h * Math.PI; w.pC[i] = px; w.pD[i] = py; w.pE[i] = amp; w.pEvery[i] = 0.4;
+          w.pScale[i] = Math.sqrt(st.area); w.pTick[i] = -1;
+          if (h === 0) first = i; else if (first >= 0) { w.pTick[i] = first; w.pTick[first] = i; }
+        }
+      }
+      return 0;
+    }
     default: return 0;
+  }
+}
+
+/** Möbiusschleife: das ganze Band schneidet alle Gegner, die darauf stehen */
+function moebiusBand(w: World, inst: WeaponInst): void {
+  const st = inst.st, R = st.extra * Math.sqrt(st.area), band = R * MOEBIUS_BAND, ct = Math.cos(MOEBIUS_TILT);
+  const n = w.grid.query(w.px, w.py, R + band + 20);
+  for (let k = 0; k < n; k++) {
+    const e = w.grid.out[k];
+    if (!w.eAlive[e] || w.eType[e] === TYPE_PILLAR) continue;
+    const dx = w.eX[e] - w.px, dy = (w.eY[e] - w.py) / ct;
+    if (Math.abs(Math.hypot(dx, dy) - R) > band + w.eR[e]) continue;
+    hitEnemy(w, e, st.dmg * 0.45, ELEM_IDX.volt, inst.slot, 0.2, dx, dy, st.crit);
   }
 }
 
@@ -554,6 +621,26 @@ export function updateProjectiles(w: World, dt: number): void {
           hitEnemy(w, e, w.pDmg[i], w.pElem[i], w.pSlot[i], w.pKnock[i], dx, dy, w.pCrit[i]);
           if (w.pFlag[i] & F_EXEC && w.eAlive[e] && w.eType[e] < 1000 && w.eHp[e] < w.eMax[e] * 0.15) hitEnemy(w, e, w.eHp[e] + 1, 6, w.pSlot[i], 0, 0, 0, 0);
         }
+        break;
+      }
+      case M.HELIX: {
+        const age = w.pMax[i] - w.pLife[i], ph = age * 7 + w.pB[i], a = w.pA[i];
+        const s = Math.sin(ph) * w.pE[i] * Math.min(1, age * 5);
+        w.pX[i] = w.pC[i] + w.pVX[i] * age - Math.sin(a) * s;
+        w.pY[i] = w.pD[i] + w.pVY[i] * age + Math.cos(a) * s;
+        w.pScale[i] = (w.pR[i] / 5) * (0.85 + 0.25 * Math.cos(ph));
+        collide(w, i, w.pX[i], w.pY[i], w.pR[i]);
+        break;
+      }
+      case M.MOEBIUS: {
+        w.pA[i] += w.pC[i] * dt;
+        if (w.pA[i] >= 2) w.pA[i] -= 2;
+        moebiusPoint(w.pA[i], w.pB[i], moebiusRot(w.time), moebiusSpin(w.time), mp);
+        w.pX[i] = px + mp[0]; w.pY[i] = py + mp[1];
+        w.pScale[i] = (w.pR[i] / 8) * (0.8 + 0.3 * mp[2]);
+        const human = w.pA[i] < 1;
+        w.pSprite[i] = spr(human ? 'proj_moebius_a' : 'proj_moebius_b'); w.pElem[i] = human ? 0 : ELEM_IDX.volt;
+        collide(w, i, w.pX[i], w.pY[i], w.pR[i]);
         break;
       }
       case M.BEAM: {

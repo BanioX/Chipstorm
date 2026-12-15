@@ -20,6 +20,8 @@ import type { Track } from '../audio/api';
 import { Hud } from '../ui/run/hud';
 import { openLevelUp } from '../ui/run/levelup';
 import { openChest } from '../ui/run/chest';
+import { openLift } from '../ui/run/lift';
+import { descend } from '../core/lift';
 import { openPause } from '../ui/run/pause';
 import { openResults } from '../ui/run/results';
 import { Tutorial } from '../ui/run/tutorial';
@@ -164,6 +166,8 @@ export class RunScene extends Phaser.Scene implements RunHost {
       else if (a === 3) this.hud.banner(t('event.' + ['encircle', 'rush', 'elitehunt', 'formation'][b | 0]), 'event');
     } else if (ty === FX.COMBO) this.hud.combo(a);
     else if (ty === FX.BOMB && a === 2) this.hud.banner(t('run.revive'), 'revive');
+    else if (ty === FX.LIFT) this.hud.banner(a > 0 ? t('lift.floor', { n: a | 0 }) : t('lift.gone'), 'fab');
+    else if (ty === FX.FAB && a >= 1 && a <= 4) this.hud.banner(t(['', 'fab.chip', 'fab.gpu', 'fab.installed', 'fab.installedGpu'][a | 0]), 'fab');
     this.tut?.event(ty);
   }
 
@@ -183,12 +187,12 @@ export class RunScene extends Phaser.Scene implements RunHost {
           if (this.stress) stressFill(w);
           if (this.bot) { botSteer(w, { skill: 1 }); botChoose(w, { skill: 1 }); }
           w.update(STEP);
-          if (this.stress) { w.pendingLevels = 0; w.pendingChest = 0; }
+          if (this.stress) { w.pendingLevels = 0; w.pendingChest = 0; w.pendingLift = false; }
           this.acc -= STEP; steps++;
-          if (w.pendingLevels > 0 || w.pendingChest > 0 || w.over) break;
+          if (w.pendingLevels > 0 || w.pendingChest > 0 || w.pendingLift || w.over) break;
         }
         if (steps >= 5) this.acc = 0;
-        if (w.pendingLevels > 0 || w.pendingChest > 0) this.acc = 0;
+        if (w.pendingLevels > 0 || w.pendingChest > 0 || w.pendingLift) this.acc = 0;
       }
     } else dt = 0;
     this.stepMs = this.stepMs * 0.9 + (performance.now() - t0) * 0.1;
@@ -218,6 +222,11 @@ export class RunScene extends Phaser.Scene implements RunHost {
       audio.setDucked(true);
       this.tut?.event(-1);
       openLevelUp(this.app, w, () => { audio.setDucked(false); this.unblock(); });
+    } else if (w.pendingLift) {
+      w.pendingLift = false;
+      this.block('lift');
+      audio.setDucked(true);
+      openLift(this.app, w, (boon) => { descend(w, boon); audio.setDucked(false); this.unblock(); });
     }
   }
 

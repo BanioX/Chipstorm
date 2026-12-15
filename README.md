@@ -29,8 +29,10 @@ Der Trailer entsteht aus dem echten Spiel mit `npm run trailer` (siehe unten).
 | | Anzahl |
 |---|---|
 | Spielbare Figuren | 12, mit eigener Startwaffe, Werten und wachsendem Bonus |
-| Waffen | 16, bis Stufe 8, jede mit Element und Evolution (16 Evolutionen) |
-| Fusionen | 4 (zwei Waffen auf Stufe 8 verschmelzen) |
+| Waffen | 18, bis Stufe 8, jede mit Element und Evolution (18 Evolutionen), darunter Datenstrang (Spirale aus Kugeln) und DNA-Helix |
+| Fusionen | 5 (zwei Waffen auf Stufe 8 verschmelzen), darunter die Möbiusschleife aus Datenstrang und DNA-Helix |
+| Fertigung | Chips füllen die Fertigung: Superchip, aus drei Superchips eine Grafikkarte. Eingebaut in Racks und PCs am Boden werden sie zu Rechenknoten, die mitschießen |
+| Lift | nach jedem Boss: Planungspause (Build, Evolutionen, Fusionen), eine Wartung wählen und eine Etage tiefer, mit Kabelschächten und Gitterbrücken |
 | Passive | 12, je 5 Stufen; Platz für 6 Waffen und 6 Passive |
 | Elemente | 7 (Hitze, Kryo, Strom, Virus, Photon, Null, Luftstrom) mit 7 Kombinationen |
 | Gegner | 23 Arten mit eigenem Verhalten, dazu Eliten |
@@ -72,7 +74,7 @@ chipstorm/
 │  ├─ core/        Spiellogik ohne Darstellung: Welt (Struktur-von-Arrays, Pools), Waffen, Gegner, Bosse,
 │  │               Direktor (Wellen), Status-Effekte und Kombos, Upgrades, Werte, Spielstand, Bot, Zufall
 │  ├─ data/        ALLE Inhalte als Tabellen: Figuren, Waffen, Passive, Gegner, Bosse, Sektoren, Relikte,
-│  │               Gegenstände, Shop, Erfolge
+│  │               Gegenstände, Shop, Erfolge, Fertigung, Lift
 │  ├─ art/         Pixelgrafik als Code (Paletten, Sprites, Schrift, Icons) → Texturatlas
 │  ├─ audio/       Synthesizer, Geräusche und Chiptune-Musik (Web Audio, alles prozedural)
 │  ├─ render/      Phaser-Szene, Darstellung der Welt, Partikel, Schadenszahlen, Stresstest
@@ -83,7 +85,7 @@ chipstorm/
 │  └─ platform/    Speicher (localStorage oder Capacitor Preferences), Export und Import
 ├─ scripts/        build-art (Atlas), sim (Balance), design-doc (DESIGN.md), wiki, manual-shots (Bilder der Anleitung),
 │                  trailer/ (Trailer aus dem echten Spiel), Vorschauen
-├─ tests/unit/     Vitest: Schadensformel, Upgrade-Auswahl, Evolution/Fusion, Status, Migration
+├─ tests/unit/     Vitest: Schadensformel, Upgrade-Auswahl, Evolution/Fusion, Status, Migration, Fertigung, Lift
 ├─ tests/e2e/      Playwright: Start, Lauf, Level-up, Pause, Game Over, Shop, Stresstest
 ├─ electron/       Desktop-Hülle (Vollbild/Fenster, Fensterzustand, app://-Protokoll)
 ├─ public/         Manifest, Service Worker, Icons

@@ -575,6 +575,74 @@ export function artProjectiles(reg: Reg): void {
     ]);
   });
 
+  // Datenstrang: blaue Datenkugel wie die Spiralkugeln des Endbosses, mit einem Bit im Kern
+  reg('proj_strand', 8, 8, (g) => pat(g, [
+    '..kkkk..',
+    '.kbsssk.',
+    'kbsiwsbk',
+    'kbswisbk',
+    'kbsiisbk',
+    'kbbssbbk',
+    '.knbbnk.',
+    '..kkkk..',
+  ]));
+  reg('proj_strand_evo', 10, 10, (g) => pat(g, [
+    '...kkkk...',
+    '..kbsssk..',
+    '.kbsiiisk.',
+    'kbsiwwisbk',
+    'kbsiwkisbk',
+    'kbsiwkisbk',
+    'kbssiiisbk',
+    '.kbbsssbk.',
+    '..knbbnk..',
+    '...kkkk...',
+  ]));
+  // DNA-Helix: silberne Perle (menschlicher Strang)
+  reg('proj_helix', 7, 7, (g) => pat(g, [
+    '.kkkkk.',
+    'kaEwEak',
+    'kEwwEek',
+    'kEwEEek',
+    'kaEEeak',
+    'kaaeedk',
+    '.kkkkk.',
+  ]));
+  reg('proj_helix_evo', 9, 9, (g) => pat(g, [
+    '..kkkkk..',
+    '.kaEEEak.',
+    'kaEwwEEak',
+    'kEwwEEeek',
+    'kEwEEEeek',
+    'kaEEEeeak',
+    'kaaEeedak',
+    '.kaaddak.',
+    '..kkkkk..',
+  ]));
+  // Möbiusschleife: Perlen der beiden Schienen, silbern (Mensch) und blau (Maschine)
+  reg('proj_moebius_a', 9, 9, (g) => pat(g, [
+    '..kkkkk..',
+    '.kEwwwEk.',
+    'kEwwwwEak',
+    'kwwwwEEak',
+    'kwwwEEeak',
+    'kEwEEeeak',
+    'kaEEeeadk',
+    '.kaaaadk.',
+    '..kkkkk..',
+  ]));
+  reg('proj_moebius_b', 9, 9, (g) => pat(g, [
+    '..kkkkk..',
+    '.ksiiisk.',
+    'ksiwwisbk',
+    'kiwwisbbk',
+    'kiwisbbbk',
+    'ksisbbbnk',
+    'kbsbbbnnk',
+    '.kbbnnnk.',
+    '..kkkkk..',
+  ]));
+
   // ───────────── Gegner-Geschosse (grell, dunkle Kontur) ─────────────
   reg('eproj_paper', 8, 6, (g) => pat(g, [
     'kkkkkkk.',
@@ -764,42 +832,43 @@ export function artProjectiles(reg: Reg): void {
   });
 
   // ───────────── Sammelbares ─────────────
-  // Chips: kleiner Logik-Chip (1), Speicher-Chip mit Kern (2), Prozessor mit goldenen Beinchen (3)
+  // Chips als echte Bauteile: kleiner Logik-Chip mit grünem Kern (1), Speicher-Baustein mit blauem Die (2),
+  // Prozessor mit Deckel, violettem Die-Glanz und goldenen Kontakten (3). Oben links eine Kante als Glanz.
   reg('gem_1', 8, 8, (g) => pat(g, [
-    '..E..E..',
+    '..a..a..',
     '.kkkkkk.',
-    'EkwlggkE',
-    '.klggfk.',
-    '.kggffk.',
-    'EkgfffkE',
+    'akuuzzka',
+    '.kulmzk.',
+    '.kzmgzk.',
+    'akzzzxka',
     '.kkkkkk.',
-    '..E..E..',
+    '..a..a..',
   ]));
   reg('gem_2', 10, 10, (g) => pat(g, [
-    '...E..E...',
+    '...a..a...',
     '.kkkkkkkk.',
-    '.kwisssbk.',
-    'EkinnnnbkE',
-    '.ksnNNnbk.',
-    '.ksnNNnbk.',
-    'EksnnnnbkE',
-    '.ksbbbbnk.',
+    '.kuzzzzzk.',
+    'akzbiisxka',
+    '.kzbisbxk.',
+    '.kzbsbbxk.',
+    'akznbbnxka',
+    '.kxxxxxxk.',
     '.kkkkkkkk.',
-    '...E..E...',
+    '...a..a...',
   ]));
   reg('gem_3', 12, 12, (g) => pat(g, [
-    '...y.yy.y...',
+    '..y.y..y.y..',
     '.kkkkkkkkkk.',
-    '.kwqqqqqvvk.',
-    'ykqvvvvvvpky',
-    '.kqvPPPPvpk.',
-    'ykqvPNNPvpky',
-    'ykqvPNNPvpky',
-    '.kqvPPPPvpk.',
-    'ykvvvvvvvpky',
-    '.kvppppppPk.',
+    'ykPppppppPky',
+    '.kpkkkkkkpk.',
+    'ykpkwEEekpky',
+    '.kpkEvqekpk.',
+    '.kpkEqvekpk.',
+    'ykpkeeedkpky',
+    '.kpkkkkkkpk.',
+    'ykPppppppPky',
     '.kkkkkkkkkk.',
-    '...y.yy.y...',
+    '..y.y..y.y..',
   ]));
   reg('coin', 8, 8, (g) => pat(g, [
     '..kkkk..',

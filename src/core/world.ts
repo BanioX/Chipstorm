@@ -19,12 +19,16 @@ import { updateEnemies, spawnEnemy, killEnemy } from './enemies';
 import { updateBosses, type BossState } from './boss';
 import { updateDirector } from './director';
 import { tickStatuses, hitEnemy } from './status';
+import { freshFab, fabPick, updateFab, type FabState } from './fab';
+import { FAB } from '../data/fab';
+import { updateLift, type LiftState } from './lift';
+import { inTrench, LOWER } from '../data/lift';
 
-export const E_CAP = 1000, P_CAP = 1600, Q_CAP = 700, G_CAP = 400, K_CAP = 96, H_CAP = 64, B_CAP = 24, SLOTS = 8;
+export const E_CAP = 1000, P_CAP = 1600, Q_CAP = 700, G_CAP = 400, K_CAP = 96, H_CAP = 64, B_CAP = 24, SLOTS = 9;
 /** eType-Kodierung: 0..999 normale Gegner, 1000+ Bosse, 2000 Datensäule */
 export const TYPE_BOSS = 1000, TYPE_PILLAR = 2000;
 /** Waffen-Slot für Schaden ohne Waffe (Bombe, Kombos, Explosionen) */
-export const SLOT_MISC = 6, SLOT_ALLY = 7;
+export const SLOT_MISC = 6, SLOT_ALLY = 7, SLOT_FAB = 8;
 export const ELEM_IDX: Record<string, number> = { none: 0, fire: 1, ice: 2, volt: 3, virus: 4, light: 5, shadow: 6, wind: 7 };
 export const ITEM_IDX: Record<string, number> = Object.fromEntries(ITEMS.map((it, i) => [it.id, i]));
 export const PLAYER = { speed: 92, radius: 7, magnet: 46, invuln: 0.45, pickup: 12 };
@@ -65,6 +69,10 @@ export class World {
   regenAcc = 0; portalCd = 0; crackAcc = 0; pulseT = 60; healFlash = 0;
   dead = false;
   run: RunStats;
+  /** Fertigung: Chips → Superchip → Grafikkarte, Sockel und Rechenknoten (core/fab.ts) */
+  fab: FabState = freshFab();
+  /** Lift nach dem Boss (core/lift.ts), Etage (0 = oben), Kraft aus Wartungen im Lift */
+  lift: LiftState | null = null; floorLevel = 0; pendingLift = false; liftMight = 0; inTrench = false;
 
   // ---------- Gegner (SoA) ----------
   readonly eAlive = new Uint8Array(E_CAP); readonly eType = new Int16Array(E_CAP);
@@ -95,7 +103,7 @@ export class World {
   readonly pC = new Float32Array(P_CAP); readonly pD = new Float32Array(P_CAP); readonly pTick = new Float32Array(P_CAP);
   readonly pEvery = new Float32Array(P_CAP); readonly pLast = new Int32Array(P_CAP * 4); readonly pSprite = new Uint16Array(P_CAP);
   readonly pScale = new Float32Array(P_CAP); readonly pRot = new Float32Array(P_CAP); readonly pCrit = new Float32Array(P_CAP);
-  readonly pFlag = new Uint8Array(P_CAP);
+  readonly pFlag = new Uint8Array(P_CAP); readonly pE = new Float32Array(P_CAP);
   pHigh = 0; pCount = 0; readonly pFree = new Int32Array(P_CAP); pFreeN = 0;
 
   // ---------- Gegner-Geschosse ----------
@@ -169,6 +177,7 @@ export class World {
   recalc(): void {
     const oldMax = this.stats?.maxHp ?? 0;
     this.stats = computeStats(this.char, this.level, this.passives, this.cfg.shop);
+    this.stats.might += (this.fab?.gpuInstalled ?? 0) * FAB.gpu.might + (this.liftMight ?? 0);
     if (oldMax && this.stats.maxHp > oldMax) this.hp += this.stats.maxHp - oldMax;
     this.hp = Math.min(this.hp, this.stats.maxHp);
     for (const w of this.weapons) { w.st = weaponStats(w.def, w.level, this.stats); refreshWeapon(this, w); }
@@ -223,7 +232,7 @@ export class World {
     this.pCount++;
     this.pAlive[i] = 1;
     this.pLast[i * 4] = this.pLast[i * 4 + 1] = this.pLast[i * 4 + 2] = this.pLast[i * 4 + 3] = -1;
-    this.pFlag[i] = 0; this.pTick[i] = 0; this.pA[i] = this.pB[i] = this.pC[i] = this.pD[i] = 0; this.pScale[i] = 1; this.pRot[i] = 0;
+    this.pFlag[i] = 0; this.pTick[i] = 0; this.pA[i] = this.pB[i] = this.pC[i] = this.pD[i] = this.pE[i] = 0; this.pScale[i] = 1; this.pRot[i] = 0;
     return i;
   }
   freeProj(i: number): void {
@@ -357,7 +366,8 @@ export class World {
     let mx = this.inX, my = this.inY;
     const ml = Math.hypot(mx, my);
     if (ml > 1) { mx /= ml; my /= ml; }
-    const spd = PLAYER.speed * st.move * (this.slowT > 0 ? 0.7 : 1);
+    this.inTrench = inTrench(this.floorLevel, this.px, this.py);
+    const spd = PLAYER.speed * st.move * (this.slowT > 0 ? 0.7 : 1) * (this.inTrench ? LOWER.slow : 1);
     this.moveX = mx * spd; this.moveY = my * spd;
     this.px += this.moveX * dt; this.py += this.moveY * dt;
     if (ml > 0.15) { this.faceX = mx / Math.max(ml, 1e-6); this.faceY = my / Math.max(ml, 1e-6); const l = Math.hypot(this.faceX, this.faceY); this.faceX /= l; this.faceY /= l; }
@@ -379,6 +389,8 @@ export class World {
     this.contactDamage();
     tickStatuses(this, dt);
     this.updateGems(dt);
+    updateFab(this, dt);
+    updateLift(this, dt);
     this.updateItems(dt);
     this.updateFeature(dt);
     this.recycle();
@@ -410,6 +422,7 @@ export class World {
     if (worst > 0) this.hurt(worst, sx, sy);
   }
 
+  clearEnemyShots(): void { for (let i = 0; i < Q_CAP; i++) if (this.qAlive[i]) { this.qAlive[i] = 0; this.qCount--; } for (let i = 0; i < B_CAP; i++) this.bAlive[i] = 0; for (let i = 0; i < H_CAP; i++) this.hAlive[i] = 0; }
   private updateEnemyShots(dt: number): void {
     const frozen = this.freezeT > 0;
     for (let i = 0; i < Q_CAP; i++) {
@@ -469,6 +482,7 @@ export class World {
         this.gX[i] += (dx / d) * step; this.gY[i] += (dy / d) * step;
         if (d < PLAYER.pickup) {
           this.gainXp(this.gVal[i]);
+          fabPick(this, this.gVal[i]);
           this.fx.push(FX.PICKUP, this.gX[i], this.gY[i], -1, this.gVal[i]);
           this.sound('gem', 1 + Math.min(0.6, this.gVal[i] / 60));
           this.gAlive[i] = 0; this.gCount--;
@@ -621,6 +635,7 @@ export class World {
     this.run.damageTotal += dmg;
     let id = 'misc';
     if (slot === SLOT_ALLY) id = 'botnet';
+    else if (slot === SLOT_FAB) id = 'fab';
     else if (slot < SLOT_MISC) for (const w of this.weapons) if (w.slot === slot) { id = w.def.id; break; }
     this.run.damage[id] = (this.run.damage[id] ?? 0) + dmg;
   }

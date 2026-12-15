@@ -28,8 +28,8 @@ Inside a supercomputer the AI **OMNIKERN** has awoken. Printers, toasters, pop-u
 | | Count |
 |---|---|
 | [Characters](Characters.md) | 12 |
-| [Weapons](Weapons.md) | 16 |
-| [Evolutions and Fusions](Evolutions-and-Fusions.md) | 16 + 4 |
+| [Weapons](Weapons.md) | 18 |
+| [Evolutions and Fusions](Evolutions-and-Fusions.md) | 18 + 5 |
 | [Passives](Passives.md) | 12 |
 | [Enemies](Enemies.md) | 23 |
 | [Bosses](Bosses.md) | 12 |

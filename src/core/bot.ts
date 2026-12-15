@@ -3,6 +3,7 @@
  * Steuerung: weicht der Gegnerdichte und Gegnergeschossen aus, sammelt nahe Kristalle, meidet Gefahrenzonen.
  * `skill` 0..1: 0 = Anfänger (reagiert spät, wählt zufällig), 1 = geübt.
  */
+import { rollBoons, descend } from './lift';
 import type { World } from './world';
 import { TYPE_PILLAR, Q_CAP, H_CAP, B_CAP } from './world';
 import { rollOptions, applyOption, rollChest, type Option } from './upgrades';
@@ -78,6 +79,13 @@ export function botSteer(w: World, o: BotOpts): void {
     const v = lowHp ? 40 : 15;
     for (let d = 0; d <= DIRS; d++) sc[d] += v / (Math.hypot(cx[d] - w.kX[i], cy[d] - w.kY[i]) + 30);
   }
+  // Lift nach dem Boss: einsteigen, sobald keine Truhe mehr offen ist
+  if (w.lift && w.lift.t >= 0 && o.skill > 0.4) for (let d = 0; d <= DIRS; d++) sc[d] += 40 / (Math.hypot(cx[d] - w.lift.x, cy[d] - w.lift.y) / 60 + 1);
+  // Superchips und Grafikkarten einbauen: zum nächsten leeren Sockel
+  if ((w.fab.chips || w.fab.gpus) && o.skill > 0.4) for (const s of w.fab.sockets) if (!s.node) {
+    const dd = Math.hypot(s.x - px, s.y - py);
+    if (dd < 600) for (let d = 0; d <= DIRS; d++) sc[d] += 24 / (Math.hypot(cx[d] - s.x, cy[d] - s.y) / 60 + 1);
+  }
   if (w.relic && !w.relic.taken && o.skill > 0.6) for (let d = 0; d <= DIRS; d++) sc[d] += 6 / (Math.hypot(cx[d] - w.relic.x, cy[d] - w.relic.y) / 100 + 4);
   // Trägheit: letzte Richtung leicht bevorzugen, Anfänger mit Rauschen
   sc[lastPick] += 0.4;
@@ -118,5 +126,9 @@ export function botChoose(w: World, o: BotOpts): void {
   while (w.pendingChest > 0) {
     w.pendingChest--;
     for (const op of rollChest(w)) applyOption(w, op);
+  }
+  if (w.pendingLift) {
+    const b = rollBoons(w);
+    descend(w, w.hp < w.stats.maxHp * 0.5 && b.includes('repair') ? 'repair' : b.includes('overclock') ? 'overclock' : b[0]);
   }
 }

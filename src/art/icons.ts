@@ -331,6 +331,27 @@ const W: Record<string, WDraw> = {
     }
     spark(g, 12, 3, C.white, C.pink);
   },
+  // Datenstrang: Spirale aus Datenkugeln
+  strand(g, e) {
+    const n = e ? 9 : 7;
+    for (let k = 0; k < n; k++) {
+      const a = k * 0.95, r = 1.2 + k * (e ? 0.72 : 0.85);
+      const x = 7.5 + Math.cos(a) * r, y = 7.5 + Math.sin(a) * r;
+      if (k > 2) g.circle(x, y, k > 5 ? 1.5 : 1.1, k % 2 ? C.blue : C.sky); else g.px(x, y, C.sky);
+    }
+    g.px(7, 7, C.white).px(8, 8, C.ice);
+    if (e) { g.px(2, 2, C.ice).px(13, 13, C.white); }
+  },
+  // DNA-Helix: zwei silberne Stränge mit Sprossen
+  helix(g, e) {
+    for (let y = 1; y < 15; y++) {
+      const s = Math.sin(y * 0.62) * (e ? 5 : 4.2), c = Math.cos(y * 0.62);
+      const xa = 7.5 + s, xb = 7.5 - s;
+      if (y % 3 === 1) g.line(Math.min(xa, xb) + 1, y, Math.max(xa, xb) - 1, y, C.steel);
+      g.px(xa, y, c > 0 ? C.white : C.steelL); g.px(xb, y, c > 0 ? C.steelL : C.grey);
+      if (e) { g.px(xa + (c > 0 ? 1 : 0), y, C.white); }
+    }
+  },
   // Frostmörser: Bogengeschoss
   mortar(g, e) {
     for (const [x, y] of [[4, 8], [5, 5], [7, 3], [9, 3]]) g.px(x, y, C.sky);
@@ -374,6 +395,17 @@ const F: Record<string, (g: Pix) => void> = {
     g.circle(8.5, 6.5, 4.2, C.plum);
     g.circle(8.5, 6.5, 3, C.night);
     g.px(9, 5, C.purple).px(10, 5, C.purple).px(4, 11, C.white).px(3, 10, C.white);
+  },
+  // Möbiusschleife: geschlossenes Band mit halber Drehung, silbern und blau (ONESTRAND)
+  moebius(g) {
+    const N = 90;
+    for (let i = 0; i < N; i++) {
+      const u = (i / N) * 2, th = Math.PI * 2 * u, ph = Math.PI * u + 0.3;
+      const off = Math.cos(ph) * 2.4, z = Math.sin(ph);
+      const x = 7.5 + Math.cos(th) * (5 + off), y = 7.5 + Math.sin(th) * (5 + off) * 0.62;
+      g.px(x, y, u < 1 ? (z > 0 ? C.white : C.steelL) : (z > 0 ? C.ice : C.sky));
+    }
+    g.px(7, 7, C.blue).px(8, 8, C.steelL);
   },
   botnet(g) {
     const n = [[3, 3], [12, 3], [7.5, 8], [3, 12], [12, 12]];

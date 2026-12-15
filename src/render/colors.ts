@@ -24,3 +24,9 @@ export function soft(col: number, k = 0.4): number {
   const r = ((col >> 16) & 255) * (1 - k) + g[0] * k, gg = ((col >> 8) & 255) * (1 - k) + g[1] * k, b = (col & 255) * (1 - k) + g[2] * k;
   return (Math.round(r) << 16) | (Math.round(gg) << 8) | Math.round(b);
 }
+
+/** Zwei Farben mischen, t = 0 → a, t = 1 → b */
+export function mix(a: number, b: number, t: number): number {
+  const r = ((a >> 16) & 255) + ((((b >> 16) & 255) - ((a >> 16) & 255)) * t), g = ((a >> 8) & 255) + ((((b >> 8) & 255) - ((a >> 8) & 255)) * t), c = (a & 255) + (((b & 255) - (a & 255)) * t);
+  return (Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(c);
+}

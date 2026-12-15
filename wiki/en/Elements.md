@@ -10,7 +10,7 @@ Every weapon has an element. Hits leave a status, and some statuses react with e
 |---|---|---|---|
 | <img src="../img/icon_el_fire.png" alt="Heat" width="32" height="32"> | **Heat** | Burn: 3 s of damage over time (30 % of the hit per second). | Waste Heat, Logic Bomb |
 | <img src="../img/icon_el_ice.png" alt="Cryo" width="32" height="32"> | **Cryo** | Chill: slows for 2.5 s; at 5 stacks the enemy freezes for 1.3 s (not bosses). | Cryo Mist, Frost Mortar |
-| <img src="../img/icon_el_volt.png" alt="Current" width="32" height="32"> | **Current** | Shock for 2 s; triggers Shatter and Net Worm. | Satellite Cores, Spark Chain |
+| <img src="../img/icon_el_volt.png" alt="Current" width="32" height="32"> | **Current** | Shock for 2 s; triggers Shatter and Net Worm. | Satellite Cores, Spark Chain, Data Strand |
 | <img src="../img/icon_el_virus.png" alt="Virus" width="32" height="32"> | **Virus** | Infection: stacks up to 10, damage over time per stack, 4 s. | Nanite Swarm, Worm Program |
 | <img src="../img/icon_el_light.png" alt="Photon" width="32" height="32"> | **Photon** | Blind for 3 s: +10 % damage taken, ranged enemies cannot shoot. | Laser Scanner, Orbital Strike |
 | <img src="../img/icon_el_shadow.png" alt="Null" width="32" height="32"> | **Null** | Null marks (up to 5, +5 % damage taken each, 4 s). Enemies under 8 % health are executed (not bosses). | Tail Gun, Null Slash |

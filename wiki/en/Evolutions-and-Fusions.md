@@ -26,6 +26,8 @@ Weapon at level 8 plus the matching passive, then open a boss chest.
 | <img src="../img/icon_e_wave.png" alt="Hurricane Turbine" width="32" height="32"> | **Hurricane Turbine** | [Fan Blast](Weapons.md) | <img src="../img/icon_p_fan.png" alt="" width="16" height="16"> Turbo Fan | 34 | 1.5 | 2 | Double hurricane rings with huge knockback. |
 | <img src="../img/icon_e_slash.png" alt="Segmentation Fault" width="32" height="32"> | **Segmentation Fault** | [Null Slash](Weapons.md) | <img src="../img/icon_p_overclock.png" alt="" width="16" height="16"> Overclock | 52 | 0.8 | 4 | Slashes in all directions. Executes the wounded. |
 | <img src="../img/icon_e_mortar.png" alt="Glacier Break" width="32" height="32"> | **Glacier Break** | [Frost Mortar](Weapons.md) | <img src="../img/icon_p_broadband.png" alt="" width="16" height="16"> Broadband | 40 | 1.7 | 4 | Grenades burst into three frost explosions. |
+| <img src="../img/icon_e_strand.png" alt="Data Stream" width="32" height="32"> | **Data Stream** | [Data Strand](Weapons.md) | <img src="../img/icon_p_pipeline.png" alt="" width="16" height="16"> Pipelining | 17 | 0.16 | 4 | Two counter-rotating spirals of heavy data orbs. |
+| <img src="../img/icon_e_helix.png" alt="Genome" width="32" height="32"> | **Genome** | [DNA Helix](Weapons.md) | <img src="../img/icon_p_repair.png" alt="" width="16" height="16"> Self-Repair | 30 | 0.85 | 3 | Three wide double helices at once, every bead hits hard. |
 
 ## Fusions
 
@@ -37,3 +39,4 @@ Both weapons at level 8: the fusion appears as the first level-up card and repla
 | <img src="../img/icon_f_thermo.png" alt="Thermal Shock" width="32" height="32"> | **Thermal Shock** | Waste Heat + Cryo Mist | 34 | 1.1 | 1 | Alternating hot and freezing waves – material fatigue guaranteed. |
 | <img src="../img/icon_f_eclipse.png" alt="Eclipse" width="32" height="32"> | **Eclipse** | Laser Scanner + Tail Gun | 26 | 0.25 | 2 | A light beam and a shadow beam circle against each other. |
 | <img src="../img/icon_f_botnet.png" alt="Botnet" width="32" height="32"> | **Botnet** | Nanite Swarm + Worm Program | 22 | 0.9 | 6 | Drones fire worms; infected enemies become allies. |
+| <img src="../img/icon_f_moebius.png" alt="Möbius Loop" width="32" height="32"> | **Möbius Loop** | DNA Helix + Data Strand | 46 | 0.5 | 12 | Human and machine, DNA and data strand, close into a band with half a twist. It circles you and cuts everything standing on it. |

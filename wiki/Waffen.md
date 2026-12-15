@@ -6,7 +6,7 @@
 
 Alle Waffen feuern von selbst. Die Tabellen zeigen die Grundwerte je Stufe, vor Boni durch Passive, Figur und Shop. Abklingzeit und Dauer in Sekunden.
 
-**Übersicht:** [Pulslaser](#pulslaser) · [Satellitenkerne](#satellitenkerne) · [Abwärme](#abwärme) · [Laserscanner](#laserscanner) · [Funkenkette](#funkenkette) · [Diskettenwurf](#diskettenwurf) · [Logikbombe](#logikbombe) · [Naniten-Schwarm](#naniten-schwarm) · [Kryo-Nebel](#kryo-nebel) · [Orbitalschlag](#orbitalschlag) · [Heckgeschütz](#heckgeschütz) · [Streufeuer](#streufeuer) · [Wurmprogramm](#wurmprogramm) · [Lüfterstoß](#lüfterstoß) · [Nullschnitt](#nullschnitt) · [Frostmörser](#frostmörser)
+**Übersicht:** [Pulslaser](#pulslaser) · [Satellitenkerne](#satellitenkerne) · [Abwärme](#abwärme) · [Laserscanner](#laserscanner) · [Funkenkette](#funkenkette) · [Diskettenwurf](#diskettenwurf) · [Logikbombe](#logikbombe) · [Naniten-Schwarm](#naniten-schwarm) · [Kryo-Nebel](#kryo-nebel) · [Orbitalschlag](#orbitalschlag) · [Heckgeschütz](#heckgeschütz) · [Streufeuer](#streufeuer) · [Wurmprogramm](#wurmprogramm) · [Lüfterstoß](#lüfterstoß) · [Nullschnitt](#nullschnitt) · [Frostmörser](#frostmörser) · [Datenstrang](#datenstrang) · [DNA-Helix](#dna-helix)
 
 ## <img src="img/icon_w_pulse.png" alt="Pulslaser" width="32" height="32"> Pulslaser
 
@@ -335,3 +335,45 @@ Wirft Eisgranaten in Bögen, die Frostfelder hinterlassen.
 | 6 | 27 | 2 | 3 | 1,2 | 0,65 | 2 | 99 | 32 |
 | 7 | 37 | 2 | 3 | 1,2 | 0,65 | 2 | 99 | 32 |
 | 8 | 37 | 2 | 5 | 1,2 | 0,65 | 2 | 99 | 32 |
+
+## <img src="img/icon_w_strand.png" alt="Datenstrang" width="32" height="32"> Datenstrang
+
+Datenkugeln in einer drehenden Spirale, wie sie der Endboss feuert.
+
+- Element: <img src="img/icon_el_volt.png" alt="" width="16" height="16"> [Strom](Elemente.md)
+- Muster: spiral
+- Freischaltung: von Anfang an
+- Evolution: mit <img src="img/icon_p_pipeline.png" alt="" width="16" height="16"> [Pipelining](Passive.md) → <img src="img/icon_e_strand.png" alt="" width="16" height="16"> **[Datenstrom](Evolutionen-und-Fusionen.md)**
+- Fusion: mit DNA-Helix → **[Möbiusschleife](Evolutionen-und-Fusionen.md)**
+
+| Stufe | Schaden | Abklingzeit | Anzahl | Fläche | Tempo | Dauer | Durchschlag | Spezial |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 7 | 0,26 | 2 | 1 | 150 | 1,5 | 1 | 0,42 |
+| 2 | 9 | 0,26 | 2 | 1 | 150 | 1,5 | 1 | 0,42 |
+| 3 | 9 | 0,26 | 3 | 1 | 150 | 1,5 | 1 | 0,42 |
+| 4 | 9 | 0,26 | 3 | 1 | 175 | 1,75 | 1 | 0,42 |
+| 5 | 12 | 0,26 | 3 | 1 | 175 | 1,75 | 1 | 0,42 |
+| 6 | 12 | 0,26 | 3 | 1 | 175 | 1,75 | 2 | 0,42 |
+| 7 | 12 | 0,26 | 4 | 1 | 175 | 1,75 | 2 | 0,42 |
+| 8 | 16 | 0,26 | 4 | 1 | 175 | 1,75 | 2 | 0,42 |
+
+## <img src="img/icon_w_helix.png" alt="DNA-Helix" width="32" height="32"> DNA-Helix
+
+Zwei silberne Perlen umkreisen einander auf dem Weg nach vorn und durchschlagen alles.
+
+- Element: [Neutral](Elemente.md)
+- Muster: helix
+- Freischaltung: von Anfang an
+- Evolution: mit <img src="img/icon_p_repair.png" alt="" width="16" height="16"> [Selbstreparatur](Passive.md) → <img src="img/icon_e_helix.png" alt="" width="16" height="16"> **[Genom](Evolutionen-und-Fusionen.md)**
+- Fusion: mit Datenstrang → **[Möbiusschleife](Evolutionen-und-Fusionen.md)**
+
+| Stufe | Schaden | Abklingzeit | Anzahl | Fläche | Tempo | Dauer | Durchschlag | Spezial |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 13 | 1,25 | 1 | 1 | 165 | 1,8 | 99 | 15 |
+| 2 | 17 | 1,25 | 1 | 1 | 165 | 1,8 | 99 | 15 |
+| 3 | 17 | 1,25 | 2 | 1 | 165 | 1,8 | 99 | 15 |
+| 4 | 17 | 1,25 | 2 | 1,25 | 165 | 1,8 | 99 | 15 |
+| 5 | 22 | 1,25 | 2 | 1,25 | 165 | 1,8 | 99 | 15 |
+| 6 | 22 | 1,05 | 2 | 1,25 | 165 | 1,8 | 99 | 15 |
+| 7 | 22 | 1,05 | 3 | 1,25 | 165 | 1,8 | 99 | 15 |
+| 8 | 30 | 1,05 | 3 | 1,5 | 165 | 1,8 | 99 | 15 |

@@ -8,116 +8,127 @@ Ziele: erster Lauf im Mittel 8–12 Minuten, guter Build überlebt 30 Minuten, k
 
 | Figur | Ø Zeit | Median | Siege | Ø Stufe | Ø Kills | max. Gegner |
 |---|---|---|---|---|---|---|
-| bit | 11:22 | 7:26 | 0/8 | 38 | 6857 | 513 |
-| bulwark | 19:10 | 30:35 | 4/8 | 71 | 17119 | 315 |
-| prisma | 15:53 | 11:55 | 3/8 | 58 | 13327 | 331 |
-| nanna | 20:28 | 25:41 | 3/8 | 74 | 17055 | 624 |
-| volta | 7:01 | 6:37 | 0/8 | 25 | 2565 | 227 |
-| jackpot | 18:03 | 25:24 | 1/8 | 51 | 10821 | 737 |
-| kelvin | 13:55 | 10:25 | 2/8 | 47 | 10203 | 282 |
-| nox | 7:45 | 7:00 | 0/8 | 27 | 2941 | 360 |
-| ventus | 8:28 | 8:38 | 0/8 | 30 | 3264 | 367 |
-| mina | 11:05 | 8:41 | 0/8 | 39 | 6822 | 348 |
-| echo | 9:44 | 5:46 | 1/8 | 32 | 5653 | 248 |
-| vira | 11:44 | 13:22 | 1/8 | 36 | 6741 | 416 |
-| **alle** | **12:53** | 8:41 | 15/96 | 44 | 8614 | |
+| bit | 16:15 | 9:42 | 3/8 | 61 | 13614 | 336 |
+| bulwark | 14:09 | 8:58 | 2/8 | 52 | 10530 | 457 |
+| prisma | 12:53 | 11:06 | 1/8 | 44 | 7765 | 652 |
+| nanna | 16:22 | 14:29 | 1/8 | 56 | 11534 | 458 |
+| volta | 14:53 | 13:29 | 2/8 | 53 | 10905 | 318 |
+| jackpot | 14:22 | 13:41 | 1/8 | 46 | 8314 | 653 |
+| kelvin | 9:22 | 6:37 | 1/8 | 28 | 5860 | 285 |
+| nox | 8:18 | 7:15 | 0/8 | 27 | 3147 | 373 |
+| ventus | 10:37 | 6:54 | 0/8 | 34 | 6109 | 575 |
+| mina | 24:42 | 30:24 | 6/8 | 92 | 24142 | 303 |
+| echo | 16:43 | 14:20 | 3/8 | 62 | 13747 | 322 |
+| vira | 8:39 | 6:09 | 0/8 | 27 | 4970 | 283 |
+| **alle** | **13:56** | 9:28 | 20/96 | 48 | 10053 | |
 
 Waffen (Ø Schadensanteil in Läufen, in denen sie Schaden machte; Ø Überlebenszeit, wenn am Ende im Besitz; Anzahl Läufe):
 
 | Waffe | Ø Anteil | Ø Zeit mit Waffe | Läufe |
 |---|---|---|---|
-| mortar | 37 % | 11:29 | 8 |
-| strike | 34 % | 18:03 | 8 |
-| thermo | 33 % | 30:23 | 7 |
-| rear | 30 % | 6:48 | 8 |
-| cryo_evo | 28 % | 30:45 | 5 |
-| mortar_evo | 24 % | 30:55 | 1 |
-| slash | 23 % | 7:45 | 8 |
-| chain | 21 % | 11:45 | 45 |
-| worm | 20 % | 9:01 | 8 |
-| rear_evo | 19 % | 30:20 | 1 |
-| scanner_evo | 19 % | 30:46 | 6 |
-| pulse | 19 % | 13:36 | 58 |
-| chain_evo | 17 % | 30:30 | 2 |
-| nanite | 17 % | 14:58 | 43 |
-| cryo | 16 % | 11:19 | 45 |
-| pulse_evo | 15 % | 28:37 | 4 |
-| mine | 14 % | 11:29 | 48 |
-| disk_evo | 13 % | 30:59 | 3 |
-| mine_evo | 13 % | 30:38 | 6 |
-| spread | 12 % | 11:39 | 54 |
-| misc | 11 % | – | 89 |
-| heat | 10 % | 9:57 | 44 |
-| disk | 10 % | 10:06 | 54 |
-| scanner | 10 % | 12:48 | 55 |
-| plasmanet | 7 % | 30:45 | 6 |
-| heat_evo | 7 % | 30:19 | 1 |
-| spread_evo | 5 % | 30:51 | 5 |
-| orbit | 5 % | 8:51 | 55 |
-| worm_evo | 2 % | 30:46 | 1 |
-| orbit_evo | 2 % | 30:51 | 1 |
-| nanite_evo | 1 % | 29:46 | 8 |
+| mortar | 49 % | 6:16 | 8 |
+| strike | 30 % | 14:22 | 8 |
+| cryo_evo | 25 % | 30:41 | 3 |
+| worm | 24 % | 8:39 | 8 |
+| thermo | 24 % | 30:35 | 11 |
+| mortar_evo | 20 % | 31:03 | 1 |
+| slash | 19 % | 8:18 | 8 |
+| chain | 18 % | 12:31 | 45 |
+| nanite | 17 % | 14:09 | 36 |
+| helix | 16 % | 12:04 | 40 |
+| chain_evo | 16 % | 30:45 | 2 |
+| pulse | 15 % | 10:37 | 48 |
+| strand | 14 % | 11:10 | 34 |
+| cryo | 14 % | 13:24 | 44 |
+| pulse_evo | 13 % | 30:38 | 9 |
+| rear | 13 % | 14:43 | 8 |
+| helix_evo | 12 % | 30:41 | 2 |
+| eclipse | 12 % | 30:37 | 1 |
+| strand_evo | 12 % | 30:40 | 1 |
+| misc | 12 % | – | 91 |
+| heat | 11 % | 9:19 | 52 |
+| disk_evo | 11 % | 30:43 | 4 |
+| mine_evo | 11 % | 30:36 | 9 |
+| mine | 11 % | 11:27 | 34 |
+| scanner_evo | 10 % | 30:42 | 4 |
+| scanner | 10 % | 11:36 | 54 |
+| disk | 9 % | 12:33 | 52 |
+| spread | 8 % | 14:04 | 37 |
+| fab | 7 % | – | 31 |
+| plasmanet | 7 % | 30:33 | 7 |
+| moebius | 7 % | 30:34 | 5 |
+| spread_evo | 6 % | 30:40 | 7 |
+| heat_evo | 5 % | 30:24 | 1 |
+| orbit | 4 % | 11:05 | 49 |
+| orbit_evo | 2 % | 30:38 | 2 |
+| nanite_evo | 1 % | 30:41 | 10 |
 
-Evolutionen je Lauf: 0.46, Fusionen je Lauf: 0.14. Langsamster Simulationsschritt: 20.3 ms.
+Evolutionen je Lauf: 0.57, Fusionen je Lauf: 0.25. Langsamster Simulationsschritt: 46.6 ms.
 
 ## Profil good
 
 | Figur | Ø Zeit | Median | Siege | Ø Stufe | Ø Kills | max. Gegner |
 |---|---|---|---|---|---|---|
-| bit | 30:03 | 30:41 | 7/8 | 117 | 30179 | 475 |
-| bulwark | 30:43 | 30:43 | 8/8 | 120 | 31190 | 651 |
-| prisma | 30:38 | 30:39 | 8/8 | 120 | 31377 | 363 |
-| nanna | 30:13 | 30:43 | 7/8 | 115 | 29935 | 737 |
-| volta | 30:02 | 30:39 | 7/8 | 117 | 30302 | 322 |
-| jackpot | 28:42 | 30:36 | 5/8 | 110 | 27848 | 490 |
-| kelvin | 30:52 | 30:55 | 8/8 | 120 | 31585 | 361 |
-| nox | 30:38 | 30:36 | 8/8 | 121 | 31255 | 435 |
-| ventus | 29:30 | 30:51 | 7/8 | 111 | 28358 | 577 |
-| mina | 30:33 | 30:35 | 8/8 | 120 | 31271 | 305 |
-| echo | 30:35 | 30:36 | 8/8 | 120 | 31312 | 261 |
-| vira | 30:50 | 30:46 | 8/8 | 121 | 31311 | 415 |
-| **alle** | **30:17** | 30:40 | 89/96 | 118 | 30494 | |
+| bit | 30:22 | 30:40 | 7/8 | 118 | 30665 | 384 |
+| bulwark | 30:13 | 30:43 | 6/8 | 118 | 30424 | 534 |
+| prisma | 30:35 | 30:33 | 8/8 | 120 | 31360 | 251 |
+| nanna | 29:36 | 30:37 | 6/8 | 114 | 29356 | 583 |
+| volta | 30:34 | 30:55 | 7/8 | 120 | 31192 | 358 |
+| jackpot | 30:40 | 30:40 | 8/8 | 119 | 31105 | 466 |
+| kelvin | 30:52 | 30:51 | 8/8 | 120 | 31363 | 298 |
+| nox | 30:36 | 30:38 | 8/8 | 120 | 31200 | 272 |
+| ventus | 30:19 | 30:57 | 7/8 | 116 | 29881 | 736 |
+| mina | 30:31 | 30:32 | 8/8 | 119 | 31234 | 301 |
+| echo | 30:35 | 30:39 | 8/8 | 120 | 31211 | 290 |
+| vira | 30:44 | 30:41 | 8/8 | 120 | 31261 | 397 |
+| **alle** | **30:28** | 30:39 | 89/96 | 119 | 30854 | |
 
 Waffen (Ø Schadensanteil in Läufen, in denen sie Schaden machte; Ø Überlebenszeit, wenn am Ende im Besitz; Anzahl Läufe):
 
 | Waffe | Ø Anteil | Ø Zeit mit Waffe | Läufe |
 |---|---|---|---|
-| cryo_evo | 26 % | 31:08 | 6 |
-| chain_evo | 23 % | 30:32 | 27 |
-| rear_evo | 22 % | 30:19 | 16 |
-| scanner_evo | 22 % | 30:43 | 16 |
-| eclipse | 22 % | 30:42 | 8 |
-| mortar_evo | 21 % | 30:52 | 21 |
-| strike_evo | 18 % | 29:09 | 12 |
-| misc | 18 % | – | 96 |
-| wave_evo | 17 % | 30:53 | 12 |
-| thermo | 17 % | 30:43 | 7 |
-| pulse_evo | 16 % | 30:33 | 34 |
-| strike | 16 % | 30:18 | 35 |
-| botnet | 14 % | 30:43 | 10 |
-| mine_evo | 12 % | 30:28 | 31 |
-| heat_evo | 11 % | 30:32 | 27 |
-| disk_evo | 11 % | 30:38 | 25 |
-| wave | 11 % | 30:06 | 32 |
-| cryo | 10 % | 30:21 | 27 |
-| plasmanet | 9 % | 29:50 | 8 |
-| spread_evo | 8 % | 30:21 | 10 |
-| mortar | 7 % | 30:01 | 36 |
-| slash_evo | 7 % | 30:35 | 21 |
-| chain | 6 % | 30:47 | 46 |
-| slash | 6 % | 30:09 | 31 |
-| pulse | 5 % | 30:13 | 45 |
-| mine | 5 % | 30:27 | 47 |
-| orbit_evo | 4 % | 30:47 | 12 |
-| spread | 3 % | 30:14 | 35 |
-| heat | 3 % | 29:47 | 45 |
-| rear | 3 % | 29:41 | 40 |
-| disk | 3 % | 29:31 | 45 |
-| nanite | 3 % | 30:14 | 34 |
-| scanner | 3 % | 29:43 | 35 |
-| worm_evo | 2 % | 30:39 | 13 |
-| worm | 2 % | 29:39 | 39 |
-| nanite_evo | 2 % | 29:40 | 9 |
-| orbit | 2 % | 29:09 | 36 |
+| chain_evo | 23 % | 30:42 | 19 |
+| scanner_evo | 23 % | 30:30 | 17 |
+| rear_evo | 23 % | 30:34 | 12 |
+| thermo | 22 % | 30:42 | 6 |
+| mortar_evo | 20 % | 30:54 | 21 |
+| cryo_evo | 20 % | 29:48 | 4 |
+| strike_evo | 19 % | 30:10 | 12 |
+| eclipse | 19 % | 30:53 | 3 |
+| misc | 17 % | – | 96 |
+| pulse_evo | 17 % | 30:31 | 31 |
+| wave_evo | 16 % | 30:52 | 10 |
+| strike | 14 % | 30:11 | 38 |
+| botnet | 14 % | 30:36 | 13 |
+| strand_evo | 13 % | 30:17 | 17 |
+| mine_evo | 12 % | 30:38 | 20 |
+| helix_evo | 12 % | 30:05 | 12 |
+| cryo | 12 % | 30:28 | 21 |
+| disk_evo | 11 % | 30:19 | 16 |
+| plasmanet | 9 % | 29:59 | 2 |
+| heat_evo | 8 % | 30:20 | 26 |
+| mortar | 8 % | 30:25 | 36 |
+| chain | 8 % | 30:12 | 34 |
+| wave | 8 % | 30:44 | 30 |
+| fab | 7 % | – | 96 |
+| slash_evo | 6 % | 30:36 | 22 |
+| spread_evo | 6 % | 30:39 | 11 |
+| moebius | 6 % | 30:35 | 8 |
+| mine | 5 % | 30:40 | 33 |
+| pulse | 5 % | 30:21 | 44 |
+| helix | 5 % | 30:11 | 30 |
+| orbit_evo | 5 % | 30:25 | 13 |
+| slash | 5 % | 30:35 | 33 |
+| rear | 3 % | 30:35 | 26 |
+| spread | 3 % | 30:15 | 29 |
+| heat | 3 % | 30:10 | 42 |
+| scanner | 3 % | 30:29 | 39 |
+| strand | 3 % | 30:42 | 30 |
+| nanite | 3 % | 30:40 | 34 |
+| disk | 2 % | 30:41 | 38 |
+| worm_evo | 2 % | 30:14 | 8 |
+| worm | 2 % | 30:26 | 35 |
+| nanite_evo | 2 % | 29:24 | 9 |
+| orbit | 1 % | 30:34 | 36 |
 
-Evolutionen je Lauf: 3.04, Fusionen je Lauf: 0.34. Langsamster Simulationsschritt: 44.2 ms.
+Evolutionen je Lauf: 2.92, Fusionen je Lauf: 0.33. Langsamster Simulationsschritt: 20.3 ms.

@@ -77,6 +77,17 @@ export const WEAPONS: WeaponDef[] = [
     levels: [{ amount: 1 }, { dmg: 8 }, { area: 0.2 }, { amount: 1 }, { cooldown: -0.3 }, { dmg: 10 }, { amount: 2 }],
     evo: { passive: 'broadband', into: 'mortar_evo' } },
 
+  // Datenstrang: Datenkugeln in einer drehenden Spirale wie beim Endboss (extra = Drehung je Salve)
+  { id: 'strand', behavior: 'spiral', element: 'volt', sprite: 'proj_strand', sfx: 'shotZap', weight: 8,
+    base: S({ dmg: 7, cooldown: 0.26, amount: 2, area: 1, speed: 150, duration: 1.5, pierce: 1, knock: 0.4, extra: 0.42 }),
+    levels: [{ dmg: 2 }, { amount: 1 }, { speed: 25, duration: 0.25 }, { dmg: 3 }, { pierce: 1 }, { amount: 1 }, { dmg: 4 }],
+    evo: { passive: 'pipeline', into: 'strand_evo' } },
+  // DNA-Helix: zwei Perlen umkreisen einander auf dem Weg nach vorn (amount = Paare, extra = Ausschlag)
+  { id: 'helix', behavior: 'helix', element: 'none', sprite: 'proj_helix', sfx: 'shotPulse', weight: 8,
+    base: S({ dmg: 13, cooldown: 1.25, amount: 1, area: 1, speed: 165, duration: 1.8, pierce: 99, knock: 0.7, extra: 15 }),
+    levels: [{ dmg: 4 }, { amount: 1 }, { area: 0.25 }, { dmg: 5 }, { cooldown: -0.2 }, { amount: 1 }, { dmg: 8, area: 0.25 }],
+    evo: { passive: 'repair', into: 'helix_evo' } },
+
   // ---------- Evolutionen (Stufe 1 = fertige Waffe) ----------
   { id: 'pulse_evo', special: 'evo', behavior: 'projectile', element: 'light', sprite: 'proj_pulse_evo', sfx: 'shotLaser', weight: 0,
     base: S({ dmg: 30, cooldown: 0.55, amount: 4, area: 1.5, speed: 430, duration: 1.4, pierce: 5, knock: 1.6, extra: 1 }), levels: [] },
@@ -111,6 +122,11 @@ export const WEAPONS: WeaponDef[] = [
   { id: 'mortar_evo', special: 'evo', behavior: 'lob', element: 'ice', sprite: 'proj_mortar_evo', sfx: 'shotIce', weight: 0,
     base: S({ dmg: 40, cooldown: 1.7, amount: 4, area: 1.5, speed: 0.6, duration: 3, pierce: 99, knock: 2, extra: 32 }), levels: [] },
 
+  { id: 'strand_evo', special: 'evo', behavior: 'spiral', element: 'volt', sprite: 'proj_strand_evo', sfx: 'shotZap', weight: 0,
+    base: S({ dmg: 17, cooldown: 0.16, amount: 4, area: 1.3, speed: 190, duration: 1.8, pierce: 3, knock: 0.6, extra: 0.33 }), levels: [] },
+  { id: 'helix_evo', special: 'evo', behavior: 'helix', element: 'none', sprite: 'proj_helix_evo', sfx: 'shotPulse', weight: 0,
+    base: S({ dmg: 30, cooldown: 0.85, amount: 3, area: 1.6, speed: 190, duration: 2.2, pierce: 99, knock: 1, extra: 20 }), levels: [] },
+
   // ---------- Fusionen ----------
   { id: 'plasmanet', special: 'fusion', behavior: 'plasmanet', element: 'volt', sprite: 'proj_plasmanet', sfx: 'shotZap', weight: 0,
     base: S({ dmg: 28, cooldown: 0.3, amount: 5, area: 1.4, speed: 1.6, duration: 99, pierce: 99, knock: 0.7, extra: 80 }), levels: [] },
@@ -120,6 +136,9 @@ export const WEAPONS: WeaponDef[] = [
     base: S({ dmg: 26, cooldown: 0.25, amount: 2, area: 1.5, speed: 1.7, duration: 99, pierce: 99, knock: 0.6, extra: 160 }), levels: [] },
   { id: 'botnet', special: 'fusion', behavior: 'botnet', element: 'virus', sprite: 'proj_botnet', sfx: 'shotVirus', weight: 0,
     base: S({ dmg: 22, cooldown: 0.9, amount: 6, area: 1.3, speed: 230, duration: 99, pierce: 99, knock: 0.8, extra: 20 }), levels: [] },
+  // Möbiusschleife: Mensch (Helix) und Maschine (Datenstrang) schließen sich zu einem Band mit halber Drehung (extra = Radius)
+  { id: 'moebius', special: 'fusion', behavior: 'moebius', element: 'volt', sprite: 'proj_moebius_b', sfx: 'shotZap', weight: 0,
+    base: S({ dmg: 46, cooldown: 0.5, amount: 12, area: 1.4, speed: 0.32, duration: 99, pierce: 99, knock: 1.2, extra: 74 }), levels: [] },
 ];
 
 export const FUSIONS: FusionDef[] = [
@@ -127,6 +146,7 @@ export const FUSIONS: FusionDef[] = [
   { id: 'thermo', a: 'heat', b: 'cryo', into: 'thermo' },
   { id: 'eclipse', a: 'scanner', b: 'rear', into: 'eclipse' },
   { id: 'botnet', a: 'nanite', b: 'worm', into: 'botnet' },
+  { id: 'moebius', a: 'helix', b: 'strand', into: 'moebius' },
 ];
 
 export const MAX_WEAPON_LEVEL = 8;

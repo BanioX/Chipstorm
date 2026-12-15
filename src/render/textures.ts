@@ -61,12 +61,12 @@ export function makeTextures(scene: Phaser.Scene): void {
 }
 
 /** Boden des Sektors: 4 Bilder (LEDs blinken), nahtlos kachelbar. Gibt die Schlüssel zurück. */
-export function makeFloor(scene: Phaser.Scene, stage: string): string[] {
-  const a = floorArt(stage);
+export function makeFloor(scene: Phaser.Scene, stage: string, level = 0): string[] {
+  const a = floorArt(stage, level);
   const rgb = a.colors.map((h) => (h ? [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)] : [0, 0, 0]));
   const keys: string[] = [];
   for (let f = 0; f < 4; f++) {
-    const key = `floor_${stage}_${f}`;
+    const key = `floor_${stage}_${level}_${f}`;
     keys.push(key);
     if (scene.textures.exists(key)) continue;
     const pix = a.pix.clone();

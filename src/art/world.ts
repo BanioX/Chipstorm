@@ -189,8 +189,8 @@ function neuron(t: Pix, x: number, y: number, big: boolean): void {
 }
 
 export function artWorld(reg: Reg): void {
-  // Batterie-Rahmen für die Lebensbalken der Gegner (innen 8×1 frei, rechts der Pluspol)
-  reg('hp_batt', 11, 3, (g) => { g.box(0, 0, 10, 3, C.grey); g.px(10, 1, C.grey); });
+  // Batterie für die Lebensbalken der Gegner: dunkles Fach (innen 11×3 frei), heller Rahmen, rechts der Pluspol
+  reg('hp_batt', 15, 5, (g) => { g.rect(1, 1, 11, 3, C.ink); g.box(0, 0, 13, 5, C.steelL); g.rect(13, 1, 2, 3, C.steelL); });
   // Punkt für Datenpulse auf dem Boden (wird eingefärbt)
   reg('fx_dot', 2, 2, (g) => { g.rect(0, 0, 2, 2, C.white); });
   // Lüfterrad über den Gittern im Kühlkreislauf (dreht sich in der Darstellung)
@@ -567,6 +567,71 @@ export function artWorld(reg: Reg): void {
     g.outline();
     g.px(7, 0, C.violet); g.px(10, 1, C.pink);
   });
+
+  // ───────────── Fertigung: Sockel, Superchip, Grafikkarte ─────────────
+  // Rack-Einschub: Schrank mit leerem Fach in der Mitte, Schienen links und rechts, Status-LED oben
+  reg('socket_rack', 20, 28, (g) => {
+    g.rect(1, 1, 18, 26, C.steel);
+    g.rect(2, 2, 16, 24, C.steelD);
+    for (const y of [3, 6, 20, 23]) { g.rect(3, y, 14, 2, C.dusk); g.px(15, y, C.slate); g.px(4, y, C.slate); }
+    g.rect(3, 9, 14, 9, C.ink); // leeres Fach
+    g.line(3, 9, 3, 17, C.neon); g.line(16, 9, 16, 17, C.neon);
+    for (let x = 5; x < 15; x += 2) g.px(x, 17, C.dusk);
+    g.rect(0, 26, 20, 2, C.steelD);
+    g.shade();
+    g.px(17, 3, C.orange);
+    g.outline();
+    for (const [x, y] of [[0, 0], [19, 0], [0, 27], [19, 27]]) g.px(x, y, C.neon);
+  });
+  // PC: Gehäuse mit offener Seite, Hauptplatine und leerem Steckplatz
+  reg('socket_pc', 22, 26, (g) => {
+    g.rect(1, 1, 20, 24, C.steel);
+    g.rect(2, 2, 18, 22, C.dusk);
+    g.rect(3, 3, 16, 20, C.steelD); // Platine
+    for (let i = 0; i < 6; i++) g.px(4 + i * 3, 4 + (i % 2), C.slate);
+    g.rect(4, 5, 5, 5, C.slate); g.rect(5, 6, 3, 3, C.dusk); // Prozessor-Sockel
+    g.rect(11, 5, 6, 1, C.steelL); g.rect(11, 7, 6, 1, C.steelL); // Speicher
+    g.rect(3, 12, 16, 4, C.neon); g.rect(4, 13, 14, 2, C.ink); g.px(4, 13, C.ochre); // leerer Steckplatz
+    g.rect(4, 18, 14, 2, C.ink);
+    g.rect(1, 24, 20, 2, C.steelD);
+    g.shade();
+    g.px(18, 2, C.orange); g.px(18, 22, C.sky);
+    g.outline();
+  });
+  // Superchip: großer Baustein mit türkisem Kern und Kontakten an allen Seiten
+  reg('part_chip', 12, 12, (g) => {
+    for (let i = 2; i < 10; i += 2) { g.px(i + 1, 0, C.grey); g.px(i + 1, 11, C.grey); g.px(0, i + 1, C.grey); g.px(11, i + 1, C.grey); }
+    g.rect(1, 1, 10, 10, C.slate);
+    g.rect(2, 2, 8, 8, C.dusk);
+    g.rect(3, 3, 6, 6, C.neon); g.rect(4, 4, 4, 4, C.ice); g.px(4, 4, C.white);
+    g.line(2, 1, 9, 1, C.mauve);
+    g.outline();
+  });
+  // Grafikkarte: Platine mit Kühler, zwei Lüftern und goldenen Kontakten
+  reg('part_gpu', 22, 12, (g) => {
+    g.rect(1, 1, 20, 8, C.steelD);
+    g.rect(1, 1, 20, 1, C.steelL);
+    for (const cx of [6, 15]) { g.circle(cx, 5, 3.2, C.dusk); g.circle(cx, 5, 2, C.steel); g.px(cx, 5, C.ink); g.line(cx - 2, 5, cx + 2, 5, C.slate); g.line(cx, 3, cx, 7, C.slate); }
+    g.line(11, 2, 11, 8, C.neon);
+    g.rect(3, 9, 15, 1, C.forest);
+    for (let x = 4; x < 17; x += 2) g.px(x, 10, C.yellow);
+    g.rect(19, 2, 2, 7, C.steel);
+    g.outline();
+  });
+  // Lift: Gitterplattform mit Warnkante, Eckpfosten und Pfeil nach unten
+  reg('lift', 40, 30, (g) => {
+    g.rect(2, 4, 36, 24, C.steelD);
+    for (let y = 6; y < 26; y += 2) for (let x = 4; x < 36; x += 2) g.px(x + ((y >> 1) & 1), y, C.dusk);
+    for (let x = 2; x < 38; x++) { const c = ((x >> 1) & 1) ? C.yellow : C.ink; g.px(x, 4, c); g.px(x, 27, c); }
+    for (let y = 4; y < 28; y++) { const c = ((y >> 1) & 1) ? C.yellow : C.ink; g.px(2, y, c); g.px(37, y, c); }
+    for (const [x, y] of [[1, 1], [35, 1], [1, 24], [35, 24]]) { g.rect(x, y, 4, 5, C.steel); g.px(x + 1, y, C.steelL); }
+    g.poly([16, 10, 24, 10, 24, 15, 28, 15, 20, 23, 12, 15, 16, 15], C.ochre);
+    g.poly([17, 11, 23, 11, 23, 16, 26, 16, 20, 21, 14, 16, 17, 16], C.yellow);
+    g.outline();
+  });
+  // Geschosse der Rechenknoten
+  reg('proj_node', 5, 5, (g) => { g.rect(1, 1, 3, 3, C.neon); g.px(2, 2, C.white); g.outline(); });
+  reg('proj_gpu', 8, 4, (g) => { g.rect(0, 1, 8, 2, C.neon); g.rect(3, 1, 4, 2, C.ice); g.px(6, 1, C.white); g.outline(); });
 
   // ───────────── Besonderheiten der Stages ─────────────
   // Datensäule (zerstörbar)

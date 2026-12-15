@@ -55,6 +55,7 @@ Jedes **Programm** (jede Figur) hat eine eigene Startwaffe, eigene Werte und ein
 
 - Bleib in Bewegung. Gegner kommen von allen Seiten, und mit der Zeit werden es mehr und zähere.
 - Sammle die **Chips**: grün, blau und violett, je wertvoller, desto mehr Erfahrung.
+- Jeder Chip füllt nebenbei die **Fertigung** (Leiste links oben): Ist sie voll, entsteht ein **Superchip**, aus drei Superchips eine **Grafikkarte**. Im Sektor tauchen leere **Racks und PCs** auf, ein türkiser Pfeil am Bildrand zeigt hin. Stell dich kurz darauf, dann wird eingebaut: Der Rechenknoten schießt ab jetzt selbst auf Gegner in der Nähe, eine Grafikkarte stärker und mit drei Schüssen, und sie gibt dir dauerhaft etwas Kraft.
 - Am Boden liegen **Gegenstände**: Heilung, Magnet (zieht alle Chips an), Formatierung (räumt den Bildschirm), Zeitstopp und mehr.
 - **Eliten** leuchten, halten viel aus und lassen immer etwas fallen.
 - Ein Pfeil am Bildrand zeigt zum versteckten **Relikt** des Sektors. Relikte wirken dauerhaft in allen späteren Läufen.
@@ -73,13 +74,15 @@ Gefällt dir keine Karte, kannst du **überspringen**. Mit den passenden Relikte
 
 ### 4. Specials: Evolutionen und Fusionen
 
-- **Evolution:** Bring eine Waffe auf Stufe 8, besitze ihr passendes Passiv und öffne dann eine Truhe. Die Waffe wird zu ihrer viel stärkeren Evolution. Es gibt 16 davon.
-- **Fusion:** Bring zwei bestimmte Waffen beide auf Stufe 8. Beim nächsten Level-up erscheint die Fusion als erste Karte. Es gibt 4 Fusionen.
+- **Evolution:** Bring eine Waffe auf Stufe 8, besitze ihr passendes Passiv und öffne dann eine Truhe. Die Waffe wird zu ihrer viel stärkeren Evolution. Es gibt 18 davon.
+- **Fusion:** Bring zwei bestimmte Waffen beide auf Stufe 8. Beim nächsten Level-up erscheint die Fusion als erste Karte. Es gibt 5 Fusionen. Die stärkste ist die **Möbiusschleife** aus Datenstrang und DNA-Helix: ein verdrehtes Band aus Kugeln, das sich um dich dreht und alles darin trifft.
 - Welche Paare zusammengehören, steht im [Wiki unter Evolutionen und Fusionen](../wiki/Evolutionen-und-Fusionen.md) und im Spiel im **Kodex**.
 
 ### 5. Bosse
 
 Bei Minute **10, 20 und 30** erscheint ein Boss. Bosse zeigen jeden Angriff kurz vorher an: Rote Flächen und Linien sind gefährlich, also raus da. Jeder Boss lässt eine **Boss-Truhe** mit 1, 3 oder selten 5 Belohnungen fallen. Besiegst du den dritten Boss, hast du die Rechennacht überstanden.
+
+Nach dem ersten und zweiten Boss fährt ein **Lift** an die Stelle, an der der Boss fiel (gelber Pfeil am Bildrand). Stell dich hinein, dann hält das Spiel an: Du siehst deinen Build, welche Evolutionen und Fusionen bald möglich sind und was als Nächstes fehlt, dazu den Stand der Fertigung. Wähl eine von drei **Wartungen** (Reparatur, Neu kalibrieren, Fertigungsschub, Übertakten, Kehrbesen) und fahr eine Etage tiefer. Die Gegner bleiben oben. Unten ziehen sich **Kabelschächte** durch den Boden: Darin bist du langsamer, über die **Gitterbrücken** kommst du ohne Bremse hinüber. Der Lift wartet nicht ewig.
 
 ### 6. Pause
 

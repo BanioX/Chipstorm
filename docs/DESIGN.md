@@ -327,6 +327,36 @@ Wirft Eisgranaten in Bögen, die Frostfelder hinterlassen. Freischaltung: Halle 
 | 7 | 37 | 2 | 3 | 1,2 | 0,65 | 2 | 99 | 32 |
 | 8 | 37 | 2 | 5 | 1,2 | 0,65 | 2 | 99 | 32 |
 
+### Datenstrang (Strom, Muster: spiral)
+
+Datenkugeln in einer drehenden Spirale, wie sie der Endboss feuert. Freischaltung: von Anfang an. Evolution mit **Pipelining** → **Datenstrom**.
+
+| Stufe | Schaden | Abklingzeit | Anzahl | Fläche | Tempo | Dauer | Durchschlag | Spezial |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 7 | 0,26 | 2 | 1 | 150 | 1,5 | 1 | 0,42 |
+| 2 | 9 | 0,26 | 2 | 1 | 150 | 1,5 | 1 | 0,42 |
+| 3 | 9 | 0,26 | 3 | 1 | 150 | 1,5 | 1 | 0,42 |
+| 4 | 9 | 0,26 | 3 | 1 | 175 | 1,75 | 1 | 0,42 |
+| 5 | 12 | 0,26 | 3 | 1 | 175 | 1,75 | 1 | 0,42 |
+| 6 | 12 | 0,26 | 3 | 1 | 175 | 1,75 | 2 | 0,42 |
+| 7 | 12 | 0,26 | 4 | 1 | 175 | 1,75 | 2 | 0,42 |
+| 8 | 16 | 0,26 | 4 | 1 | 175 | 1,75 | 2 | 0,42 |
+
+### DNA-Helix (Neutral, Muster: helix)
+
+Zwei silberne Perlen umkreisen einander auf dem Weg nach vorn und durchschlagen alles. Freischaltung: von Anfang an. Evolution mit **Selbstreparatur** → **Genom**.
+
+| Stufe | Schaden | Abklingzeit | Anzahl | Fläche | Tempo | Dauer | Durchschlag | Spezial |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 13 | 1,25 | 1 | 1 | 165 | 1,8 | 99 | 15 |
+| 2 | 17 | 1,25 | 1 | 1 | 165 | 1,8 | 99 | 15 |
+| 3 | 17 | 1,25 | 2 | 1 | 165 | 1,8 | 99 | 15 |
+| 4 | 17 | 1,25 | 2 | 1,25 | 165 | 1,8 | 99 | 15 |
+| 5 | 22 | 1,25 | 2 | 1,25 | 165 | 1,8 | 99 | 15 |
+| 6 | 22 | 1,05 | 2 | 1,25 | 165 | 1,8 | 99 | 15 |
+| 7 | 22 | 1,05 | 3 | 1,25 | 165 | 1,8 | 99 | 15 |
+| 8 | 30 | 1,05 | 3 | 1,5 | 165 | 1,8 | 99 | 15 |
+
 ## Evolutionen
 
 Bedingung: Basiswaffe auf Stufe 8, das genannte Passiv im Besitz, dann eine Boss-Truhe öffnen.
@@ -349,6 +379,8 @@ Bedingung: Basiswaffe auf Stufe 8, das genannte Passiv im Besitz, dann eine Boss
 | **Orkanturbine** | Lüfterstoß | Turbo-Lüfter | 34 | 1,5 | 2 | 1,7 | Doppelte Orkanringe mit gewaltigem Rückstoß. |
 | **Segmentierungsfehler** | Nullschnitt | Übertaktung | 52 | 0,8 | 4 | 1,5 | Hiebe in alle Richtungen. Richtet Angeschlagene hin. |
 | **Gletscherbruch** | Frostmörser | Breitband | 40 | 1,7 | 4 | 1,5 | Granaten zerbersten in drei Frost-Explosionen. |
+| **Datenstrom** | Datenstrang | Pipelining | 17 | 0,16 | 4 | 1,3 | Zwei gegenläufige Spiralen aus schweren Datenkugeln. |
+| **Genom** | DNA-Helix | Selbstreparatur | 30 | 0,85 | 3 | 1,6 | Drei breite Doppelhelixe auf einmal, jede Perle trifft hart. |
 
 ## Fusionen
 
@@ -360,6 +392,7 @@ Bedingung: beide Waffen auf Stufe 8. Die Fusion erscheint dann als erste Karte b
 | **Thermoschock** | Abwärme + Kryo-Nebel | 34 | 1,1 | 1 | Abwechselnd heiße und eiskalte Wellen – Materialermüdung garantiert. |
 | **Eklipse** | Laserscanner + Heckgeschütz | 26 | 0,25 | 2 | Ein Licht- und ein Schattenstrahl kreisen gegeneinander. |
 | **Botnetz** | Naniten-Schwarm + Wurmprogramm | 22 | 0,9 | 6 | Drohnen feuern Würmer; infizierte Gegner werden zu Verbündeten. |
+| **Möbiusschleife** | DNA-Helix + Datenstrang | 46 | 0,5 | 12 | Mensch und Maschine, DNA und Datenstrang, schließen sich zu einem Band mit halber Drehung. Es kreist um dich und schneidet alles, was darauf steht. |
 
 ## Passive
 

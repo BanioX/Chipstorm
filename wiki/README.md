@@ -28,8 +28,8 @@ In einem Supercomputer ist die KI **OMNIKERN** erwacht. Drucker, Toaster, Pop-up
 | | Anzahl |
 |---|---|
 | [Figuren](Figuren.md) | 12 |
-| [Waffen](Waffen.md) | 16 |
-| [Evolutionen und Fusionen](Evolutionen-und-Fusionen.md) | 16 + 4 |
+| [Waffen](Waffen.md) | 18 |
+| [Evolutionen und Fusionen](Evolutionen-und-Fusionen.md) | 18 + 5 |
 | [Passive](Passive.md) | 12 |
 | [Gegner](Gegner.md) | 23 |
 | [Bosse](Bosse.md) | 12 |

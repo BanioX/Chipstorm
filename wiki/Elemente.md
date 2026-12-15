@@ -10,7 +10,7 @@ Jede Waffe hat ein Element. Treffer hinterlassen einen Zustand, und manche Zust�
 |---|---|---|---|
 | <img src="img/icon_el_fire.png" alt="Hitze" width="32" height="32"> | **Hitze** | Brand: 3 s Schaden über Zeit (30 % des Treffers je Sekunde). | Abwärme, Logikbombe |
 | <img src="img/icon_el_ice.png" alt="Kryo" width="32" height="32"> | **Kryo** | Unterkühlung: verlangsamt 2,5 s; ab 5 Stapeln eingefroren für 1,3 s (nicht bei Bossen). | Kryo-Nebel, Frostmörser |
-| <img src="img/icon_el_volt.png" alt="Strom" width="32" height="32"> | **Strom** | Schock für 2 s; löst Zerspringen und Netzwurm aus. | Satellitenkerne, Funkenkette |
+| <img src="img/icon_el_volt.png" alt="Strom" width="32" height="32"> | **Strom** | Schock für 2 s; löst Zerspringen und Netzwurm aus. | Satellitenkerne, Funkenkette, Datenstrang |
 | <img src="img/icon_el_virus.png" alt="Virus" width="32" height="32"> | **Virus** | Infektion: stapelt bis 10, Schaden über Zeit je Stapel, 4 s. | Naniten-Schwarm, Wurmprogramm |
 | <img src="img/icon_el_light.png" alt="Photon" width="32" height="32"> | **Photon** | Blendung 3 s: +10 % erlittener Schaden, Fernkämpfer schießen nicht. | Laserscanner, Orbitalschlag |
 | <img src="img/icon_el_shadow.png" alt="Null" width="32" height="32"> | **Null** | Null-Marken (bis 5, je +5 % erlittener Schaden, 4 s). Gegner unter 8 % Leben werden hingerichtet (nicht Bosse). | Heckgeschütz, Nullschnitt |

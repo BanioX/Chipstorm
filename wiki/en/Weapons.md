@@ -6,7 +6,7 @@
 
 All weapons fire on their own. The tables show base values per level, before bonuses from passives, character and shop. Cooldown and duration in seconds.
 
-**Overview:** [Pulse Laser](#pulse-laser) · [Satellite Cores](#satellite-cores) · [Waste Heat](#waste-heat) · [Laser Scanner](#laser-scanner) · [Spark Chain](#spark-chain) · [Floppy Toss](#floppy-toss) · [Logic Bomb](#logic-bomb) · [Nanite Swarm](#nanite-swarm) · [Cryo Mist](#cryo-mist) · [Orbital Strike](#orbital-strike) · [Tail Gun](#tail-gun) · [Scatter Fire](#scatter-fire) · [Worm Program](#worm-program) · [Fan Blast](#fan-blast) · [Null Slash](#null-slash) · [Frost Mortar](#frost-mortar)
+**Overview:** [Pulse Laser](#pulse-laser) · [Satellite Cores](#satellite-cores) · [Waste Heat](#waste-heat) · [Laser Scanner](#laser-scanner) · [Spark Chain](#spark-chain) · [Floppy Toss](#floppy-toss) · [Logic Bomb](#logic-bomb) · [Nanite Swarm](#nanite-swarm) · [Cryo Mist](#cryo-mist) · [Orbital Strike](#orbital-strike) · [Tail Gun](#tail-gun) · [Scatter Fire](#scatter-fire) · [Worm Program](#worm-program) · [Fan Blast](#fan-blast) · [Null Slash](#null-slash) · [Frost Mortar](#frost-mortar) · [Data Strand](#data-strand) · [DNA Helix](#dna-helix)
 
 ## <img src="../img/icon_w_pulse.png" alt="Pulse Laser" width="32" height="32"> Pulse Laser
 
@@ -335,3 +335,45 @@ Lobs ice grenades that leave frost fields.
 | 6 | 27 | 2 | 3 | 1.2 | 0.65 | 2 | 99 | 32 |
 | 7 | 37 | 2 | 3 | 1.2 | 0.65 | 2 | 99 | 32 |
 | 8 | 37 | 2 | 5 | 1.2 | 0.65 | 2 | 99 | 32 |
+
+## <img src="../img/icon_w_strand.png" alt="Data Strand" width="32" height="32"> Data Strand
+
+Data orbs in a turning spiral, like the ones the final boss fires.
+
+- Element: <img src="../img/icon_el_volt.png" alt="" width="16" height="16"> [Current](Elements.md)
+- Pattern: spiral
+- Unlock: from the start
+- Evolution: with <img src="../img/icon_p_pipeline.png" alt="" width="16" height="16"> [Pipelining](Passives.md) → <img src="../img/icon_e_strand.png" alt="" width="16" height="16"> **[Data Stream](Evolutions-and-Fusions.md)**
+- Fusion: with DNA Helix → **[Möbius Loop](Evolutions-and-Fusions.md)**
+
+| Level | Damage | Cooldown | Amount | Area | Speed | Duration | Pierce | Special |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 7 | 0.26 | 2 | 1 | 150 | 1.5 | 1 | 0.42 |
+| 2 | 9 | 0.26 | 2 | 1 | 150 | 1.5 | 1 | 0.42 |
+| 3 | 9 | 0.26 | 3 | 1 | 150 | 1.5 | 1 | 0.42 |
+| 4 | 9 | 0.26 | 3 | 1 | 175 | 1.75 | 1 | 0.42 |
+| 5 | 12 | 0.26 | 3 | 1 | 175 | 1.75 | 1 | 0.42 |
+| 6 | 12 | 0.26 | 3 | 1 | 175 | 1.75 | 2 | 0.42 |
+| 7 | 12 | 0.26 | 4 | 1 | 175 | 1.75 | 2 | 0.42 |
+| 8 | 16 | 0.26 | 4 | 1 | 175 | 1.75 | 2 | 0.42 |
+
+## <img src="../img/icon_w_helix.png" alt="DNA Helix" width="32" height="32"> DNA Helix
+
+Two silver beads circle each other on their way forward and pierce everything.
+
+- Element: [Neutral](Elements.md)
+- Pattern: helix
+- Unlock: from the start
+- Evolution: with <img src="../img/icon_p_repair.png" alt="" width="16" height="16"> [Self-Repair](Passives.md) → <img src="../img/icon_e_helix.png" alt="" width="16" height="16"> **[Genome](Evolutions-and-Fusions.md)**
+- Fusion: with Data Strand → **[Möbius Loop](Evolutions-and-Fusions.md)**
+
+| Level | Damage | Cooldown | Amount | Area | Speed | Duration | Pierce | Special |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 13 | 1.25 | 1 | 1 | 165 | 1.8 | 99 | 15 |
+| 2 | 17 | 1.25 | 1 | 1 | 165 | 1.8 | 99 | 15 |
+| 3 | 17 | 1.25 | 2 | 1 | 165 | 1.8 | 99 | 15 |
+| 4 | 17 | 1.25 | 2 | 1.25 | 165 | 1.8 | 99 | 15 |
+| 5 | 22 | 1.25 | 2 | 1.25 | 165 | 1.8 | 99 | 15 |
+| 6 | 22 | 1.05 | 2 | 1.25 | 165 | 1.8 | 99 | 15 |
+| 7 | 22 | 1.05 | 3 | 1.25 | 165 | 1.8 | 99 | 15 |
+| 8 | 30 | 1.05 | 3 | 1.5 | 165 | 1.8 | 99 | 15 |

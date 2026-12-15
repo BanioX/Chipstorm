@@ -2,6 +2,7 @@
 import { FX } from './fx';
 import { spriteId } from './sprites';
 import { TYPE_BOSS, TYPE_PILLAR, SLOT_ALLY, ITEM_IDX, PLAYER, type World } from './world';
+import { callLift } from './lift';
 import { ENEMIES, ELITE, ENEMY_INDEX } from '../data/enemies';
 import { BOSSES } from '../data/bosses';
 import { ITEMS } from '../data/relics';
@@ -66,6 +67,7 @@ export function killEnemy(w: World, e: number, slot: number, byPlayer: boolean):
     w.addGold(60 + 40 * w.run.bosses);
     w.spawnItem(x, y, ITEM_IDX.chest);
     if (def.final) { w.won = true; w.wonAt = w.time; w.killAllForVictory(); w.sound('victory'); }
+    else callLift(w, x, y);
     return;
   }
   const d = ENEMIES[type];

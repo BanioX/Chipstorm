@@ -55,6 +55,7 @@ Every **program** (character) has its own starting weapon, its own stats and a b
 
 - Keep moving. Enemies come from all sides, and over time there are more of them and they get tougher.
 - Collect **chips**: green, blue and violet. The rarer the colour, the more experience.
+- Every chip also fills your **fabrication** (bar at the top left): when it is full you get a **superchip**, and three superchips make a **graphics card**. Empty **racks and PCs** appear in the sector, and a teal arrow at the screen edge points to them. Stand on one for a moment to install the part: the compute node then shoots nearby enemies on its own. A graphics card is stronger, fires three shots and gives you a little permanent might.
 - **Items** lie on the ground: healing, magnet (pulls in all chips), format (clears the screen), time stop and more.
 - **Elites** glow, take a lot of damage and always drop something.
 - An arrow at the screen edge points to the sector's hidden **relic**. Relics stay with you for all future runs.
@@ -73,13 +74,15 @@ If you like none of the cards, you can **skip**. With the right relics you can a
 
 ### 4. Specials: evolutions and fusions
 
-- **Evolution:** Get a weapon to level 8, own its matching passive, then open a chest. The weapon turns into its much stronger evolution. There are 16 of them.
-- **Fusion:** Get two specific weapons both to level 8. At the next level-up, the fusion appears as the first card. There are 4 fusions.
+- **Evolution:** Get a weapon to level 8, own its matching passive, then open a chest. The weapon turns into its much stronger evolution. There are 18 of them.
+- **Fusion:** Get two specific weapons both to level 8. At the next level-up, the fusion appears as the first card. There are 5 fusions. The strongest is the **Möbius Loop** from Data Strand and DNA Helix: a twisted band of orbs that turns around you and hits everything inside it.
 - The matching pairs are listed in the [wiki under Evolutions and Fusions](../wiki/en/Evolutions-and-Fusions.md) and in the in-game **Codex**.
 
 ### 5. Bosses
 
 A boss appears at minute **10, 20 and 30**. Bosses show every attack shortly before it hits: red areas and lines are dangerous, so get out of them. Every boss drops a **boss chest** with 1, 3 or, rarely, 5 rewards. Beat the third boss and you have survived the compute night.
+
+After the first and second boss, a **lift** arrives where the boss fell (yellow arrow at the screen edge). Step inside and the game pauses: you see your build, which evolutions and fusions are close and what is still missing, plus your fabrication status. Pick one of three **services** (Repair, Recalibrate, Fab boost, Overclock, Sweeper) and ride one floor down. The enemies stay upstairs. Down below, **cable trenches** run through the floor: they slow you down, but the **grated bridges** take you across at full speed. The lift does not wait forever.
 
 ### 6. Pause
 

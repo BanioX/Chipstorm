@@ -8,3 +8,4 @@ ios/
 .wrangler/
 .cf/
 /trailer/
+.tmp/

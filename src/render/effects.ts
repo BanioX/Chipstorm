@@ -10,18 +10,18 @@ export class Particles {
   private x = new Float32Array(P_MAX); private y = new Float32Array(P_MAX); private vx = new Float32Array(P_MAX); private vy = new Float32Array(P_MAX);
   private life = new Float32Array(P_MAX); private max = new Float32Array(P_MAX); private drag = new Float32Array(P_MAX); private grav = new Float32Array(P_MAX);
   private s0 = new Float32Array(P_MAX); private s1 = new Float32Array(P_MAX); private rot = new Float32Array(P_MAX); private vr = new Float32Array(P_MAX);
-  private tint = new Uint32Array(P_MAX); private a0 = new Float32Array(P_MAX);
+  private tint = new Uint32Array(P_MAX); private a0 = new Float32Array(P_MAX); private fade = new Uint8Array(P_MAX);
   private frame: (Phaser.Textures.Frame | null)[] = new Array(P_MAX).fill(null);
   private anim: (Phaser.Textures.Frame[] | null)[] = new Array(P_MAX).fill(null);
   private n = 0;
   constructor(private pool: ImagePool) {}
   get count(): number { return this.n; }
-  spawn(frame: Phaser.Textures.Frame | Phaser.Textures.Frame[], x: number, y: number, vx: number, vy: number, life: number, s0: number, s1: number, tint = 0xffffff, opts?: { drag?: number; grav?: number; rot?: number; vr?: number; alpha?: number }): void {
+  spawn(frame: Phaser.Textures.Frame | Phaser.Textures.Frame[], x: number, y: number, vx: number, vy: number, life: number, s0: number, s1: number, tint = 0xffffff, opts?: { drag?: number; grav?: number; rot?: number; vr?: number; alpha?: number; fade?: boolean; flip?: boolean }): void {
     if (this.n >= P_MAX) return;
     const i = this.n++;
     this.x[i] = x; this.y[i] = y; this.vx[i] = vx; this.vy[i] = vy; this.life[i] = life; this.max[i] = life;
     this.s0[i] = s0; this.s1[i] = s1; this.tint[i] = tint;
-    this.drag[i] = opts?.drag ?? 0; this.grav[i] = opts?.grav ?? 0; this.rot[i] = opts?.rot ?? 0; this.vr[i] = opts?.vr ?? 0; this.a0[i] = opts?.alpha ?? 1;
+    this.drag[i] = opts?.drag ?? 0; this.grav[i] = opts?.grav ?? 0; this.rot[i] = opts?.rot ?? 0; this.vr[i] = opts?.vr ?? 0; this.a0[i] = opts?.alpha ?? 1; this.fade[i] = (opts?.fade ? 1 : 0) | (opts?.flip ? 2 : 0);
     if (Array.isArray(frame)) { this.anim[i] = frame; this.frame[i] = frame[0]; } else { this.anim[i] = null; this.frame[i] = frame; }
   }
   update(dt: number): void {
@@ -41,7 +41,8 @@ export class Particles {
       img.setScale(this.s0[i] + (this.s1[i] - this.s0[i]) * f);
       img.setRotation(this.rot[i]);
       img.setTint(this.tint[i]);
-      img.setAlpha(this.a0[i] * (f > 0.6 ? (1 - f) / 0.4 : 1));
+      img.setFlipX((this.fade[i] & 2) !== 0);
+      img.setAlpha(this.a0[i] * (this.fade[i] & 1 ? 1 - f : f > 0.6 ? (1 - f) / 0.4 : 1));
     }
     pool.end();
   }
@@ -49,7 +50,7 @@ export class Particles {
     this.x[to] = this.x[from]; this.y[to] = this.y[from]; this.vx[to] = this.vx[from]; this.vy[to] = this.vy[from];
     this.life[to] = this.life[from]; this.max[to] = this.max[from]; this.drag[to] = this.drag[from]; this.grav[to] = this.grav[from];
     this.s0[to] = this.s0[from]; this.s1[to] = this.s1[from]; this.rot[to] = this.rot[from]; this.vr[to] = this.vr[from];
-    this.tint[to] = this.tint[from]; this.a0[to] = this.a0[from]; this.frame[to] = this.frame[from]; this.anim[to] = this.anim[from];
+    this.tint[to] = this.tint[from]; this.a0[to] = this.a0[from]; this.fade[to] = this.fade[from]; this.frame[to] = this.frame[from]; this.anim[to] = this.anim[from];
   }
   clear(): void { this.n = 0; this.pool.clear(); }
 }

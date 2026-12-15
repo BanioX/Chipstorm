@@ -26,6 +26,8 @@ Waffe auf Stufe 8 plus passendes Passiv, dann eine Boss-Truhe öffnen.
 | <img src="img/icon_e_wave.png" alt="Orkanturbine" width="32" height="32"> | **Orkanturbine** | [Lüfterstoß](Waffen.md) | <img src="img/icon_p_fan.png" alt="" width="16" height="16"> Turbo-Lüfter | 34 | 1,5 | 2 | Doppelte Orkanringe mit gewaltigem Rückstoß. |
 | <img src="img/icon_e_slash.png" alt="Segmentierungsfehler" width="32" height="32"> | **Segmentierungsfehler** | [Nullschnitt](Waffen.md) | <img src="img/icon_p_overclock.png" alt="" width="16" height="16"> Übertaktung | 52 | 0,8 | 4 | Hiebe in alle Richtungen. Richtet Angeschlagene hin. |
 | <img src="img/icon_e_mortar.png" alt="Gletscherbruch" width="32" height="32"> | **Gletscherbruch** | [Frostmörser](Waffen.md) | <img src="img/icon_p_broadband.png" alt="" width="16" height="16"> Breitband | 40 | 1,7 | 4 | Granaten zerbersten in drei Frost-Explosionen. |
+| <img src="img/icon_e_strand.png" alt="Datenstrom" width="32" height="32"> | **Datenstrom** | [Datenstrang](Waffen.md) | <img src="img/icon_p_pipeline.png" alt="" width="16" height="16"> Pipelining | 17 | 0,16 | 4 | Zwei gegenläufige Spiralen aus schweren Datenkugeln. |
+| <img src="img/icon_e_helix.png" alt="Genom" width="32" height="32"> | **Genom** | [DNA-Helix](Waffen.md) | <img src="img/icon_p_repair.png" alt="" width="16" height="16"> Selbstreparatur | 30 | 0,85 | 3 | Drei breite Doppelhelixe auf einmal, jede Perle trifft hart. |
 
 ## Fusionen
 
@@ -37,3 +39,4 @@ Beide Waffen auf Stufe 8: Die Fusion erscheint als erste Karte beim Level-up und
 | <img src="img/icon_f_thermo.png" alt="Thermoschock" width="32" height="32"> | **Thermoschock** | Abwärme + Kryo-Nebel | 34 | 1,1 | 1 | Abwechselnd heiße und eiskalte Wellen – Materialermüdung garantiert. |
 | <img src="img/icon_f_eclipse.png" alt="Eklipse" width="32" height="32"> | **Eklipse** | Laserscanner + Heckgeschütz | 26 | 0,25 | 2 | Ein Licht- und ein Schattenstrahl kreisen gegeneinander. |
 | <img src="img/icon_f_botnet.png" alt="Botnetz" width="32" height="32"> | **Botnetz** | Naniten-Schwarm + Wurmprogramm | 22 | 0,9 | 6 | Drohnen feuern Würmer; infizierte Gegner werden zu Verbündeten. |
+| <img src="img/icon_f_moebius.png" alt="Möbiusschleife" width="32" height="32"> | **Möbiusschleife** | DNA-Helix + Datenstrang | 46 | 0,5 | 12 | Mensch und Maschine, DNA und Datenstrang, schließen sich zu einem Band mit halber Drehung. Es kreist um dich und schneidet alles, was darauf steht. |

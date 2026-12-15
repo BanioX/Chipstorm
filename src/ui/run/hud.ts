@@ -13,7 +13,8 @@ export class Hud {
   private xp: HTMLElement; private lv: HTMLElement; private timer: HTMLElement; private kills: HTMLElement; private gold: HTMLElement;
   private wRow: HTMLElement; private pRow: HTMLElement; private boss: HTMLElement; private bossName: HTMLElement; private bossFill: HTMLElement;
   private bannerEl: HTMLElement; private comboEl: HTMLElement; private hpFill: HTMLElement; private hpText: HTMLElement; private rev: HTMLElement;
-  private last = { lv: -1, time: -1, kills: -1, gold: -1, sig: '', boss: -1, hp: -1, rev: -1 };
+  private fabFill: HTMLElement; private fabChips: HTMLElement; private fabGpus: HTMLElement;
+  private last = { lv: -1, time: -1, kills: -1, gold: -1, sig: '', boss: -1, hp: -1, rev: -1, fab: '' };
   private frame = 0;
   private bannerT: ReturnType<typeof setTimeout> | null = null;
   private comboT: ReturnType<typeof setTimeout> | null = null;
@@ -24,6 +25,7 @@ export class Hud {
     this.kills = h('span'); this.gold = h('span');
     this.hpFill = h('i'); this.hpText = h('span.hptext');
     this.rev = h('span.rev', { title: t('hud.revives') });
+    this.fabFill = h('i'); this.fabChips = h('span.n'); this.fabGpus = h('span.n');
     this.wRow = h('div.slots.wslots'); this.pRow = h('div.slots.pslots');
     this.bossName = h('span.bname'); this.bossFill = h('i');
     this.boss = h('div.bossbar', this.bossName, h('div.bar', this.bossFill));
@@ -32,7 +34,8 @@ export class Hud {
     this.el = h('div.hud',
       h('div.xpbar', this.xp, this.lv),
       h('div.hudtop',
-        h('div.hudleft', h('div.hp', h('div.bar', this.hpFill), this.hpText, this.rev), h('div.stat', icon('icon_ui_kill', 1), this.kills), h('div.stat.gold', icon('icon_ui_gold', 1), this.gold)),
+        h('div.hudleft', h('div.hp', h('div.bar', this.hpFill), this.hpText, this.rev), h('div.stat', icon('icon_ui_kill', 1), this.kills), h('div.stat.gold', icon('icon_ui_gold', 1), this.gold),
+          h('div.fab', { title: t('fab.title') }, iconFit('part_chip', 14), h('div.bar', this.fabFill), this.fabChips, iconFit('part_gpu', 22), this.fabGpus)),
         this.timer,
         h('div.hudright', pauseBtn)),
       h('div.build', this.wRow, this.pRow),
@@ -40,7 +43,7 @@ export class Hud {
   }
 
   show(w: World): void {
-    this.last = { lv: -1, time: -1, kills: -1, gold: -1, sig: '', boss: -1, hp: -1, rev: -1 };
+    this.last = { lv: -1, time: -1, kills: -1, gold: -1, sig: '', boss: -1, hp: -1, rev: -1, fab: '' };
     this.boss.classList.remove('on');
     this.bannerEl.classList.remove('on');
     if (!this.el.isConnected) this.app.ui.appendChild(this.el);
@@ -49,7 +52,7 @@ export class Hud {
   hide(): void { this.el.remove(); }
   setBlocked(b: boolean): void { this.el.classList.toggle('blocked', b); }
 
-  banner(text: string, kind: 'boss' | 'warn' | 'event' | 'revive'): void {
+  banner(text: string, kind: 'boss' | 'warn' | 'event' | 'revive' | 'fab'): void {
     this.bannerEl.textContent = text;
     this.bannerEl.className = 'banner on ' + kind;
     if (this.bannerT) clearTimeout(this.bannerT);
@@ -85,6 +88,11 @@ export class Hud {
       this.rev.replaceChildren(...Array.from({ length: w.revives }, () => icon('icon_ui_heart', 1)));
       this.rev.classList.toggle('on', w.revives > 0);
     }
+    // Fertigung
+    const fb = w.fab;
+    this.fabFill.style.transform = `scaleX(${Math.min(1, fb.pts / fb.need)})`;
+    const fsig = fb.chips + ':' + fb.gpus;
+    if (fsig !== L.fab) { L.fab = fsig; this.fabChips.textContent = '×' + fb.chips; this.fabGpus.textContent = '×' + fb.gpus; this.fabGpus.parentElement?.classList.toggle('gpu', fb.gpus > 0); }
     // Build-Leiste alle 10 Bilder prüfen
     if (this.frame % 10 === 0) {
       let sig = '';

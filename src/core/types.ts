@@ -17,8 +17,8 @@ export const BASE_STATS: Stats = {
 /** Bewegungs-/Verhaltensmuster eines Waffen-Geschosses */
 export type Behavior =
   | 'projectile' | 'orbit' | 'aura' | 'beam' | 'chain' | 'boomerang' | 'trap' | 'summon' | 'zone' | 'strike'
-  | 'rear' | 'cone' | 'homing' | 'ring' | 'slash' | 'lob'
-  | 'plasmanet' | 'thermo' | 'eclipse' | 'botnet';
+  | 'rear' | 'cone' | 'homing' | 'ring' | 'slash' | 'lob' | 'spiral' | 'helix'
+  | 'plasmanet' | 'thermo' | 'eclipse' | 'botnet' | 'moebius';
 
 export interface WeaponStats {
   dmg: number; cooldown: number; amount: number; area: number; speed: number; duration: number;

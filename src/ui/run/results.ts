@@ -18,8 +18,8 @@ export function openResults(app: App, w: World, res: { gold: number; achievement
   const dmg = Object.entries(w.run.damage).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
   const top = dmg.length ? dmg[0][1] : 1;
   const bars = h('div.dmgbars', ...dmg.map(([id, v]) => h('div.dmgrow',
-    id === 'misc' ? icon('icon_ui_star', 2) : iconFit(weaponIcon(id), 24),
-    h('div.dmgname', id === 'misc' ? t('run.misc') : t(`w.${id}.name`)),
+    id === 'misc' ? icon('icon_ui_star', 2) : id === 'fab' ? iconFit('part_gpu', 24) : iconFit(weaponIcon(id), 24),
+    h('div.dmgname', id === 'misc' ? t('run.misc') : id === 'fab' ? t('fab.nodes') : t(`w.${id}.name`)),
     h('div.bar', h('i', { style: `transform:scaleX(${v / top})` })),
     h('b', fmtNum(v)))));
   const kv = (ic: string, label: string, val: string) => h('div.kv', icon(ic, 2), h('span', label), h('b', val));

@@ -4,6 +4,7 @@
  * Dazu kommen lebendige Teile: LEDs (blinken über 4 Bilder), Pfade für Datenpulse und Lüfter, die sich drehen.
  */
 import { Pix } from './pix';
+import { LOWER, lowerGeo } from '../data/lift';
 
 export const FLOOR = 256;
 
@@ -293,10 +294,69 @@ function neural(): FloorArt {
   return { pix: t, colors, leds, paths, fans: [], alpha: 0.95 };
 }
 
+// ───────────── Tiefere Etagen (Lift): Kabelschächte quer durch den Boden, Gitterbrücken darüber ─────────────
+/** Farben der Schächte und Brücken ab Index 40 */
+const LOWER_COL = ['#030407', '#0e1626', '#163a38', '#2b2040', '#4b5568', '#0b0d13', '#6a7488', '#3a4254', '#2a303d', '#8a7a3a', '#0b0c10', '#3fd3b5', '#1a1f2a'];
+const L0 = 40;
+/** Farbe einer Etage leicht verschieben: tiefer wird es kühler, dann wärmer, im Wechsel */
+function shiftHex(hex: string, level: number): string {
+  if (!hex) return hex;
+  const k = [[1, 1, 1], [0.86, 0.98, 1.1], [1.08, 0.94, 0.86], [0.92, 0.9, 1.12]][level % 4];
+  const c = [1, 3, 5].map((i, j) => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * k[j]))));
+  return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+}
+function lower(base: FloorArt, level: number): FloorArt {
+  const t = new Tile(); t.data.set(base.pix.data);
+  const r = rng(977 + level * 131);
+  const geo = lowerGeo(level), hy = geo.hy, vx = geo.vx, W = LOWER.w;
+  const inH = (y: number) => { const d = ((y - hy) % FLOOR + FLOOR) % FLOOR; return d < W; };
+  const inV = (x: number) => { const d = ((x - vx) % FLOOR + FLOOR) % FLOOR; return d < W; };
+  // Schacht: tiefe Dunkelheit, unten Kabelbündel, die Kanten fangen Licht
+  const trench = (horiz: boolean) => {
+    for (let a = 0; a < FLOOR; a++) for (let d = 0; d < W; d++) {
+      const x = horiz ? a : vx + d, y = horiz ? hy + d : a;
+      t.px(x, y, d === 0 ? L0 + 4 : d <= 2 ? L0 + 5 : d === W - 1 ? L0 + 12 : L0);
+    }
+    for (let k = 0; k < 4; k++) {
+      const ph = r() * 6, off = 7 + k * 4.5, col = [L0 + 1, L0 + 2, L0 + 3, L0 + 1][k];
+      for (let a = 0; a < FLOOR; a++) {
+        const d = Math.round(off + Math.sin(a * 0.05 + ph) * 1.6);
+        if (horiz) { t.px(a, hy + d, col); t.px(a, hy + d + 1, L0 + 10); } else { t.px(vx + d, a, col); t.px(vx + d + 1, a, L0 + 10); }
+      }
+    }
+  };
+  trench(true); trench(false);
+  // Brücken: Gitter mit Geländer und Warnstreifen an den Enden
+  const bridge = (horiz: boolean, at: number) => {
+    const B = LOWER.bridge;
+    for (let d = -2; d < W + 2; d++) for (let b = 0; b < B; b++) {
+      const x = horiz ? at + b : vx + d, y = horiz ? hy + d : at + b;
+      const edge = b === 0 || b === B - 1, end = d < 0 || d >= W;
+      const c = end ? (((b + d) >> 1) & 1 ? L0 + 9 : L0 + 10) : edge || b === 1 || b === B - 2 ? (edge ? L0 + 6 : L0 + 5) : ((b % 3 === 0 || d % 3 === 0) ? L0 + 8 : L0 + 7);
+      t.px(x, y, c);
+    }
+  };
+  for (const x of geo.hb) bridge(true, x);
+  for (const y of geo.vb) bridge(false, y);
+  const colors = base.colors.map((c) => shiftHex(c, level));
+  while (colors.length < L0) colors.push('');
+  colors.push(...LOWER_COL);
+  // LEDs und Pulse im Schacht fallen weg, ein paar Signallichter tief unten kommen dazu
+  const leds = base.leds.filter((l) => !inH(l.y) && !inV(l.x));
+  for (let i = 0; i < 10; i++) {
+    const horiz = i % 2 === 0, a = Math.floor(r() * FLOOR), d = 5 + Math.floor(r() * (W - 10));
+    leds.push({ x: horiz ? a : vx + d, y: horiz ? hy + d : a, on: L0 + 11, off: L0 + 1, seed: 7000 + i * 13 + level, steady: false });
+  }
+  return { pix: t, colors, leds, paths: base.paths, fans: base.fans, alpha: base.alpha };
+}
+
 const MAKERS: Record<string, () => FloorArt> = { hall, cooling, voltage, neural };
 const cache: Record<string, FloorArt> = {};
-export function floorArt(stage: string): FloorArt {
-  return (cache[stage] ??= (MAKERS[stage] ?? hall)());
+/** Boden eines Sektors; level > 0 sind die Etagen unter dem Lift */
+export function floorArt(stage: string, level = 0): FloorArt {
+  const base = (cache[stage] ??= (MAKERS[stage] ?? hall)());
+  if (level <= 0) return base;
+  return (cache[stage + ':' + level] ??= lower(base, level));
 }
 
 /** Ist LED `l` im Bild `f` (0..3) an? */
