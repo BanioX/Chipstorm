@@ -6,7 +6,7 @@
 
 Jede Figur hat eine Startwaffe, eigene Werte und einen Bonus, der mit der Stufe im Lauf wächst. Neue Figuren schaltest du über Erfolge frei und kaufst sie mit Gold.
 
-## <img src="img/char_bit_0.png" alt="Bit" width="48" height="48"> Bit
+## <img src="img/char_bit_0.png" alt="Bit" width="35" height="58"> Bit
 
 *Allrounder*
 

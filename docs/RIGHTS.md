@@ -15,7 +15,7 @@ Jedes KI-Bild bekommt hier eine Zeile, bevor es ins Spiel kommt.
 
 | Datei | Schlüssel im Spiel | Werkzeug | Datum | Prompt | Vorlagen (Lizenz) |
 |---|---|---|---|---|---|
-| (noch keine) | | | | | |
+| `art/board/bit-versuch-a-nano-banana-3.jpg` | `char_bit_*` (`src/art/ai/char_bit.json`) | Gemini-App, Modell Nano Banana 3 | 20.12.2026 | Figur A in `art/board/PROMPTS.md` | `art/board/bit-vorlage.png` (eigene Grafik) |
 
 ## Vorlagen
 

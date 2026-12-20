@@ -50,7 +50,7 @@ export class View {
   private fog: Phaser.GameObjects.Image | null = null; private mist: Phaser.GameObjects.TileSprite | null = null;
   private vign: Phaser.GameObjects.Image; private vignRed: Phaser.GameObjects.Image; private flash: Phaser.GameObjects.Image;
   // Frames
-  private fEnemy: F[][] = []; private fBoss: F[][] = []; private fChar: F[] = []; private fDir: F[] = []; private fGem: F[] = []; private fItem: F[] = [];
+  private fEnemy: F[][] = []; private fBoss: F[][] = []; private fChar: F[] = []; private fDir: F[] = []; private fBlink: F[] = []; private fGem: F[] = []; private fItem: F[] = [];
   private fShard: F[] = []; private fExplo: F[] = []; private fSmoke: F[] = []; private fPortal: F[] = []; private fChest: F[] = [];
   private fDecor: F[] = [];
   private floorKeys: string[] = []; private floorF = -1; private fa!: FloorArt; private pt = { x: 0, y: 0 };
@@ -117,6 +117,7 @@ export class View {
     this.fChar = [0, 1, 2, 3].map((k) => this.f(`char_${w.char.id}_${k}`));
     // Figuren vom Kunst-Brett haben 8 Richtungen (_e, _se, _s, … im Uhrzeigersinn ab rechts)
     this.fDir = DIRS.every((d) => this.atlas.has(`char_${w.char.id}_${d}`)) ? DIRS.map((d) => this.f(`char_${w.char.id}_${d}`)) : [];
+    this.fBlink = this.fDir.length ? DIRS.map((d) => this.f(`char_${w.char.id}_${d}_blink`)) : [];
     this.fDecor = [0, 1, 2, 3, 4, 5].map((k) => this.f(`decor_${w.stage.id}_${k}`));
     this.floorKeys = makeFloor(this.scene, w.stage.id);
     this.fa = floorArt(w.stage.id);
@@ -252,6 +253,30 @@ export class View {
   }
   private smoke(x: number, y: number, n: number, s: number): void {
     for (let k = 0; k < n; k++) this.parts.spawn(this.fSmoke[k % 2], x + (Math.random() - 0.5) * 16, y + (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 20, -15 - Math.random() * 20, 0.6 + Math.random() * 0.4, s, s * 1.8, 0x6b6791, { alpha: 0.7 });
+  }
+  /**
+   * Figur vom Kunst-Brett lebendig machen, ohne weitere Bilder: im Stand atmen (Strecken und
+   * Stauchen über den Füssen), beim Laufen hüpfen und schwanken, ab und zu blinzeln.
+   */
+  private alive(w: World, time: number, moving: boolean): void {
+    const dir = ((Math.round(Math.atan2(w.faceY, w.faceX) / (Math.PI / 4)) % 8) + 8) % 8;
+    const blink = !w.dead && time % 3.7 < 0.13;
+    const feet = Math.round(w.py) + 8 + (w.inTrench ? 3 : 0);
+    let sx = 1, sy = 1, rot = 0, lift = 0;
+    if (moving) {
+      const step = Math.sin(this.walk * Math.PI * 0.5);
+      lift = Math.round(Math.abs(step) * 2);
+      rot = step * 0.07 + w.faceX * 0.06;
+      sy = 1 - 0.05 * (1 - Math.abs(step)); sx = 2 - sy;
+    } else {
+      const breath = Math.sin(time * 2.6);
+      sy = 1 + 0.035 * breath; sx = 1 - 0.025 * breath;
+    }
+    // Blätter in ihrem eigenen Pixelraster: höchstens 32 Weltpixel hoch, verkleinert um ganze Teiler
+    // (1/2, 1/3), damit jedes Bildpixel auf dem Handy gleich viele Gerätepixel bekommt
+    const base = 1 / Math.ceil(this.fDir[dir].height / 32);
+    this.player.setFrame((blink ? this.fBlink : this.fDir)[dir]).setOrigin(0.5, 1).setScale(sx * base, sy * base).setRotation(rot)
+      .setPosition(Math.round(w.px), feet - lift).setFlipX(false);
   }
   private explo(x: number, y: number, r: number, elem: number): void {
     const col = elem === 8 ? COL.danger : elem === 0 ? 0xffc080 : COL.elem[elem] ?? 0xffffff;
@@ -529,10 +554,8 @@ export class View {
     const frame = moving ? Math.floor(this.walk) & 3 : 0;
     const bob = moving ? 0 : Math.round(Math.sin(time * 3) * 0.6);
     const py = Math.round(w.py) - 4 + bob + (w.inTrench ? 3 : 0);
-    if (this.fDir.length) {
-      const dir = ((Math.round(Math.atan2(w.faceY, w.faceX) / (Math.PI / 4)) % 8) + 8) % 8;
-      this.player.setFrame(this.fDir[dir]).setPosition(Math.round(w.px), py - (frame & 1)).setFlipX(false);
-    } else this.player.setFrame(this.fChar[frame]).setPosition(Math.round(w.px), py).setFlipX(w.faceX < -0.1);
+    if (this.fDir.length) this.alive(w, time, moving);
+    else this.player.setFrame(this.fChar[frame]).setPosition(Math.round(w.px), py).setOrigin(0.5).setScale(1).setRotation(0).setFlipX(w.faceX < -0.1);
     this.player.setAlpha(w.invuln > 0 && (Math.floor(time * 20) & 1) ? 0.45 : 1);
     if (w.invuln > PLAYER.invuln - 0.1 && w.invuln <= PLAYER.invuln) this.player.setTintFill(0xffffff); else this.player.setTint(w.slowT > 0 ? 0xb0e8ff : w.inTrench ? 0xa8a8b8 : 0xffffff);
     this.pShadow.setPosition(Math.round(w.px), Math.round(w.py) + 7).setAlpha(0.55);
@@ -541,7 +564,7 @@ export class View {
     this.hpBack.setPosition(Math.round(w.px - bw / 2) - 1, Math.round(w.py) + 12).setScale((bw + 2) / 4, 4 / 4);
     this.hpFill.setPosition(Math.round(w.px - bw / 2), Math.round(w.py) + 12).setScale((bw * hp) / 4, 2 / 4).setTint(hp < 0.3 ? 0xff4a4a : hp < 0.6 ? 0xffc847 : 0x3fd17a);
     const OX = [1, -1, 0, 0], OY = [0, 0, 1, -1];
-    for (let k = 0; k < 4; k++) this.outline[k].setFrame(this.player.frame).setPosition(this.player.x + OX[k], this.player.y + OY[k]).setFlipX(this.player.flipX).setAlpha(w.dead ? 0 : this.player.alpha * 0.85);
+    for (let k = 0; k < 4; k++) this.outline[k].setFrame(this.player.frame).setOrigin(this.player.originX, this.player.originY).setScale(this.player.scaleX, this.player.scaleY).setRotation(this.player.rotation).setPosition(this.player.x + OX[k], this.player.y + OY[k]).setFlipX(this.player.flipX).setAlpha(w.dead ? 0 : this.player.alpha * 0.85);
     if (w.dead) this.player.setAlpha(0);
   }
 

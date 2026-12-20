@@ -6,7 +6,7 @@
 
 Each character has a starting weapon, own stats and a bonus that grows with their level during a run. New characters are unlocked through achievements and bought with gold.
 
-## <img src="../img/char_bit_0.png" alt="Bit" width="48" height="48"> Bit
+## <img src="../img/char_bit_0.png" alt="Bit" width="35" height="58"> Bit
 
 *All-rounder*
 

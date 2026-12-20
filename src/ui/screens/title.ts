@@ -31,6 +31,12 @@ export function header(title: string, onBack: (() => void) | null, ...right: (No
     ...right);
 }
 
+/** Figuren über 24 px (Kunst-Brett) so gross wie die anderen zeigen */
+function fitScale(base: string, scale: number): number {
+  const f = frameOf(base + '_0');
+  return f && Math.max(f.w, f.h) > 24 ? (scale * 24) / Math.max(f.w, f.h) : scale;
+}
+
 /** Läuft Sprite-Animationen (Frames name_0..3) im Takt; stop() in onHide aufrufen */
 export class Anim {
   private list: { el: HTMLElement; base: string; scale: number; n: number }[] = [];
@@ -39,12 +45,12 @@ export class Anim {
   add(el: HTMLElement, base: string, scale: number, n = 4): HTMLElement {
     let k = n;
     while (k > 1 && !hasFrame(`${base}_${k - 1}`)) k--;
-    this.list.push({ el, base, scale, n: k });
+    this.list.push({ el, base, scale: fitScale(base, scale), n: k });
     return el;
   }
   /** Sprite erzeugen und gleich animieren */
   sprite(base: string, scale: number, opts: { sil?: boolean; cls?: string } = {}): HTMLSpanElement {
-    const el = icon(base + '_0', scale, opts);
+    const el = icon(base + '_0', fitScale(base, scale), opts);
     this.add(el, base, scale);
     return el;
   }
