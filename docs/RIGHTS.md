@@ -6,7 +6,8 @@ Jedes KI-Bild bekommt hier eine Zeile, bevor es ins Spiel kommt.
 
 ## Ablauf
 
-1. Prompts und Vorlagen stehen im Kunst-Brett: `art/board/PROMPTS.md`.
+1. Prompts und Vorlagen stehen in `art/board/PROMPTS.md`, das Brett selbst ist eine Design-Seite in Claude
+   (Artifact `3d284176-3d7a-4f74-bc7c-b91852db3f5e`, privat beim Besitzer).
 2. Die Bild-KI zeichnet, der Besitzer wählt. Das gewählte Original liegt unverändert in `art/board/`.
 3. Zuschneiden mit `cut.py` (Regelbuch, Skill `brett`) nach `src/art/ai/<schlüssel>.json`, eintragen in `src/art/ai.ts`.
 
