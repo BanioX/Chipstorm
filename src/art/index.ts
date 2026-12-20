@@ -7,6 +7,7 @@ import { artProjectiles } from './projectiles';
 import { artWorld } from './world';
 import { artUi } from './ui';
 import { artFont } from './font';
+import { artAi } from './ai';
 
 /** Alle Grafik-Module. Jedes registriert seine Sprites mit reg(key, w, h, draw). */
 export function allArt(reg: Reg): void {
@@ -18,4 +19,5 @@ export function allArt(reg: Reg): void {
   artWorld(reg);
   artUi(reg);
   artFont(reg);
+  artAi(reg);
 }

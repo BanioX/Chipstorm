@@ -33,3 +33,12 @@ arc 64×64, moloch 96×96, hallu 80×80, gradient 96×64, omni 96×96
 `icon_i_<item>`, `icon_el_<element>`, `icon_ui_<name>`
 
 ### Geschosse `proj_*`, Zonen, Effekte, Welt: siehe Liste in den Modulen.
+
+## KI-Bilder vom Kunst-Brett
+- Figuren, Bosse und Effekte dürfen aus einer Bild-KI kommen (Herkunft in `docs/RIGHTS.md`). Prompts und Vorlagen: `art/board/`.
+- Zuschneiden mit `cut.py` aus dem Regelbuch (Skill `brett`): grüner oder schwarzer Grund weg, auf Grösse, auf die Palette, dunkle Kontur.
+  Figur: `python3 -I cut.py blatt.png out --size 24x24 --count 5 --names s,se,e,ne,n --mirror se:sw,e:w,ne:nw --palette src/art/palette.ts --outline 1`
+  Explosion: `python3 -I cut.py blatt.png out --size 48x48 --count 6 --names 0,1,2,3,4,5 --anchor center --palette src/art/palette.ts`
+- `out/frames.json` nach `src/art/ai/<schlüssel>.json` und in `SHEETS` (`src/art/ai.ts`) eintragen. Die Zeichnung aus Code für diesen Schlüssel entfällt dann von selbst.
+- Figuren mit Blatt haben 8 Richtungen (`char_<id>_e`, `_se`, `_s`, `_sw`, `_w`, `_nw`, `_n`, `_ne`); im Lauf wippen sie 1 px. Die Oberfläche zeigt weiter `char_<id>_0..3` (Seitenansicht).
+- Explosionen mit Blatt haben bis 8 Bilder (`fx_explo_<n>`); die Grösse im Spiel folgt der Breite des Bilds.

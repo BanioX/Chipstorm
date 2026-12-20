@@ -1,5 +1,6 @@
 import { C } from './palette';
 import { Pix, artRng, type Reg } from './pix';
+import { AI_KEYS } from './ai';
 
 /** Zeichen für kleine Muster (pat): ein Buchstabe je Palettenfarbe, '.' = durchsichtig */
 export const M: Record<string, number> = {
@@ -94,6 +95,8 @@ function floppy(g: Pix, x: number, y: number, s: number, body: number, label: nu
 }
 
 export function artProjectiles(reg: Reg): void {
+  // Liefert das Kunst-Brett eine Explosion (src/art/ai.ts), entfällt die Zeichnung aus Code
+  const regExplo: Reg = AI_KEYS.has('fx_explo') ? () => undefined : reg;
   // ───────────── Spieler-Waffen ─────────────
   // Pulslaser: neutraler Bolzen
   reg('proj_pulse', 8, 4, (g) => pat(g, [
@@ -737,7 +740,7 @@ export function artProjectiles(reg: Reg): void {
   const lobed = (a: number, k: number) => 1 + 0.12 * Math.sin(5 * a + k) + 0.07 * Math.sin(3 * a + 2 * k);
   const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   const thr = (x: number, y: number) => (bayer[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
-  reg('fx_explo_0', 32, 32, (g) => {
+  regExplo('fx_explo_0', 32, 32, (g) => {
     for (let k = 0; k < 8; k++) {
       const a = (k / 8) * Math.PI * 2 + 0.39, L = k % 2 ? 10 : 15;
       g.line(15.5, 15.5, 15.5 + Math.cos(a) * L, 15.5 + Math.sin(a) * L, k % 2 ? C.yellow : C.cream);
@@ -747,7 +750,7 @@ export function artProjectiles(reg: Reg): void {
     g.circle(15.5, 15.5, 5, C.white);
     g.line(15.5, 1, 15.5, 30, C.white); g.line(1, 15.5, 30, 15.5, C.white);
   });
-  reg('fx_explo_1', 32, 32, (g) => {
+  regExplo('fx_explo_1', 32, 32, (g) => {
     for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
       const dx = x - 15.5, dy = y - 15.5, a = Math.atan2(dy, dx);
       const d = Math.hypot(dx, dy) / (12.5 * lobed(a, 1)) + (thr(x, y) - 0.5) * 0.12;
@@ -755,7 +758,7 @@ export function artProjectiles(reg: Reg): void {
       g.px(x, y, d < 0.22 ? C.white : d < 0.42 ? C.cream : d < 0.62 ? C.yellow : d < 0.8 ? C.orange : d < 0.95 ? C.red : C.crimson);
     }
   });
-  reg('fx_explo_2', 32, 32, (g) => {
+  regExplo('fx_explo_2', 32, 32, (g) => {
     for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
       const dx = x - 15.5, dy = y - 15.5, a = Math.atan2(dy, dx);
       const d = Math.hypot(dx, dy) / (14 * lobed(a, 2.5));
@@ -767,7 +770,7 @@ export function artProjectiles(reg: Reg): void {
     }
     for (const [x, y] of [[12, 9], [20, 20], [9, 19], [22, 11]] as const) g.px(x, y, C.grey);
   });
-  reg('fx_explo_3', 32, 32, (g) => {
+  regExplo('fx_explo_3', 32, 32, (g) => {
     const rng = artRng(321);
     for (let k = 0; k < 14; k++) {
       const a = (k / 14) * Math.PI * 2 + rng() * 0.3, r0 = 10 + rng() * 3, r1 = r0 + 2 + rng() * 2;

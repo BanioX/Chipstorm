@@ -25,6 +25,8 @@ import type { Settings } from '../core/save';
 
 type F = Phaser.Textures.Frame;
 const TAU = Math.PI * 2;
+/** Richtungen der Figuren vom Kunst-Brett, nach Winkel ab rechts im Uhrzeigersinn (Namen aus src/art/ai.ts) */
+const DIRS = ['e', 'se', 's', 'sw', 'w', 'nw', 'n', 'ne'];
 
 export class View {
   readonly scene: Phaser.Scene;
@@ -48,7 +50,7 @@ export class View {
   private fog: Phaser.GameObjects.Image | null = null; private mist: Phaser.GameObjects.TileSprite | null = null;
   private vign: Phaser.GameObjects.Image; private vignRed: Phaser.GameObjects.Image; private flash: Phaser.GameObjects.Image;
   // Frames
-  private fEnemy: F[][] = []; private fBoss: F[][] = []; private fChar: F[] = []; private fGem: F[] = []; private fItem: F[] = [];
+  private fEnemy: F[][] = []; private fBoss: F[][] = []; private fChar: F[] = []; private fDir: F[] = []; private fGem: F[] = []; private fItem: F[] = [];
   private fShard: F[] = []; private fExplo: F[] = []; private fSmoke: F[] = []; private fPortal: F[] = []; private fChest: F[] = [];
   private fDecor: F[] = [];
   private floorKeys: string[] = []; private floorF = -1; private fa!: FloorArt; private pt = { x: 0, y: 0 };
@@ -91,7 +93,8 @@ export class View {
     this.fGem = [this.f('gem_1'), this.f('gem_2'), this.f('gem_3')];
     this.fItem = ITEMS.map((it) => this.f(it.id === 'chest' ? 'chest_0' : it.id === 'coin' ? 'coin' : 'item_' + it.id));
     this.fShard = [0, 1, 2].map((k) => this.f('fx_shard_' + k));
-    this.fExplo = [0, 1, 2, 3].map((k) => this.f('fx_explo_' + k));
+    // Explosion aus Code (4 Bilder) oder vom Kunst-Brett (bis 8 Bilder, src/art/ai.ts)
+    this.fExplo = [0, 1, 2, 3, 4, 5, 6, 7].filter((k) => this.atlas.has('fx_explo_' + k)).map((k) => this.f('fx_explo_' + k));
     this.fSmoke = [this.f('fx_smoke_0'), this.f('fx_smoke_1')];
     this.fPortal = [0, 1, 2, 3].map((k) => this.f('portal_' + k));
     this.fChest = [0, 1, 2, 3].map((k) => this.f('chest_' + k));
@@ -112,6 +115,8 @@ export class View {
     this.w = w; this.settings = settings;
     this.stageId = w.stage.id;
     this.fChar = [0, 1, 2, 3].map((k) => this.f(`char_${w.char.id}_${k}`));
+    // Figuren vom Kunst-Brett haben 8 Richtungen (_e, _se, _s, … im Uhrzeigersinn ab rechts)
+    this.fDir = DIRS.every((d) => this.atlas.has(`char_${w.char.id}_${d}`)) ? DIRS.map((d) => this.f(`char_${w.char.id}_${d}`)) : [];
     this.fDecor = [0, 1, 2, 3, 4, 5].map((k) => this.f(`decor_${w.stage.id}_${k}`));
     this.floorKeys = makeFloor(this.scene, w.stage.id);
     this.fa = floorArt(w.stage.id);
@@ -250,7 +255,7 @@ export class View {
   }
   private explo(x: number, y: number, r: number, elem: number): void {
     const col = elem === 8 ? COL.danger : elem === 0 ? 0xffc080 : COL.elem[elem] ?? 0xffffff;
-    const s = Math.max(0.5, (r * 2) / 32);
+    const s = Math.max(0.5, (r * 2) / this.fExplo[0].width);
     this.partsAdd.spawn(this.fExplo, x, y, 0, 0, 0.32, s * 0.8, s * 1.1, col);
     if (this.partsAdd.count < 600) this.ring(x, y, r, col, 0.3);
     if (r > 40) this.smoke(x, y, 3, 1.4);
@@ -523,7 +528,11 @@ export class View {
     if (moving && !paused) this.walk += dt * 9; else if (!moving) this.walk = 0;
     const frame = moving ? Math.floor(this.walk) & 3 : 0;
     const bob = moving ? 0 : Math.round(Math.sin(time * 3) * 0.6);
-    this.player.setFrame(this.fChar[frame]).setPosition(Math.round(w.px), Math.round(w.py) - 4 + bob + (w.inTrench ? 3 : 0)).setFlipX(w.faceX < -0.1);
+    const py = Math.round(w.py) - 4 + bob + (w.inTrench ? 3 : 0);
+    if (this.fDir.length) {
+      const dir = ((Math.round(Math.atan2(w.faceY, w.faceX) / (Math.PI / 4)) % 8) + 8) % 8;
+      this.player.setFrame(this.fDir[dir]).setPosition(Math.round(w.px), py - (frame & 1)).setFlipX(false);
+    } else this.player.setFrame(this.fChar[frame]).setPosition(Math.round(w.px), py).setFlipX(w.faceX < -0.1);
     this.player.setAlpha(w.invuln > 0 && (Math.floor(time * 20) & 1) ? 0.45 : 1);
     if (w.invuln > PLAYER.invuln - 0.1 && w.invuln <= PLAYER.invuln) this.player.setTintFill(0xffffff); else this.player.setTint(w.slowT > 0 ? 0xb0e8ff : w.inTrench ? 0xa8a8b8 : 0xffffff);
     this.pShadow.setPosition(Math.round(w.px), Math.round(w.py) + 7).setAlpha(0.55);

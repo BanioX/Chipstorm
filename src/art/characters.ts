@@ -1,5 +1,6 @@
 import { Pix, artRng, type Reg } from './pix';
 import { C } from './palette';
+import { AI_KEYS } from './ai';
 
 /**
  * Spielfiguren: kleine Wächter-Programme, 24×24, Blick nach rechts.
@@ -391,5 +392,6 @@ export function regAnim(reg: Reg, key: string, w: number, h: number, draw: (g: P
 }
 
 export function artCharacters(reg: Reg): void {
-  for (const [id, draw] of Object.entries(CHARS)) regAnim(reg, `char_${id}`, 24, 24, draw);
+  // Figuren mit KI-Blatt (src/art/ai.ts) bringen ihre Bilder selbst mit
+  for (const [id, draw] of Object.entries(CHARS)) if (!AI_KEYS.has(`char_${id}`)) regAnim(reg, `char_${id}`, 24, 24, draw);
 }
